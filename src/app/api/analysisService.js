@@ -1,6 +1,6 @@
 import { detectRiskClauses } from "../../../nlp/extractClauses";
 import { scoreRisk } from "../../../nlp/riskScorer";
-import { createAnalysis, saveResult } from "@/database/db";
+import { saveResult } from "@/database/db";
 import { validateFindings, scoreFromFindings } from "../../../nlp/evidenceValidator";
 import { ANALYSIS_VERSION, aiFlags, aiLimits, providerConfig, TIERS, tierVersion } from "@/lib/aiConfig";
 import { AiError, callAiChat } from "@/lib/aiClient";
@@ -428,17 +428,7 @@ async function buildAndSaveRecord({ policyText, url, resolvedUrl, preferredLang,
         }
     }
 
-    if (userId) {
-        await createAnalysis({
-            id: record.id,
-            userId: record.userId,
-            title: record.resolvedUrl || record.url,
-            query: record.url,
-            result: record.summaryEn,
-            riskScore: record.riskScore,
-            riskLevel: record.riskLevel,
-        });
-    }
+    
 
     return record;
 }

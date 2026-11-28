@@ -3,7 +3,7 @@
 // Nothing here logs urls, ip addresses, user ids, emails or result contents.
 import { neon } from "@neondatabase/serverless";
 import crypto from "crypto";
-import { saveResult, createAnalysis } from "./db";
+import { saveResult } from "./db";
 import { countEvents, recordEvent } from "./accountDb";
 
 const sql = neon(process.env.DATABASE_URL);
@@ -75,17 +75,7 @@ export async function serveCachedRecord(cached, { url, preferredLang, userId, re
         createdAt: new Date().toISOString(),
     };
     await saveResult(served);
-    if (userId) {
-        await createAnalysis({
-            id: served.id,
-            userId,
-            title: served.resolvedUrl || served.url,
-            query: served.url,
-            result: served.summaryEn,
-            riskScore: served.riskScore,
-            riskLevel: served.riskLevel,
-        });
-    }
+    
     return served;
 }
 

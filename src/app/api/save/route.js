@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
+
 import crypto from "crypto";
-import { authOptions } from "../auth/[...nextauth]/route";
+
 import { createAnalysis } from "@/database/db";
 
 const isUuid = (v) =>

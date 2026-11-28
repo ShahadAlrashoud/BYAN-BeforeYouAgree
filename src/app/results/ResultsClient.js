@@ -2,10 +2,7 @@
 import { useTheme } from "../providers";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { ACCOUNT_V2 } from "@/lib/flags";
-import { readResultLang } from "@/lib/prefs";
 import TermsBackground from "../components/TermsBackground";
 import { useFlags } from "../components/FlagsProvider";
 import { isNearHighBoundary, resultAge, displayRiskLabel } from "@/lib/resultDisplay";
@@ -780,9 +777,6 @@ function ResultsContent() {
     const [result, setResult] = useState(null);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
-    const { data: session } = useSession();
-    const [saveStatus, setSaveStatus] = useState("");
-    const [showAuthPrompt, setShowAuthPrompt] = useState(false);
     const p = usePalette();
     const reducedMotion = usePrefersReducedMotion();
 
@@ -940,36 +934,6 @@ function ResultsContent() {
         return () => clearTimeout(timer);
     }, [liveStatus]);
 
-    async function handleSave() {
-        if (!result?.id) return;
-
-        // Signed-out visitors: this is the only place Log in / Sign up are offered
-        if (!session?.user) {
-            setShowAuthPrompt(true);
-            return;
-        }
-
-        setSaveStatus("saving");
-        try {
-            const res = await fetch("/api/save", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    analysisId: result.id,
-                    title: result.resolvedUrl || result.url,
-                    query: result.url,
-                    result: result.summaryEn,
-                    riskScore: result.riskScore,
-                    riskLevel: result.riskLevel,
-                })
-            });
-            if (!res.ok) throw new Error();
-            setSaveStatus("saved");
-        } catch {
-            setSaveStatus("error");
-        }
-    }
-
     async function handleCompare(e) {
         e.preventDefault();
         if (!result || comparing) return;
@@ -1095,14 +1059,10 @@ function ResultsContent() {
         switchLanguage(displayLang === "ar" ? "en" : "ar");
     }
 
-    // Follow the site-wide EN/AR switch in the navbar.
-    // Account v2 setting "Default result language": "policy" opens a result in the policy's own
-    // language; "my" (the default, and the behaviour before this setting existed) follows the site language.
+    // Follow the site-wide EN/AR switch in the navbar
     useEffect(() => {
         if (!result || (siteLang !== "ar" && siteLang !== "en")) return;
-        const policyLang = result.lang === "ar" ? "ar" : "en";
-        const target = ACCOUNT_V2 && readResultLang() === "policy" ? policyLang : siteLang;
-        switchLanguage(target);
+        switchLanguage(siteLang);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [siteLang, result?.id]);
 
@@ -1152,8 +1112,8 @@ function ResultsContent() {
     const nearHigh = newHome && result ? isNearHighBoundary(result.riskScore, result.riskLevel) : false;
     const coverage =
         newHome && result?.coverage &&
-        Number.isFinite(Number(result.coverage.analyzedChars)) &&
-        Number.isFinite(Number(result.coverage.totalChars))
+            Number.isFinite(Number(result.coverage.analyzedChars)) &&
+            Number.isFinite(Number(result.coverage.totalChars))
             ? result.coverage
             : null;
     // Re-run needs a real web address: screenshot and pasted-text results have none
@@ -1293,12 +1253,12 @@ function ResultsContent() {
                         {/* Result cache (record has analyzedAt only when the cache flag was on): date + where it came from */}
                         {!newHome && result && checkedDate && result.analyzedAt && (
                             <p style={{ margin: "0 auto 16px", color: p.body, fontSize: "0.85rem" }}>
-                                {t("Analyzed on", "تم التحليل في")}{" "} {/*  */}
+                                {t("Analyzed on", "تم التحليل في")}{" "}
                                 <time dateTime={checkedIso}>{checkedDate}</time>
                                 {" · "}
                                 {result.fromCache
-                                    ? t("Served from the cache", "نتيجة محفوظة مسبقًا") /*  */
-                                    : t("New analysis", "تحليل جديد") /*  */}
+                                    ? t("Served from the cache", "نتيجة محفوظة مسبقًا")
+                                    : t("New analysis", "تحليل جديد")}
                             </p>
                         )}
 
@@ -1320,7 +1280,7 @@ function ResultsContent() {
                                 <p style={{ margin: "0 0 10px" }}>
                                     {t(
                                         `This result is from ${checkedDate}. Policies can change. Re-run the analysis for the latest version.`,
-                                        `هذه النتيجة بتاريخ ${checkedDate}. قد تتغير السياسات. أعد تشغيل التحليل للحصول على أحدث نسخة.` // 
+                                        `هذه النتيجة بتاريخ ${checkedDate}. قد تتغير السياسات. أعد تشغيل التحليل للحصول على أحدث نسخة.`
                                     )}
                                 </p>
                                 <button
@@ -1330,8 +1290,8 @@ function ResultsContent() {
                                     style={{ ...pillButton, cursor: rerunning ? "wait" : "pointer" }}
                                 >
                                     {rerunning
-                                        ? t("Re-running...", "جارٍ إعادة التحليل...") /*  */
-                                        : t("Re-run analysis", "إعادة التحليل") /*  */}
+                                        ? t("Re-running...", "جارٍ إعادة التحليل...")
+                                        : t("Re-run analysis", "إعادة التحليل")}
                                 </button>
                                 {rerunError && (
                                     <p role="alert" style={{ margin: "10px 0 0" }}>{rerunError}</p>
@@ -1451,7 +1411,7 @@ function ResultsContent() {
                             >
                                 {t(
                                     "Results may not reflect the current policy. Re-run the analysis for the latest version.",
-                                    "قد لا تعكس النتائج السياسة الحالية. أعد تشغيل التحليل للحصول على أحدث نسخة." // 
+                                    "قد لا تعكس النتائج السياسة الحالية. أعد تشغيل التحليل للحصول على أحدث نسخة."
                                 )}
                             </p>
                         )}
@@ -1563,78 +1523,6 @@ function ResultsContent() {
                                         </span>
                                     </div>
 
-                                    {
-                                        <button
-                                            type="button"
-                                            onClick={handleSave}
-                                            aria-expanded={!session?.user ? showAuthPrompt : undefined}
-                                            disabled={saveStatus === "saving" || saveStatus === "saved"}
-                                            style={{
-                                                marginTop: 16,
-                                                padding: "8px 20px",
-                                                borderRadius: 10,
-                                                ...borders(p.accent),
-                                                background: saveStatus === "saved" ? p.accent : "transparent",
-                                                color: saveStatus === "saved" ? p.onAccent : p.accentText,
-                                                fontWeight: 700,
-                                                fontSize: "0.85rem",
-                                                cursor: "pointer"
-                                            }}
-                                        >
-                                            {saveStatus === "saved"
-                                                ? isArabic ? "تم الحفظ ✓" : "Saved ✓"
-                                                : saveStatus === "saving"
-                                                    ? isArabic ? "جارٍ الحفظ..." : "Saving..."
-                                                    : saveStatus === "error"
-                                                        ? isArabic ? "فشل الحفظ، أعد المحاولة" : "Save failed, try again"
-                                                        : isArabic ? "حفظ النتيجة" : "Save Result"}
-                                        </button>
-                                    }
-
-                                    {/* Signed-out visitors: Log in / Sign up appear only after they try to save */}
-                                    {!session?.user && showAuthPrompt && (
-                                        <div
-                                            role="region"
-                                            aria-label={isArabic ? "سجّل الدخول لحفظ النتيجة" : "Log in to save this result"}
-                                            style={{
-                                                marginTop: 12,
-                                                padding: "14px 16px",
-                                                maxWidth: 380,
-                                                background: p.altBg,
-                                                ...borders(p.border),
-                                                borderRadius: 12,
-                                                textAlign: "center"
-                                            }}
-                                        >
-                                            <p style={{ margin: "0 0 10px", color: p.text, fontSize: "0.88rem", lineHeight: 1.6 }}>
-                                                {isArabic
-                                                    ? "سجّل الدخول أو أنشئ حسابًا لحفظ هذه النتيجة والعودة إليها لاحقًا."
-                                                    : "Log in or create an account to save this result and come back to it later."}
-                                            </p>
-                                            <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>
-                                                <Link
-                                                    href={`/login?callbackUrl=${encodeURIComponent(`/results?id=${id}`)}`}
-                                                    style={{ ...pillButton, background: p.accent, color: p.onAccent, textDecoration: "none" }}
-                                                >
-                                                    {isArabic ? "تسجيل الدخول" : "Log in"}
-                                                </Link>
-                                                <Link
-                                                    href={`/signup?callbackUrl=${encodeURIComponent(`/results?id=${id}`)}`}
-                                                    style={{ ...pillButton, textDecoration: "none" }}
-                                                >
-                                                    {isArabic ? "إنشاء حساب" : "Sign up"}
-                                                </Link>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setShowAuthPrompt(false)}
-                                                    style={{ ...pillButton, background: "transparent", ...borders(p.border) }}
-                                                >
-                                                    {isArabic ? "إغلاق" : "Close"}
-                                                </button>
-                                            </div>
-                                        </div>
-                                    )}
-
                                     <ShareBar
                                         resultId={id}
                                         isArabic={isArabic}
@@ -1697,11 +1585,11 @@ function ResultsContent() {
                                             {result.analysisReason === "rate_limited"
                                                 ? t(
                                                     "This result used a basic check because the AI service was busy.",
-                                                    "استخدمت هذه النتيجة فحصًا أساسيًا لأن خدمة الذكاء الاصطناعي كانت مشغولة." // 
+                                                    "استخدمت هذه النتيجة فحصًا أساسيًا لأن خدمة الذكاء الاصطناعي كانت مشغولة."
                                                 )
                                                 : t(
                                                     "This result used a basic check because the AI service was unavailable.",
-                                                    "استخدمت هذه النتيجة فحصًا أساسيًا لأن خدمة الذكاء الاصطناعي لم تكن متاحة." // 
+                                                    "استخدمت هذه النتيجة فحصًا أساسيًا لأن خدمة الذكاء الاصطناعي لم تكن متاحة."
                                                 )}
                                         </p>
                                     )}
