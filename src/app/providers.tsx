@@ -1,6 +1,5 @@
 "use client";
 
-import { SessionProvider } from "next-auth/react";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { hasArPrefix, isLocalizable, toArabicPath, toEnglishPath } from "@/lib/lang";
@@ -135,18 +134,16 @@ export default function Providers({ children, initialLang = "en" }: { children: 
   };
 
   return (
-    <SessionProvider>
-      <ThemeContext.Provider
-        value={{
-          theme,
-          toggleTheme,
-          lang,
-          setLang: handleSetLang,
-          colors: getColors(theme === "dark"),
-        }}
-      >
-        {children}
-      </ThemeContext.Provider>
-    </SessionProvider>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        toggleTheme,
+        lang,
+        setLang: handleSetLang,
+        colors: getColors(theme === "dark"),
+      }}
+    >
+      {children}
+    </ThemeContext.Provider>
   );
 }

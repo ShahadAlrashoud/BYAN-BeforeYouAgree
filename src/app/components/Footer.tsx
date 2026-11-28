@@ -6,7 +6,6 @@ import { useTheme } from "../providers";
 import BYANLogo from "./BYANLogo";
 import FontSizeControl from "./FontSizeControl";
 import { stripArPrefix } from "@/lib/lang";
-import { ACCOUNT_V2 } from "@/lib/flags";
 
 const content = {
     en: {
@@ -39,7 +38,7 @@ const content = {
         compare: "مقارنة",
         howItWorks: "كيف يعمل",
         glossary: "المصطلحات", // NEW
-        analyzedSites: "المواقع المحللة", //  shown only when POPULAR_PAGE is on
+        analyzedSites: "المواقع المحللة", // shown only when POPULAR_PAGE is on
         report: "الإبلاغ عن نتيجة غير صحيحة",
         about: "من نحن",
         contact: "تواصل معنا",
@@ -157,8 +156,7 @@ export default function Footer({ showPopular = false }: { showPopular?: boolean 
                         {t.description}
                     </p>
 
-                    {/* Language toggle. With Account v2 on it is removed: the header control and Settings are the only places */}
-                    {!ACCOUNT_V2 && (
+                    {/* Language toggle */}
                     <div
                         role="group"
                         aria-label={t.language}
@@ -200,7 +198,6 @@ export default function Footer({ showPopular = false }: { showPopular?: boolean 
                             );
                         })}
                     </div>
-                    )}
 
                     {/* Text size control (A−, A, A+), moved here from the header */}
                     <div style={{ marginTop: 14, color: muted }}>
