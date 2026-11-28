@@ -1,6 +1,4 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "../auth/[...nextauth]/route";
 import { runAnalysisForUrl, runAnalysisForText, lookupCachedAnalysis } from "../analysisService";
 import { aiFlags, aiLimits, ALLOWANCE_PER_DAY, ALLOWANCE_WINDOW_SECONDS } from "@/lib/aiConfig";
 import { aiMessage } from "@/lib/aiMessages";
@@ -53,8 +51,8 @@ export async function POST(request) {
             );
         }
 
-        const session = await getServerSession(authOptions);
-        const userId = session?.user?.id || null;
+        // Accounts are removed, so every analysis is anonymous.
+        const userId = null;
 
         // 1) Cache check FIRST: before any rate limit, fetch or model call. Cached results always load,
         //    even when the daily budget is used up. Screenshots (text) are never cached.

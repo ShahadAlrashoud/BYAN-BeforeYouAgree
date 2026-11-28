@@ -1,9 +1,11 @@
+
+
 // Database helpers for the Account v2 features. Needs migrations/001_account_v2.sql.
 // Nothing here logs emails, user ids or result contents.
 import { neon } from "@neondatabase/serverless";
 import crypto from "crypto";
 
-const sql = neon(process.env.DATABASE_URL);
+const sql = (...args) => neon(process.env.DATABASE_URL)(...args);
 
 export const hashKey = (value) => crypto.createHash("sha256").update(String(value)).digest("hex");
 

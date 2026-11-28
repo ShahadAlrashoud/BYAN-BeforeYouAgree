@@ -5,11 +5,7 @@ import Link from "@/app/components/LocalizedLink";
 import { usePathname } from "next/navigation";
 import { useTheme } from "../providers";
 import BYANLogo from "./BYANLogo";
-import UserMenu from "./UserMenu";
 import { stripArPrefix } from "@/lib/lang";
-import { useSession } from "next-auth/react";
-import { ACCOUNT_V2 } from "@/lib/flags";
-import { S } from "../account/strings";
 
 /* ---------- Icons ---------- */
 
@@ -106,7 +102,7 @@ const content = {
         home: "الرئيسية",
         howItWorks: "كيف يعمل",
         compare: "مقارنة",
-        glossary: "المصطلحات", 
+        glossary: "المصطلحات",
         about: "من نحن",
         tryIt: "جرّب الآن", // [AR review pending] new header (NEW_HOME)
         analyzedSites: "المواقع المحللة", // [AR review pending] new header, shown only when POPULAR_PAGE is on
@@ -119,13 +115,13 @@ const content = {
 };
 
 /* ---------- Navigation ---------- */
-const navItems = [  
-    { href: "/", key: "home" },  
+const navItems = [
+    { href: "/", key: "home" },
 
-    { href: "/how-it-works", key: "howItWorks" },  
-        { href: "/compare", key: "compare" },  
-    { href: "/glossary", key: "glossary" },  
-    { href: "/about", key: "about" },  
+    { href: "/how-it-works", key: "howItWorks" },
+    { href: "/compare", key: "compare" },
+    { href: "/glossary", key: "glossary" },
+    { href: "/about", key: "about" },
 ] as const;
 
 /* New header (NEW_HOME): one menu, in this order. "Analyzed websites" is added only when POPULAR_PAGE is on. */
@@ -185,8 +181,6 @@ export default function Header({ newHome = false, showPopular = false }: { newHo
     const isDark = theme === "dark";
     const isAr = lang === "ar";
     const t = content[isAr ? "ar" : "en"];
-    const { status: sessionStatus } = useSession();
-    const signedIn = sessionStatus === "authenticated";
 
     // Header-specific tokens, driven by the shared theme colors
     const c = {
@@ -268,7 +262,7 @@ export default function Header({ newHome = false, showPopular = false }: { newHo
     });
 
     /* Compact language switch, with readable text labels */
-    const langToggle = (
+    const languageControl = (
         <div
             role="group"
             aria-label={t.language}
@@ -316,48 +310,6 @@ export default function Header({ newHome = false, showPopular = false }: { newHo
                     </button>
                 );
             })}
-        </div>
-    );
-
-    /* Account v2 language control: one place to SAVE the language is Settings.
-       Signed in: a link to Settings. Signed out: the working toggle above, so visitors can still switch. */
-    const a = S[isAr ? "ar" : "en"];
-    const currentName = isAr ? "العربية" : "English";
-    const langLink = (
-        <Link
-            href="/account/settings"
-            className="byan-lang-link"
-            aria-label={a.langLinkLabel(currentName)}
-            style={{
-                display: "inline-flex",
-                alignItems: "center",
-                minHeight: 32,
-                padding: "4px 14px",
-                borderRadius: 999,
-                border: `1px solid ${c.langBorder}`,
-                color: c.link,
-                fontSize: "0.82rem",
-                fontWeight: 600,
-                textDecoration: "none",
-            }}
-        >
-            <span lang={isAr ? "ar" : "en"}>{currentName}</span>
-        </Link>
-    );
-    const languageControl = !ACCOUNT_V2 ? (
-        langToggle
-    ) : signedIn ? (
-        langLink
-    ) : (
-        <div style={{ display: "flex", alignItems: "center" }}>
-            {langToggle}
-            {/* Read out by screen readers: which language is active right now */}
-            <span
-                role="status"
-                style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}
-            >
-                {a.langCurrent(currentName)}
-            </span>
         </div>
     );
 
@@ -470,16 +422,8 @@ export default function Header({ newHome = false, showPopular = false }: { newHo
                     </Link>
                 </div>
 
-                {/* End side: account menu (renders only for signed-in users) */}
-                <div
-                    style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifySelf: "end",
-                    }}
-                >
-                    <UserMenu />
-                </div>
+                {/* End side: empty, kept so the logo stays centered */}
+                <div />
             </div>
 
             {/* Desktop navigation: its own row under the centered logo */}
