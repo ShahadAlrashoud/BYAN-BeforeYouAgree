@@ -75,17 +75,7 @@ export async function serveCachedRecord(cached, { url, preferredLang, userId, re
         createdAt: new Date().toISOString(),
     };
     await saveResult(served);
-    if (userId) {
-        await createAnalysis({
-            id: served.id,
-            userId,
-            title: served.resolvedUrl || served.url,
-            query: served.url,
-            result: served.summaryEn,
-            riskScore: served.riskScore,
-            riskLevel: served.riskLevel,
-        });
-    }
+    
     return served;
 }
 
