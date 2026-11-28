@@ -74,7 +74,7 @@ const content = {
             },
             {
                 title: "Contact us",
-                body: [`For questions about these Terms, email [contact email].`]
+                body: [`For questions about these Terms, email contact@byan.website.`]
             }
         ]
     },
