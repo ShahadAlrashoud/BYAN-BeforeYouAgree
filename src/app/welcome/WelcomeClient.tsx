@@ -1,6 +1,6 @@
 "use client";
 
-// The welcome homepage (NEW_HOME). The demo is fixed text: no request, no model call, nothing saved.
+// Welcome homepage (NEW_HOME). The demo is fixed text: no request, no model call, nothing saved.
 import type { CSSProperties } from "react";
 import Link from "@/app/components/LocalizedLink";
 import { useTheme } from "../providers";
@@ -9,7 +9,8 @@ import { popularStrings } from "../popular/strings";
 import { welcomeStrings } from "./strings";
 
 const GAUGE_ARC = Math.PI * 60; // length of the semicircle
-const DEMO_SCORE = 45; // falls in the Moderate band (30–59) shown in the demo
+const DEMO_SCORE = 45; // Moderate band (30–59)
+const MAX_SCORE = 100;
 
 const css = `
 .wl-root {
@@ -88,34 +89,6 @@ const css = `
   color: var(--wl-heading);
 }
 
-/* Steps */
-.wl-steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.wl-step {
-  background: var(--wl-card);
-  border: 1px solid var(--wl-border);
-  border-radius: 16px;
-  padding: 18px;
-}
-.wl-step-num {
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--wl-accent-soft);
-  color: var(--wl-accent-text);
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-.wl-step-text { margin: 10px 0 0; color: var(--wl-heading); font-size: 0.95rem; }
-
 /* Demo card */
 .wl-card {
   background: var(--wl-card);
@@ -134,7 +107,6 @@ const css = `
   font-size: 0.8rem;
   font-weight: 700;
 }
-.wl-site { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; }
 .wl-gauge { text-align: center; margin: 0 0 16px; }
 .wl-gauge-arc { transition: stroke-dashoffset 1.1s cubic-bezier(0.4, 0, 0.2, 1); }
 .wl-gauge-label { margin: 4px 0 0; font-size: 0.85rem; font-weight: 700; color: var(--wl-heading); }
@@ -168,8 +140,13 @@ const css = `
 .wl-demo-note { margin: 16px 0 0; color: var(--wl-body); font-size: 0.82rem; line-height: 1.6; }
 .wl-inline-link { color: var(--wl-accent-text); font-weight: 700; }
 
-/* Popular link card */
-.wl-popular {
+/* Link cards (How it works / Analyzed websites) */
+.wl-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.wl-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -182,20 +159,20 @@ const css = `
   color: var(--wl-heading);
   transition: border-color 0.15s ease;
 }
-.wl-popular:hover { border-color: var(--wl-accent); }
-.wl-popular-title { font-weight: 700; }
-.wl-popular-cta { color: var(--wl-accent-text); font-weight: 700; white-space: nowrap; }
+.wl-link:hover { border-color: var(--wl-accent); }
+.wl-link-title { font-weight: 700; }
+.wl-link-cta { color: var(--wl-accent-text); font-weight: 700; white-space: nowrap; }
 
 /* Responsive */
 @media (max-width: 760px) {
   .wl-hero-inner { padding: 48px 20px 32px; }
-  .wl-steps { grid-template-columns: 1fr; }
   .wl-cta { width: 100%; max-width: 320px; }
   .wl-card { padding: 18px; }
+  .wl-links { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wl-cta, .wl-popular, .wl-gauge-arc { transition: none; }
+  .wl-cta, .wl-link, .wl-gauge-arc { transition: none; }
   .wl-cta:hover { transform: none; }
 }
 `;
@@ -213,10 +190,12 @@ export default function WelcomeClient({
   const isAr = L === "ar";
   const t = welcomeStrings[L];
   const p = popularStrings[L];
+  const arrow = isAr ? "←" : "→"; // the arrow must point forward in each direction
 
   const gaugeOffset = GAUGE_ARC * (1 - DEMO_SCORE / 100);
-  const scoreText = isAr ? DEMO_SCORE.toLocaleString("ar-SA") : String(DEMO_SCORE);
-  const maxText = isAr ? (100).toLocaleString("ar-SA") : "100";
+  const fmt = (n: number) => (isAr ? n.toLocaleString("ar-SA") : String(n));
+  const scoreText = fmt(DEMO_SCORE);
+  const maxText = fmt(MAX_SCORE);
 
   // Theme values reach the stylesheet as custom properties.
   const vars = {
@@ -258,23 +237,6 @@ export default function WelcomeClient({
       </section>
 
       <div className="wl-content">
-        {/* How it works */}
-        <section aria-labelledby="welcome-steps">
-          <h2 id="welcome-steps" className="wl-section-title">
-            {t.stepsTitle}
-          </h2>
-          <ol className="wl-steps">
-            {t.steps.map((step, i) => (
-              <li key={i} className="wl-step">
-                <span className="wl-step-num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <p className="wl-step-text">{step}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
         {/* Sample analysis: fixed text, not a real result */}
         <section aria-labelledby="welcome-demo">
           <h2 id="welcome-demo" className="wl-section-title">
@@ -348,13 +310,24 @@ export default function WelcomeClient({
           </article>
         </section>
 
-        {/* Popular: one link to the page that already exists */}
-        {showPopular && (
-          <Link href="/popular" className="wl-popular">
-            <span className="wl-popular-title">{t.cardsTitle}</span>
-            <span className="wl-popular-cta">{t.viewAll} →</span>
+        {/* Where to go next: one place for the explanation, one for real examples */}
+        <nav className="wl-links" aria-label={t.linksLabel}>
+          <Link href="/how-it-works" className="wl-link">
+            <span className="wl-link-title">{t.howTitle}</span>
+            <span className="wl-link-cta">
+              {t.howCta} {arrow}
+            </span>
           </Link>
-        )}
+
+          {showPopular && (
+            <Link href="/popular" className="wl-link">
+              <span className="wl-link-title">{t.cardsTitle}</span>
+              <span className="wl-link-cta">
+                {t.viewAll} {arrow}
+              </span>
+            </Link>
+          )}
+        </nav>
       </div>
     </div>
   );

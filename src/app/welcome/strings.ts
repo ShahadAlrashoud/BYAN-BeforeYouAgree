@@ -1,13 +1,7 @@
 export const welcomeStrings = {
     en: {
         title: "Understand a privacy policy before you agree to it",
-        intro: "BYAN reads a website's Privacy Policy or Terms of Service and shows the clauses that may affect you, each with a word-for-word quote from the original text.",
-        stepsTitle: "How it works",
-        steps: [
-            "Give BYAN a link to a policy page.",
-            "BYAN finds the risky clauses and checks each one against the original text.",
-            "You get a plain-language summary and a risk category: Low, Moderate Risk or High Risk.",
-        ],
+        intro: "Paste a link to a website's Privacy Policy or Terms of Service. BYAN shows the clauses that may affect you, each with a word-for-word quote.",
         allowance: "Each visitor can run one new analysis per day. Results BYAN has already analyzed recently open without using it. No sign-up is needed.",
         tryIt: "Try it",
         demoTitle: "See an example",
@@ -30,6 +24,9 @@ export const welcomeStrings = {
         ],
         demoNote: "Made-up text for illustration. It was not produced by an analysis, and nothing is saved.",
         disclaimerLink: "Read the disclaimer",
+        howTitle: "How BYAN works",
+        howCta: "Learn more",
+        linksLabel: "More links",
         cardsTitle: "Recently analyzed websites",
         cardsNote: "Websites analyzed at least 5 times in the last 30 days. A count says nothing about trust.",
         viewAll: "View all",
@@ -37,18 +34,11 @@ export const welcomeStrings = {
     ar: {
         // [AR review pending]
         title: "افهم سياسة الخصوصية قبل أن توافق عليها",
-        intro: "يقرأ بيان سياسة الخصوصية أو شروط الخدمة لأي موقع، ويعرض البنود التي قد تؤثر عليك، مع اقتباس حرفي من النص الأصلي لكل بند.",
-        stepsTitle: "كيف يعمل",
-        steps: [
-            "أعطِ بيان رابط صفحة السياسة.",
-            "يجد بيان البنود الخطرة ويتحقق من كل بند مقابل النص الأصلي.",
-            "تحصل على ملخص مبسّط وتصنيف للمخاطر: منخفض أو متوسط الخطورة أو عالي الخطورة.", // [AR review pending]
-        ],
+        intro: "ألصق رابط سياسة الخصوصية أو شروط الخدمة لأي موقع. يعرض بيان البنود التي قد تؤثر عليك، ومع كل بند اقتباس حرفي من النص الأصلي.",
         allowance: "يمكن لكل زائر إجراء تحليل جديد واحد في اليوم. النتائج التي حللها بيان مؤخرًا تُفتح دون استهلاكه. لا حاجة إلى التسجيل.",
         tryIt: "جرّب الآن",
         demoTitle: "شاهد مثالًا",
         demoLabel: "مثال، وليس تحليلًا حقيقيًا",
-        demoSite: "خدمة نموذجية (وهمية)",
         demoSummary: "هذه الخدمة الوهمية تشارك بعض البيانات مع شركاء وتحتفظ بالبيانات لمدة طويلة.",
         demoQuoteLabel: "اقتباس من السياسة (وهمي)",
         demoScoreLabel: "درجة المخاطر", // [AR review pending]
@@ -67,6 +57,9 @@ export const welcomeStrings = {
         ],
         demoNote: "نص مختلق للتوضيح فقط. لم يُنتَج بتحليل ولا يُحفظ شيء.",
         disclaimerLink: "اقرأ إخلاء المسؤولية",
+        howTitle: "كيف يعمل بيان", 
+        howCta: "اعرف المزيد", 
+        linksLabel: "روابط إضافية", 
         cardsTitle: "مواقع حُللت مؤخرًا",
         cardsNote: "مواقع حُللت 5 مرات على الأقل خلال آخر 30 يومًا. العدد لا يدل على الموثوقية.",
         viewAll: "عرض الكل",
