@@ -15,7 +15,7 @@ export const popularStrings = {
         score: "Risk score",
         lastAnalyzed: "Last analyzed",
         view: "View result",
-        levels: { safe: "Low", moderate: "Moderate Risk", high: "High Risk" },
+        levels: { Low: "Low", moderate: "Moderate Risk", high: "High Risk" },
     },
     ar: {
         // 

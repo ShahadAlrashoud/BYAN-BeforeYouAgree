@@ -11,24 +11,24 @@ import { isNearHighBoundary, resultAge, displayRiskLabel } from "@/lib/resultDis
 // Light-mode text colors darkened to reach 4.5:1 contrast on their backgrounds
 
 const RISK_LIGHT = {
-    safe: { ring: "#86d9a4", bg: "#eafcf1", text: "#2b6b49" },
+    low: { ring: "#86d9a4", bg: "#eafcf1", text: "#2b6b49" },
     moderate: { ring: "#f2c96b", bg: "#fdf6e3", text: "#7a5c12" },
     high: { ring: "#f19a9a", bg: "#fdecec", text: "#a03636" }
 };
 
 const RISK_DARK = {
-    safe: { ring: "#86d9a4", bg: "rgba(134,217,164,0.12)", text: "#86d9a4" },
+    low: { ring: "#86d9a4", bg: "rgba(134,217,164,0.12)", text: "#86d9a4" },
     moderate: { ring: "#f2c96b", bg: "rgba(242,201,107,0.12)", text: "#f2c96b" },
     high: { ring: "#f19a9a", bg: "rgba(241,154,154,0.12)", text: "#f19a9a" }
 };
 
 // Symbols so risk is never shown by color alone
-const TIER_SYMBOL = { safe: "✓", moderate: "!", high: "▲" };
+const TIER_SYMBOL = { low: "✓", moderate: "!", high: "▲" };
 
 function getRiskTier(riskLevel) {
     if (!riskLevel) return "moderate";
     const level = riskLevel.toLowerCase();
-    if (level.includes("safe")) return "safe";
+    if (level.includes("low") || level.includes("safe")) return "low";
     if (level.includes("high")) return "high";
     return "moderate";
 }
@@ -36,7 +36,7 @@ function getRiskTier(riskLevel) {
 function weightTier(weight) {
     if (weight >= 15) return "high";
     if (weight >= 8) return "moderate";
-    return "safe";
+    return "low";
 }
 
 function getHostname(url) {
@@ -47,7 +47,7 @@ function getHostname(url) {
     }
 }
 
-const SEVERITY_TIER = { high: "high", medium: "moderate", low: "safe" };
+const SEVERITY_TIER = { high: "high", medium: "moderate", low: "low" };
 const SEVERITY_LABEL = {
     high: { en: "High", ar: "عالي" },
     medium: { en: "Medium", ar: "متوسط" },
@@ -215,7 +215,7 @@ function FindingCard({ finding, isArabic, index }) {
                         “{finding.evidence || finding.evidenceQuote}”
                     </blockquote>
                     {finding.verified && (
-                        <span style={{ display: "inline-block", marginTop: 6, fontSize: "0.75rem", color: p.risk.safe.text, fontWeight: 600 }}>
+                        <span style={{ display: "inline-block", marginTop: 6, fontSize: "0.75rem", color: p.risk.low.text, fontWeight: 600 }}>
                             ✓ {finding.matchType === "exact"
                                 ? t("Verified: exact match in the policy", "تم التحقق: مطابق تمامًا لنص السياسة")
                                 : t(`Verified: close match (${Math.round((finding.matchScore || 0) * 100)}%)`,
@@ -513,7 +513,7 @@ function SiteColumn({ data, tier, label, host, isArabic }) {
                 }}
             >
                 <span aria-hidden="true">{TIER_SYMBOL[tier]} </span>
-                {displayRiskLabel(data.riskLevel)}
+                {displayRiskLabel(data.riskLevel, isArabic ? "ar" : "en")}
             </span>
         </div>
     );
@@ -538,10 +538,10 @@ function ComparisonPanel({ current, other, isArabic, onClear }) {
             ? `مستوى المخاطر متقارب (فرق ${absDiff} نقاط).`
             : `Both sites have a similar risk level (${absDiff} point difference).`;
     } else if (diff > 0) {
-        verdictTier = "safe";
+        verdictTier = "low";
         verdict = isArabic
             ? `${hostA} أكثر أمانًا بفارق ${absDiff} نقطة.`
-            : `${hostA} is safer by ${absDiff} points.`;
+            : `${hostA} is lower by ${absDiff} points.`;
     } else {
         verdictTier = "high";
         verdict = isArabic
@@ -668,10 +668,10 @@ function ComparisonPanel({ current, other, isArabic, onClear }) {
                             return (
                                 <tr key={s.label}>
                                     <th scope="row" style={labelCellStyle}>{s.label}</th>
-                                    <td style={{ ...cellStyle, fontWeight: win.a ? 700 : 400, color: win.a ? p.risk.safe.text : p.text }}>
+                                    <td style={{ ...cellStyle, fontWeight: win.a ? 700 : 400, color: win.a ? p.risk.low.text : p.text }}>
                                         {s.a}{win.a ? <span aria-hidden="true"> ✓</span> : null}
                                     </td>
-                                    <td style={{ ...cellStyle, fontWeight: win.b ? 700 : 400, color: win.b ? p.risk.safe.text : p.text }}>
+                                    <td style={{ ...cellStyle, fontWeight: win.b ? 700 : 400, color: win.b ? p.risk.low.text : p.text }}>
                                         {s.b}{win.b ? <span aria-hidden="true"> ✓</span> : null}
                                     </td>
                                 </tr>
@@ -1615,7 +1615,7 @@ function ResultsContent() {
                                             <RiskScaleBar
                                                 score={result.riskScore}
                                                 tier={tier}
-                                                levelText={displayRiskLabel(result.riskLevel)}
+                                                levelText={displayRiskLabel(result.riskLevel, displayLang)}
                                                 isArabic={isArabic}
                                             />
                                         ) : (
@@ -1635,7 +1635,7 @@ function ResultsContent() {
                                                 }}
                                             >
                                                 <span aria-hidden="true">{TIER_SYMBOL[tier]} </span>
-                                                {displayRiskLabel(result.riskLevel)}
+                                                {displayRiskLabel(result.riskLevel, displayLang)}
                                             </span>
                                         )}
                                     </div>

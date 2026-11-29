@@ -10,19 +10,20 @@ export const OLD_RESULT_DAYS = 30;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// The existing three labels, read the same way the rest of the site reads them: "safe" | "moderate" | "high".
+// The stored labels are "Safe" | "Moderate Risk" | "High Risk". "Low" is also accepted, in case a record uses it.
+// Returns "low" | "moderate" | "high".
 export function riskTier(riskLevel) {
     const l = String(riskLevel || "").toLowerCase();
-    if (l.includes("safe")) return "safe";
+    if (l.includes("safe") || l.includes("low")) return "low";
     if (l.includes("high")) return "high";
     return "moderate";
 }
 
-// The label SHOWN for a stored risk level. Display only: the stored value ("Safe", "Moderate Risk", "High Risk")
-// is never changed. Stored "Safe" is shown as "Low".
+// The label SHOWN for a stored risk level. Display only: the stored value is never changed.
+// Stored "Safe" is shown as "Low".
 const DISPLAY_LABEL = {
-    en: { safe: "Low", moderate: "Moderate Risk", high: "High Risk" },
-    ar: { safe: "منخفض", moderate: "متوسط الخطورة", high: "عالي الخطورة" }, // "منخفض" is [AR review pending]
+    en: { low: "Low", moderate: "Moderate Risk", high: "High Risk" },
+    ar: { low: "منخفض", moderate: "متوسط الخطورة", high: "عالي الخطورة" } // "منخفض" is [AR review pending]
 };
 export function displayRiskLabel(riskLevel, lang = "en") {
     return DISPLAY_LABEL[lang === "ar" ? "ar" : "en"][riskTier(riskLevel)];
