@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useTheme } from "../providers";
 import { popularStrings } from "./strings";
+import { displayRiskLabel } from "@/lib/resultDisplay";
 
 type Entry = {
     domain: string;
@@ -12,14 +13,6 @@ type Entry = {
     count: number;
     resultId: string;
 };
-
-// Same level detection the results page uses (the stored English level name is never changed)
-function levelTier(level: string): "safe" | "moderate" | "high" {
-    const l = level.toLowerCase();
-    if (l.includes("safe")) return "safe";
-    if (l.includes("high")) return "high";
-    return "moderate";
-}
 
 export default function PopularClient({ entries, unavailable }: { entries: Entry[]; unavailable: boolean }) {
     const { theme, lang, colors: themeColors } = useTheme();
@@ -84,7 +77,7 @@ export default function PopularClient({ entries, unavailable }: { entries: Entry
                                     {e.domain}
                                 </h2>
                                 <p style={{ margin: "0 0 4px", color: body, fontSize: "0.9rem" }}>
-                                    {t.score}: {e.riskScore}/100 · {t.levels[levelTier(e.riskLevel)]}
+                                    {t.score}: {e.riskScore}/100 · {displayRiskLabel(e.riskLevel, isAr ? "ar" : "en")}
                                 </p>
                                 <p style={{ margin: "0 0 4px", color: body, fontSize: "0.9rem" }}>
                                     {t.lastAnalyzed}: <time dateTime={e.analyzedAt}>{formatDate(e.analyzedAt)}</time>
