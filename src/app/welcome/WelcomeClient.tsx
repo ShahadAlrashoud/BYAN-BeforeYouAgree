@@ -174,15 +174,27 @@ const css = `
   color: var(--wl-body);
 }
  
-.wl-summary-box { margin: 20px 0 28px; }
-.wl-box {
-  border: 1px solid var(--wl-border);
-  border-radius: 12px;
-  padding: 14px 16px;
-  background: var(--wl-card);
-  border-inline-start: 4px solid var(--wl-medium);
+.wl-summary-box {
+  margin: 20px 0 28px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--wl-medium);
+  background: color-mix(in srgb, var(--wl-medium) 10%, transparent);
 }
-.wl-summary { margin: 0; color: var(--wl-heading); line-height: 1.7; }
+.wl-summary-head { display: flex; align-items: center; gap: 8px; margin-block-end: 10px; }
+.wl-summary-head .wl-sub-label { margin: 0; color: var(--wl-medium); text-transform: uppercase; }
+.wl-summary-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--wl-medium);
+  color: #1f2937;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.wl-summary { margin: 0; color: var(--wl-heading); font-size: 1.02rem; line-height: 1.8; }
  
 .wl-sub-label {
   margin: 0 0 6px;
@@ -358,8 +370,11 @@ export default function WelcomeClient({
               </div>
             </div>
  
-            <div className="wl-box wl-summary-box">
-              <p className="wl-sub-label">{t.demoSummaryLabel}</p>
+            <div className="wl-summary-box">
+              <div className="wl-summary-head">
+                <span className="wl-summary-badge" aria-hidden="true">!</span>
+                <p className="wl-sub-label">{t.demoSummaryLabel}</p>
+              </div>
               <p className="wl-summary">{t.demoSummary}</p>
             </div>
  

@@ -385,7 +385,7 @@ function RiskScaleBar({ score, tier, levelText, isArabic = false }) {
         <div
             role="img"
             aria-label={isArabic ? "تصنيف المخاطر" : "Risk category"}
-            style={{ position: "relative", width: "100%", maxWidth: 420, margin: "0 auto", paddingTop: 72 }}
+            style={{ position: "relative", width: 420, maxWidth: "100%", margin: "0 auto", paddingTop: 72 }}
         >
             <div
                 aria-hidden="true"
@@ -1656,21 +1656,46 @@ function ResultsContent() {
                                 <div
                                     id="tour-summary"
                                     style={{
-                                        background: p.altBg,
-                                        borderTop: `1px solid ${p.border}`,
-                                        borderBottom: `1px solid ${p.border}`,
-                                        borderLeft: isArabic ? `1px solid ${p.border}` : `4px solid ${colors.ring}`,
-                                        borderRight: isArabic ? `4px solid ${colors.ring}` : `1px solid ${p.border}`,
-                                        borderRadius: 14,
-                                        padding: "18px 20px",
+                                        background: colors.bg,
+                                        border: `1px solid ${colors.ring}`,
+                                        borderRadius: 16,
+                                        padding: "20px 22px",
                                         marginBottom: 32,
+                                        textAlign,
                                         ...highlight("tour-summary")
                                     }}
                                 >
-                                    <h2 style={{ ...sectionTitle, margin: "0 0 8px" }}>
-                                        {isArabic ? "الملخص" : "Summary"}
-                                    </h2>
-                                    <p style={{ margin: 0, color: p.text, lineHeight: 1.7, fontSize: "0.95rem" }}>
+                                    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
+                                        <span
+                                            aria-hidden="true"
+                                            style={{
+                                                display: "inline-grid",
+                                                placeItems: "center",
+                                                width: 24,
+                                                height: 24,
+                                                borderRadius: "50%",
+                                                background: colors.ring,
+                                                color: "#1f2937",
+                                                fontSize: "0.8rem",
+                                                fontWeight: 800
+                                            }}
+                                        >
+                                            {TIER_SYMBOL[tier]}
+                                        </span>
+                                        <h2
+                                            style={{
+                                                margin: 0,
+                                                color: colors.text,
+                                                fontSize: "0.8rem",
+                                                fontWeight: 800,
+                                                letterSpacing: isArabic ? "0" : "0.06em",
+                                                textTransform: isArabic ? "none" : "uppercase"
+                                            }}
+                                        >
+                                            {isArabic ? "الملخص" : "Summary"}
+                                        </h2>
+                                    </div>
+                                    <p style={{ margin: 0, color: p.text, lineHeight: 1.8, fontSize: "1.02rem" }}>
                                         {activeSummary}
                                     </p>
                                 </div>
