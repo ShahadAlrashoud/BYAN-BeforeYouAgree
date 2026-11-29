@@ -32,6 +32,7 @@ export async function POST(request) {
         const body = await request.json();
         const url = body?.url?.trim();
         const text = body?.text?.trim();
+        const source = body?.source === "screenshot" ? "screenshot" : "text";
         preferredLang = body?.lang === "ar" ? "ar" : "en";
 
         if (!url && !text) {
@@ -111,8 +112,9 @@ export async function POST(request) {
         }
 
         const result = text
-            ? await runAnalysisForText(text, preferredLang, userId, tier)
-            : await runAnalysisForUrl(url, preferredLang, userId, tier);
+            ? await runAnalysisForText(text, preferredLang, userId, tier, source):
+              await runAnalysisForUrl(url, preferredLang, userId, tier);
+            
 
         return NextResponse.json({ id: result.id, fromCache: false }, { status: 200 });
     } catch (error) {

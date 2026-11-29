@@ -361,6 +361,112 @@ function ScoreCircle({ score, tier, size = 180, isArabic = false, hideNumber = f
     );
 }
 
+// NEW_HOME: the score as a horizontal scale. The marker moves to the score; like hideNumber, no number is printed.
+const SCALE_GRADIENT = "#22c55e 0%, #84cc16 25%, #eab308 50%, #f97316 75%, #ef4444 100%"; // low (green) to high (red)
+
+function RiskScaleBar({ score, tier, levelText, isArabic = false }) {
+    const p = usePalette();
+    const reduced = usePrefersReducedMotion();
+    const colors = p.risk[tier];
+    const [progress, setProgress] = useState(0);
+
+    useEffect(() => {
+        if (reduced) {
+            setProgress(score);
+            return undefined;
+        }
+        const timeout = setTimeout(() => setProgress(score), 100);
+        return () => clearTimeout(timeout);
+    }, [score, reduced]);
+
+    const ends = isArabic ? ["خطر منخفض", "خطر عالٍ"] : ["Low risk", "High risk"]; // [AR review pending]
+
+    return (
+        <div
+            role="img"
+            aria-label={isArabic ? "تصنيف المخاطر" : "Risk category"}
+            style={{ position: "relative", width: "100%", maxWidth: 420, margin: "0 auto", paddingTop: 72 }}
+        >
+            <div
+                aria-hidden="true"
+                style={{
+                    position: "relative",
+                    height: 22,
+                    borderRadius: 999,
+                    border: `4px solid ${p.altBg}`,
+                    background: `linear-gradient(${isArabic ? "to left" : "to right"}, ${SCALE_GRADIENT})`,
+                    boxShadow: "0 2px 10px rgba(0,0,0,0.12)"
+                }}
+            >
+                <div
+                    style={{
+                        position: "absolute",
+                        top: "50%",
+                        width: 0,
+                        height: 0,
+                        insetInlineStart: `${progress}%`,
+                        transition: reduced ? "none" : "inset-inline-start 1s ease-out"
+                    }}
+                >
+                    <div
+                        style={{
+                            position: "absolute",
+                            left: 0,
+                            top: 0,
+                            transform: "translate(-50%, -50%)",
+                            width: 34,
+                            height: 34,
+                            borderRadius: "50%",
+                            background: "#fff",
+                            border: `6px solid ${colors.ring}`,
+                            boxShadow: `0 0 0 4px ${p.altBg}, 0 2px 8px rgba(0,0,0,0.25)`
+                        }}
+                    />
+                    <div
+                        style={{
+                            position: "absolute",
+                            left: 0,
+                            bottom: 30,
+                            transform: "translateX(-50%)",
+                            whiteSpace: "nowrap",
+                            padding: "6px 12px",
+                            borderRadius: 10,
+                            background: colors.ring,
+                            color: "#fff",
+                            fontWeight: 800,
+                            fontSize: "0.95rem",
+                            boxShadow: "0 2px 8px rgba(0,0,0,0.2)"
+                        }}
+                    >
+                        <span aria-hidden="true">{TIER_SYMBOL[tier]} </span>
+                        {levelText}
+                        <span
+                            style={{
+                                position: "absolute",
+                                left: "50%",
+                                top: "100%",
+                                transform: "translateX(-50%)",
+                                width: 0,
+                                height: 0,
+                                borderLeft: "6px solid transparent",
+                                borderRight: "6px solid transparent",
+                                borderTop: `6px solid ${colors.ring}`
+                            }}
+                        />
+                    </div>
+                </div>
+            </div>
+            <div
+                aria-hidden="true"
+                style={{ display: "flex", justifyContent: "space-between", marginTop: 12, fontSize: "0.78rem", color: p.body }}
+            >
+                <span>{ends[0]}</span>
+                <span>{ends[1]}</span>
+            </div>
+        </div>
+    );
+}
+
 /* ---------- Comparison ---------- */
 
 function SiteColumn({ data, tier, label, host, isArabic }) {
@@ -1505,22 +1611,33 @@ function ResultsContent() {
                                 {/* Score */}
                                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 32 }}>
                                     <div id="tour-score" style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: 8, ...highlight("tour-score") }}>
-                                        <ScoreCircle score={result.riskScore} tier={tier} isArabic={isArabic} hideNumber={newHome} />
-                                        <span
-                                            style={{
-                                                marginTop: 16,
-                                                padding: "6px 18px",
-                                                borderRadius: 999,
-                                                background: colors.bg,
-                                                color: colors.text,
-                                                ...borders(colors.ring, 1.5),
-                                                fontWeight: 600,
-                                                fontSize: "0.95rem"
-                                            }}
-                                        >
-                                            <span aria-hidden="true">{TIER_SYMBOL[tier]} </span>
-                                            {displayRiskLabel(result.riskLevel)}
-                                        </span>
+                                        {newHome ? (
+                                            <RiskScaleBar
+                                                score={result.riskScore}
+                                                tier={tier}
+                                                levelText={displayRiskLabel(result.riskLevel)}
+                                                isArabic={isArabic}
+                                            />
+                                        ) : (
+                                            <ScoreCircle score={result.riskScore} tier={tier} isArabic={isArabic} />
+                                        )}
+                                        {!newHome && (
+                                            <span
+                                                style={{
+                                                    marginTop: 16,
+                                                    padding: "6px 18px",
+                                                    borderRadius: 999,
+                                                    background: colors.bg,
+                                                    color: colors.text,
+                                                    ...borders(colors.ring, 1.5),
+                                                    fontWeight: 600,
+                                                    fontSize: "0.95rem"
+                                                }}
+                                            >
+                                                <span aria-hidden="true">{TIER_SYMBOL[tier]} </span>
+                                                {displayRiskLabel(result.riskLevel)}
+                                            </span>
+                                        )}
                                     </div>
 
                                     <ShareBar

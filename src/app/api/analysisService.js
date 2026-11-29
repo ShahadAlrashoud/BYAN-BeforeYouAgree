@@ -473,17 +473,16 @@ export async function runAnalysisForUrl(rawUrl, preferredLang = "en", userId = n
     return buildAndSaveRecord({ policyText, url, resolvedUrl, preferredLang, userId, cacheKey, tier });
 }
 
-export async function runAnalysisForText(text, preferredLang = "en", userId = null, tier = "free") {
+export async function runAnalysisForText(text, preferredLang = "en", userId = null, tier = "free", source = "text") {
     const policyText = (text || "").replace(/\s+/g, " ").trim();
 
     if (policyText.length < 50) {
         throw new Error("Not enough text to analyze.");
     }
 
-    // Screenshots have no URL, so use a placeholder label
-    const label = "Screenshot";
-
-    return buildAndSaveRecord({
+    // Pasted text and screenshots both arrive as text; the label records which one it was
+    const label = source === "screenshot" ? "Screenshot" : "Pasted text";
+       return buildAndSaveRecord({
         policyText,
         url: label,
         resolvedUrl: label,

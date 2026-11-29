@@ -91,7 +91,7 @@ export default function AnalyzeInput() {
             const res = await fetch("/api/analyze", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ text: text.trim(), lang, tier }),
+body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
             });
             const data = await res.json().catch(() => ({}));
             if (!res.ok || !data?.id) {
