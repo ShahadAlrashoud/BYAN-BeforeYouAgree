@@ -6,8 +6,8 @@ export const welcomeStrings = {
         tryIt: "Try it",
         demoTitle: "See an example",
         demoLabel: "Example, not a real analysis",
-        demoSummary: "This fictional service shares some data with partners and keeps data for a long time.",
-        demoQuoteLabel: "Quote from the policy (fictional)",
+        demoSummary: "This fictional service shares some data with partners and keeps data for an unlimited time.",
+        demoQuoteLabel: "Quote from the policy",
         demoScoreLabel: "Risk score",
         demoLevel: "Moderate Risk",
         demoFindings: [
@@ -22,7 +22,7 @@ export const welcomeStrings = {
                 plain: "Your data may be stored for an unlimited time.",
             },
         ],
-        demoNote: "Made-up text for illustration. It was not produced by an analysis, and nothing is saved.",
+        demoNote: "Illustration only. Nothing here was analyzed or saved.",
         disclaimerLink: "Read the disclaimer",
         howTitle: "How BYAN works",
         howCta: "Learn more",
@@ -39,8 +39,8 @@ export const welcomeStrings = {
         tryIt: "جرّب الآن",
         demoTitle: "شاهد مثالًا",
         demoLabel: "مثال، وليس تحليلًا حقيقيًا",
-        demoSummary: "هذه الخدمة الوهمية تشارك بعض البيانات مع شركاء وتحتفظ بالبيانات لمدة طويلة.",
-        demoQuoteLabel: "اقتباس من السياسة (وهمي)",
+        demoSummary: "هذه الخدمة الوهمية تشارك بعض البيانات مع شركاء وتحتفظ بها لمدة غير محددة.",
+        demoQuoteLabel: "اقتباس من السياسة",
         demoScoreLabel: "درجة المخاطر", // [AR review pending]
         demoLevel: "خطر متوسط", // [AR review pending]
         demoFindings: [
@@ -55,7 +55,7 @@ export const welcomeStrings = {
                 plain: "قد تبقى بياناتك مخزنة لمدة غير محددة.",
             },
         ],
-        demoNote: "نص مختلق للتوضيح فقط. لم يُنتَج بتحليل ولا يُحفظ شيء.",
+        demoNote: "توضيح فقط. لم يُحلَّل شيء ولم يُحفظ شيء.",
         disclaimerLink: "اقرأ إخلاء المسؤولية",
         howTitle: "كيف يعمل بيان", 
         howCta: "اعرف المزيد", 

@@ -92,11 +92,11 @@ const css = `
 /* Demo card */
 .wl-card {
   background: var(--wl-card);
-  border: 1px solid var(--wl-border);
-  border-inline-start: 4px solid var(--wl-accent);
+  border: 1px solid var(--wl-card-border);
   border-radius: 16px;
   padding: 22px 24px;
 }
+
 .wl-chip {
   display: inline-block;
   margin-block-end: 10px;
@@ -211,6 +211,7 @@ export default function WelcomeClient({
     "--wl-accent-text": c.accentText,
     "--wl-on-accent": c.onAccent,
     "--wl-medium": c.medium,
+    "--wl-card-border": isDark ? "#1f2937" : "#e2e8f0",
   } as CSSProperties;
 
   return (
