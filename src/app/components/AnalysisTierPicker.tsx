@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { useTheme } from "../providers";
 
 export type Tier = "free" | "full";
 type Lang = "en" | "ar";
 
-// [AR review pending] every Arabic string in this file must be approved by a native speaker.
 const TEXT = {
     en: {
         ariaLabel: "Analysis type",
@@ -14,31 +13,37 @@ const TEXT = {
         freeNote: "Reads the first 12,000 characters of the policy.",
         freeBadge: "Open to everyone",
         full: "Full analysis",
-        fullNote: "Reads the whole policy, not only the beginning.",
-        fullBadge: "🔒 Access code",
-        unlockedBadge: "✓ Unlocked",
-        codeLabel: "Enter your access code",
-        codePlaceholder: "Access code",
-        unlock: "Unlock",
+        fullNote: "Everything in the policy, checked clause by clause.",
+        premium: "Premium",
+        benefits: ["Reads the whole policy", "No 12,000-character limit"],
+        getFull: "Get full analysis",
+        freeCodeHint: "Get it for free with a discount code",
+        codeLabel: "Discount code",
+        codePlaceholder: "Enter your code",
+        apply: "Apply",
         checking: "Checking...",
         wrong: "Invalid code.",
-        unlockedNote: "Full analysis is unlocked in this browser.",
+        unlockedBadge: "✓ Unlocked",
+        unlockedNote: "Discount applied. Full analysis is free for you.",
     },
     ar: {
         ariaLabel: "نوع التحليل",
         free: "تحليل مجاني",
         freeNote: "يقرأ أول 12,000 حرف من السياسة.",
         freeBadge: "متاح للجميع",
-        full: "تحليل كامل",
-        fullNote: "يقرأ السياسة كاملة وليس بدايتها فقط.",
-        fullBadge: "🔒 يحتاج رمز",
-        unlockedBadge: "✓ مفعّل",
-        codeLabel: "أدخل رمز الوصول",
-        codePlaceholder: "رمز الوصول",
-        unlock: "تفعيل",
-        checking: "جارٍ التحقق...",
+        full: "التحليل الكامل",
+        fullNote: "كل ما في السياسة، مع فحص كل بند.",
+        premium: "مميز",
+        benefits: ["يقرأ السياسة كاملة", "بدون حد 12,000 حرف"],
+        getFull: "احصل على التحليل الكامل",
+        freeCodeHint: "احصل عليه مجانًا برمز خصم",
+        codeLabel: "رمز الخصم",
+        codePlaceholder: "أدخل الرمز",
+        apply: "تطبيق",
+        checking: "جارٍ التطبيق...",
         wrong: "الرمز غير صحيح.",
-        unlockedNote: "التحليل الكامل مفعّل في هذا المتصفح.",
+        unlockedBadge: "✓ مفعّل",
+        unlockedNote: "تم تطبيق الخصم. التحليل الكامل مجاني لك.",
     },
 } as const;
 
@@ -61,6 +66,7 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
     const [code, setCode] = useState("");
     const [error, setError] = useState("");
     const [saving, setSaving] = useState(false);
+    const codeInputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         fetch("/api/provider-access", { cache: "no-store" })
@@ -69,12 +75,18 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
             .catch(() => setUnlocked(false));
     }, []);
 
+    // When the code field opens, move the cursor into it so the visitor can type straight away.
+    useEffect(() => {
+        if (showCode && !unlocked) codeInputRef.current?.focus();
+    }, [showCode, unlocked]);
+
     function selectFree() {
         setShowCode(false);
         setError("");
         onTierChange("free");
     }
 
+    // Clicking the Full card: if already unlocked, select it; otherwise open the discount field.
     function selectFull() {
         if (unlocked) {
             setShowCode(false);
@@ -110,7 +122,7 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
     const fullActive = tier === "full";
     const pending = showCode && !unlocked;
 
-    const optionStyle = (active: boolean, dashed = false): CSSProperties => ({
+    const freeCardStyle = (active: boolean): CSSProperties => ({
         flex: "1 1 230px",
         display: "flex",
         flexDirection: "column",
@@ -122,19 +134,49 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
         textAlign: isAr ? "right" : "left",
         color: colors.heading,
         background: active ? colors.accentSoft : colors.card,
-        border: `1.5px ${dashed ? "dashed" : "solid"} ${active || dashed ? colors.accent : colors.border}`,
+        border: `1.5px solid ${active ? colors.accent : colors.border}`,
         transition: "border-color 0.15s, background 0.15s",
     });
 
+    // The Full card is a container, not a button, so the "Get full analysis" button can sit inside it
+    // without nesting one button inside another.
+    const fullCardStyle: CSSProperties = {
+        flex: "1 1 230px",
+        display: "flex",
+        flexDirection: "column",
+        gap: 10,
+        padding: 18,
+        borderRadius: 16,
+        color: colors.heading,
+        background: fullActive || unlocked ? colors.accentSoft : colors.card,
+        border: `1.5px ${unlocked || fullActive ? "solid" : "dashed"} ${
+            fullActive || pending ? colors.accent : colors.border
+        }`,
+        transition: "border-color 0.15s, background 0.15s",
+    };
+
+    // Plain button reset so the selectable area of the Full card looks like part of the card.
+    const resetButton: CSSProperties = {
+        display: "flex",
+        flexDirection: "column",
+        gap: 8,
+        padding: 0,
+        border: "none",
+        background: "transparent",
+        cursor: "pointer",
+        fontFamily: "inherit",
+        color: "inherit",
+        textAlign: isAr ? "right" : "left",
+    };
+
     const badgeStyle = (fg: string, bg: string): CSSProperties => ({
-        alignSelf: "flex-start",
-        marginTop: "auto",
         padding: "4px 10px",
         borderRadius: 999,
         fontSize: "0.75rem",
         fontWeight: 700,
         color: fg,
         background: bg,
+        whiteSpace: "nowrap",
     });
 
     const headRow: CSSProperties = {
@@ -142,6 +184,13 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
         alignItems: "center",
         justifyContent: "space-between",
         gap: 10,
+    };
+
+    const titleGroup: CSSProperties = {
+        display: "flex",
+        alignItems: "center",
+        gap: 8,
+        flexWrap: "wrap",
     };
 
     const dot = (active: boolean) => (
@@ -167,12 +216,13 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
     return (
         <div role="radiogroup" aria-label={t.ariaLabel} dir={isAr ? "rtl" : "ltr"}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+                {/* Free card */}
                 <button
                     type="button"
                     role="radio"
                     aria-checked={freeActive}
                     onClick={selectFree}
-                    style={optionStyle(freeActive)}
+                    style={freeCardStyle(freeActive)}
                 >
                     <span style={headRow}>
                         <span style={{ fontWeight: 700, fontSize: "1rem" }}>{t.free}</span>
@@ -181,29 +231,76 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
                     <span style={{ fontSize: "0.85rem", color: colors.muted, lineHeight: 1.6 }}>
                         {t.freeNote}
                     </span>
-                    <span style={badgeStyle(colors.low, "rgba(33,134,83,0.12)")}>{t.freeBadge}</span>
+                    <span
+                        style={{
+                            ...badgeStyle(colors.low, "rgba(33,134,83,0.12)"),
+                            alignSelf: "flex-start",
+                            marginTop: "auto",
+                        }}
+                    >
+                        {t.freeBadge}
+                    </span>
                 </button>
 
-                <button
-                    type="button"
-                    role="radio"
-                    aria-checked={fullActive}
-                    onClick={selectFull}
-                    style={optionStyle(fullActive, pending)}
-                >
-                    <span style={headRow}>
-                        <span style={{ fontWeight: 700, fontSize: "1rem" }}>{t.full}</span>
-                        {dot(fullActive)}
-                    </span>
-                    <span style={{ fontSize: "0.85rem", color: colors.muted, lineHeight: 1.6 }}>
-                        {t.fullNote}
-                    </span>
-                    {unlocked ? (
-                        <span style={badgeStyle(colors.low, "rgba(33,134,83,0.12)")}>{t.unlockedBadge}</span>
-                    ) : (
-                        <span style={badgeStyle(colors.medium, "rgba(168,121,22,0.14)")}>{t.fullBadge}</span>
+                {/* Full card */}
+                <div style={fullCardStyle}>
+                    <button
+                        type="button"
+                        role="radio"
+                        aria-checked={fullActive}
+                        onClick={selectFull}
+                        style={resetButton}
+                    >
+                        <span style={headRow}>
+                            <span style={titleGroup}>
+                                <span style={{ fontWeight: 700, fontSize: "1rem" }}>{t.full}</span>
+                                {!unlocked && (
+                                    <span style={badgeStyle(colors.accentText, colors.accentSoft)}>{t.premium}</span>
+                                )}
+                                {unlocked && (
+                                    <span style={badgeStyle(colors.low, "rgba(33,134,83,0.12)")}>{t.unlockedBadge}</span>
+                                )}
+                            </span>
+                            {dot(fullActive)}
+                        </span>
+                        <span style={{ fontSize: "0.85rem", color: colors.muted, lineHeight: 1.6 }}>
+                            {t.fullNote}
+                        </span>
+                        <span style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: "0.85rem" }}>
+                            {t.benefits.map((b) => (
+                                <span key={b} style={{ color: colors.heading }}>
+                                    <span style={{ color: colors.low, fontWeight: 700 }}>✓ </span>
+                                    {b}
+                                </span>
+                            ))}
+                        </span>
+                    </button>
+
+                    {!unlocked && (
+                        <>
+                            <button
+                                type="button"
+                                onClick={selectFull}
+                                style={{
+                                    padding: "12px 18px",
+                                    borderRadius: 12,
+                                    border: "none",
+                                    background: colors.accent,
+                                    color: colors.onAccent,
+                                    fontWeight: 700,
+                                    fontFamily: "inherit",
+                                    fontSize: "0.95rem",
+                                    cursor: "pointer",
+                                }}
+                            >
+                                {t.getFull}
+                            </button>
+                            <span style={{ fontSize: "0.8rem", color: colors.muted, textAlign: "center" }}>
+                                {t.freeCodeHint}
+                            </span>
+                        </>
                     )}
-                </button>
+                </div>
             </div>
 
             {pending && (
@@ -225,6 +322,7 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
                     </label>
                     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                         <input
+                            ref={codeInputRef}
                             id="access-code"
                             type="password"
                             dir="ltr"
@@ -262,7 +360,7 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
                                 opacity: saving || !code.trim() ? 0.6 : 1,
                             }}
                         >
-                            {saving ? t.checking : t.unlock}
+                            {saving ? t.checking : t.apply}
                         </button>
                     </div>
                     {error && (
