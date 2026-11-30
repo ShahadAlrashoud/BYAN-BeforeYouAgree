@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTheme } from "../providers";
 
-const STEPS = [
+type StepText = { title: string; body: string };
+type Step = { target: string; en: StepText; ar: StepText };
+
+const STEPS: Step[] = [
     {
         target: "tabs",
         en: { title: "Choose how to analyze", body: "Paste a website link, or switch to Upload Files if you have images of the policy." },
@@ -16,12 +19,10 @@ const STEPS = [
         ar: { title: "الصق الرابط وابدأ التحليل", body: "أدخل عنوان الموقع ثم اضغط تحليل. نجد شروط الخدمة وسياسة الخصوصية ونقرأها نيابةً عنك." },
     },
     {
-     {
         target: "sample",
         en: { title: "What your results include", body: "For each clause we find, you get the original text from the policy, what it means in plain language, why it may be a risk, and what you can do about it." },
-        ar: { title: "ماذا تتضمن نتائجك", body: "لكل بند نجده ستحصل على النص الأصلي من السياسة، وما يعنيه بلغة بسيطة، ولماذا قد يكون خطرًا، وما الذي يمكنك فعله بشأنه." }, // [AR review pending]
+        ar: { title: "ماذا تتضمن نتائجك", body: "لكل بند نجده ستحصل على النص الأصلي من السياسة، وما يعنيه بلغة بسيطة، ولماذا قد يكون خطرًا، وما الذي يمكنك فعله بشأنه." },
     },
-    
     {
         target: "chips",
         en: { title: "What you'll get", body: "A 0–100 risk score in plain language, in Arabic or English." },
@@ -29,8 +30,8 @@ const STEPS = [
     },
     {
         target: "how",
-        en: { title: "How it works", body: "Four steps: enter a URL, we find the policy, we read the fine print, and you get your score." },
-        ar: { title: "كيف يعمل", body: "أربع خطوات: أدخل الرابط، نجد السياسة، نقرأ التفاصيل الدقيقة، وتحصل على درجتك." },
+        en: { title: "How it works", body: "Three steps: enter a URL, we find the policy, and we read the fine print and give you a score." },
+        ar: { title: "كيف يعمل", body: "ثلاث خطوات: أدخل الرابط، نجد السياسة، نقرأ التفاصيل الدقيقة ونعطيك درجة." },
     },
     {
         target: "features",
@@ -74,7 +75,7 @@ export default function GuidedTour({ open, onClose }: Props) {
     const isDark = theme === "dark";
 
     const [mounted, setMounted] = useState(false);
-    const [list, setList] = useState<typeof STEPS>([]);
+    const [list, setList] = useState<Step[]>([]);
     const [index, setIndex] = useState(0);
     const [rect, setRect] = useState<Rect | null>(null);
     const [vp, setVp] = useState({ w: 0, h: 0 });
@@ -91,7 +92,7 @@ export default function GuidedTour({ open, onClose }: Props) {
         if (found.length === 0) onClose();
     }, [open, onClose]);
 
-    const step = list[index];
+    const step: Step | undefined = list[index];
     const isLast = index === list.length - 1;
 
     // Scroll to the target and keep its rectangle updated
@@ -138,7 +139,7 @@ export default function GuidedTour({ open, onClose }: Props) {
 
     if (!mounted || !open || !step || !rect) return null;
 
-    const text = step[L];
+    const text: StepText = step[L];
     const tipW = Math.min(340, vp.w - 24);
 
     // Spotlight box, clamped to the viewport
