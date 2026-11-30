@@ -16,10 +16,12 @@ const STEPS = [
         ar: { title: "الصق الرابط وابدأ التحليل", body: "أدخل عنوان الموقع ثم اضغط تحليل. نجد شروط الخدمة وسياسة الخصوصية ونقرأها نيابةً عنك." },
     },
     {
+     {
         target: "sample",
-        en: { title: "A sample analysis", body: "A fixed example of a report: a 0–100 risk score, a summary, and the clauses that may affect you. It is not a real result." },
-        ar: { title: "تحليل نموذجي", body: "مثال ثابت لشكل التقرير: درجة مخاطر من 0 إلى 100، وملخص، والبنود التي قد تؤثر عليك. وليست نتيجة حقيقية." },
+        en: { title: "What your results include", body: "For each clause we find, you get the original text from the policy, what it means in plain language, why it may be a risk, and what you can do about it." },
+        ar: { title: "ماذا تتضمن نتائجك", body: "لكل بند نجده ستحصل على النص الأصلي من السياسة، وما يعنيه بلغة بسيطة، ولماذا قد يكون خطرًا، وما الذي يمكنك فعله بشأنه." }, // [AR review pending]
     },
+    
     {
         target: "chips",
         en: { title: "What you'll get", body: "A 0–100 risk score in plain language, in Arabic or English." },

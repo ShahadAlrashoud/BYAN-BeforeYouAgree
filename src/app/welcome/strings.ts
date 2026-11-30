@@ -23,6 +23,7 @@ export const welcomeStrings = {
         demoWhy: "Why it's a risk",
         demoAction: "What you can do",
         demoExampleTag: "Illustrative quote, not from a real policy",
+    demoNote: "Illustration only. Nothing here was analyzed or saved.",
         levelMedium: "Risk: Medium",
         demoFindings: [
             {
@@ -44,11 +45,10 @@ export const welcomeStrings = {
         ],
 
         howHeading: "How It Works",
-               howSteps: [
+            howSteps: [
             { title: "Enter a URL", text: "Paste any website's address. You don't need to find the policy page yourself." },
             { title: "We find the policy", text: "BYAN looks for the site's Terms of Service and Privacy Policy links." },
-            { title: "We read the fine print", text: "The text is analyzed in Arabic or English to find the clauses that may affect you." },
-            { title: "You get your results", text: "A 0–100 risk score, a plain-language summary, and the clauses found." },
+            { title: "We read the fine print", text: "The text is analyzed in Arabic or English, and you get a 0–100 risk score with a summary and the clauses found." },
         ],
 
         featuresTitle: "What You Get",
@@ -96,6 +96,7 @@ export const welcomeStrings = {
         demoWhy: "لماذا هو خطر", // [AR review pending]
         demoAction: "ماذا تفعل", // [AR review pending]
         demoExampleTag: "اقتباس توضيحي، وليس من سياسة حقيقية", // [AR review pending]
+    demoNote: "توضيح فقط. لم يُحلَّل شيء ولم يُحفظ شيء.", // [AR review pending]
         levelMedium: "الخطر: متوسط", // [AR review pending]
         demoFindings: [
             {
@@ -117,11 +118,10 @@ export const welcomeStrings = {
         ],
 
         howHeading: "كيف يعمل", // [AR review pending]
-             howSteps: [
+                howSteps: [
             { title: "أدخل الرابط", text: "الصق عنوان أي موقع. لست بحاجة إلى البحث عن صفحة السياسة بنفسك." }, // [AR review pending]
             { title: "نجد السياسة", text: "يبحث بيان في الموقع عن روابط شروط الخدمة وسياسة الخصوصية." }, // [AR review pending]
-            { title: "نقرأ التفاصيل الدقيقة", text: "يُحلَّل النص بالعربية أو الإنجليزية لتحديد البنود التي قد تؤثر عليك." }, // [AR review pending]
-            { title: "تحصل على نتيجتك", text: "درجة مخاطر من 0 إلى 100، وملخص بلغة بسيطة، وقائمة بالبنود المكتشفة." }, // [AR review pending]
+            { title: "نقرأ التفاصيل الدقيقة", text: "يُحلَّل النص بالعربية أو الإنجليزية، وتحصل على درجة مخاطر من 0 إلى 100 مع ملخص وقائمة بالبنود المكتشفة." }, // [AR review pending]
         ],
 
         featuresTitle: "ماذا ستحصل عليه", // [AR review pending]

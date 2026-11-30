@@ -179,6 +179,7 @@ const css = `
 .wl-body-text { margin: 0 0 10px; font-size: 0.9rem; color: var(--wl-body); line-height: 1.6; }
 .wl-action { background: var(--wl-soft); border-radius: 10px; padding: 10px 12px; }
 .wl-action .wl-body-text { margin: 0; color: var(--wl-heading); }
+.wl-mini-note { margin: 14px 0 0; font-size: 0.78rem; color: var(--wl-body); text-align: center; }
 
 /* Bands */
 .wl-band { width: 100%; padding: 56px 24px; box-sizing: border-box; }
@@ -278,7 +279,14 @@ export default function WelcomeClient({
 
   const [tourOpen, setTourOpen] = useState(false);
   // Stable reference so GuidedTour's effects don't restart the tour on re-renders
-  const closeTour = useCallback(() => setTourOpen(false), []);
+  const closeTour = useCallback(() => {
+    setTourOpen(false);
+    setTimeout(() => {
+      const link = document.querySelector<HTMLElement>('[data-tour="cta"] a');
+      link?.scrollIntoView({ block: "center", behavior: "smooth" });
+      link?.focus();
+    }, 150);
+  }, []);
 
   function startTour() {
     window.scrollTo({ top: 0 });
@@ -409,6 +417,8 @@ export default function WelcomeClient({
                 </div>
               </li>
             </ul>
+
+            <p className="wl-mini-note">{t.demoNote}</p>
           </aside>
         </div>
       </section>
