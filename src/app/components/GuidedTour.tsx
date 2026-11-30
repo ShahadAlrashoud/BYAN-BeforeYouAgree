@@ -5,15 +5,25 @@ import { createPortal } from "react-dom";
 import { useTheme } from "../providers";
 
 const STEPS = [
- {
-    target: "tabs",
-    en: { title: "Choose how to analyze", body: "Paste a website link, or switch to Upload Files if you have images of the policy." },
-    ar: { title: "اختر طريقة التحليل", body: "الصق رابط موقع، أو انتقل إلى رفع ملفات إذا كانت لديك ملفات للسياسة." },
-},
+    {
+        target: "tabs",
+        en: { title: "Choose how to analyze", body: "Paste a website link, or switch to Upload Files if you have images of the policy." },
+        ar: { title: "اختر طريقة التحليل", body: "الصق رابط موقع، أو انتقل إلى رفع ملفات إذا كانت لديك ملفات للسياسة." },
+    },
     {
         target: "form",
-        en: { title: "Paste the link and analyze", body: "Enter a website address, then press Analyze. We find its Terms and Privacy Policy and read them for you." },
-        ar: { title: "الصق الرابط وابدأ التحليل", body: "أدخل عنوان الموقع ثم اضغط تحليل. نجد شروط الخدمة وسياسة الخصوصية ونقرأها نيابةً عنك." },
+        en: { title: "Paste the link and analyze", body: "Enter a website address, then press Analyze. On the next page, choose Free or Full analysis." },
+        ar: { title: "الصق الرابط وابدأ التحليل", body: "أدخل عنوان الموقع ثم اضغط تحليل. في الصفحة التالية اختر التحليل المجاني أو الكامل." },
+    },
+    {
+        target: "cta",
+        en: { title: "Try it: Free or Full", body: "Free reads the first 12,000 characters of a policy and is open to everyone. Full reads the whole policy and needs a discount code." },
+        ar: { title: "جرّب الآن: مجاني أو كامل", body: "المجاني يقرأ أول 12,000 حرف من السياسة ومتاح للجميع. الكامل يقرأ السياسة كاملة ويحتاج رمز خصم." },
+    },
+    {
+        target: "sample",
+        en: { title: "A sample analysis", body: "A fixed example of a report: a 0–100 risk score, a summary, and the clauses that may affect you. It is not a real result." },
+        ar: { title: "تحليل نموذجي", body: "مثال ثابت لشكل التقرير: درجة مخاطر من 0 إلى 100، وملخص، والبنود التي قد تؤثر عليك. وليست نتيجة حقيقية." },
     },
     {
         target: "chips",
@@ -26,9 +36,19 @@ const STEPS = [
         ar: { title: "كيف يعمل", body: "ثلاث خطوات: أدخل الرابط، نقرأ التفاصيل الدقيقة، وتحصل على درجتك." },
     },
     {
+        target: "features",
+        en: { title: "What you get", body: "Findings on the Terms of Service and Privacy Policy, potential risks, and plain language in Arabic or English." },
+        ar: { title: "ماذا ستحصل عليه", body: "نتائج على شروط الخدمة وسياسة الخصوصية، والمخاطر المحتملة، ولغة بسيطة بالعربية أو الإنجليزية." },
+    },
+    {
         target: "legend",
-        en: { title: "Read the risk levels", body: "Every policy lands in one of three levels: Safe, Moderate Risk or High Risk." },
-        ar: { title: "افهم مستويات الخطر", body: "تُصنَّف كل سياسة ضمن ثلاثة مستويات: آمن أو خطر متوسط أو خطر مرتفع." },
+        en: { title: "Read the risk levels", body: "Every policy lands in one of three levels: Low, Moderate Risk or High Risk." },
+        ar: { title: "افهم مستويات الخطر", body: "تُصنَّف كل سياسة ضمن ثلاثة مستويات: منخفض أو خطر متوسط أو خطر مرتفع." },
+    },
+    {
+        target: "disclaimer",
+        en: { title: "Disclaimer", body: "BYAN gives informational analysis only, not legal advice. Read the original policy before you agree." },
+        ar: { title: "تنبيه", body: "يقدم بيان تحليلاً معلوماتياً فقط وليس استشارة قانونية. اقرأ السياسة الأصلية قبل الموافقة." },
     },
 ];
 
