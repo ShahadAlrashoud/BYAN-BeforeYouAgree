@@ -44,10 +44,11 @@ export const welcomeStrings = {
         ],
 
         howHeading: "How It Works",
-        howSteps: [
-            { title: "Enter a URL", text: "Paste any website's address." },
-            { title: "We read the fine print", text: "BYAN finds and analyzes the Terms and Privacy Policy in Arabic or English." },
-            { title: "Get your risk score", text: "A clear 0–100 score with a plain-language summary." },
+               howSteps: [
+            { title: "Enter a URL", text: "Paste any website's address. You don't need to find the policy page yourself." },
+            { title: "We find the policy", text: "BYAN looks for the site's Terms of Service and Privacy Policy links." },
+            { title: "We read the fine print", text: "The text is analyzed in Arabic or English to find the clauses that may affect you." },
+            { title: "You get your results", text: "A 0–100 risk score, a plain-language summary, and the clauses found." },
         ],
 
         featuresTitle: "What You Get",
@@ -116,10 +117,11 @@ export const welcomeStrings = {
         ],
 
         howHeading: "كيف يعمل", // [AR review pending]
-        howSteps: [
-            { title: "أدخل الرابط", text: "الصق عنوان أي موقع." }, // [AR review pending]
-            { title: "نقرأ التفاصيل الدقيقة", text: "يعثر بيان على شروط الخدمة وسياسة الخصوصية ويحللها بالعربية أو الإنجليزية." }, // [AR review pending]
-            { title: "احصل على درجة المخاطر", text: "درجة واضحة من 0 إلى 100 مع ملخص بلغة بسيطة." }, // [AR review pending]
+             howSteps: [
+            { title: "أدخل الرابط", text: "الصق عنوان أي موقع. لست بحاجة إلى البحث عن صفحة السياسة بنفسك." }, // [AR review pending]
+            { title: "نجد السياسة", text: "يبحث بيان في الموقع عن روابط شروط الخدمة وسياسة الخصوصية." }, // [AR review pending]
+            { title: "نقرأ التفاصيل الدقيقة", text: "يُحلَّل النص بالعربية أو الإنجليزية لتحديد البنود التي قد تؤثر عليك." }, // [AR review pending]
+            { title: "تحصل على نتيجتك", text: "درجة مخاطر من 0 إلى 100، وملخص بلغة بسيطة، وقائمة بالبنود المكتشفة." }, // [AR review pending]
         ],
 
         featuresTitle: "ماذا ستحصل عليه", // [AR review pending]

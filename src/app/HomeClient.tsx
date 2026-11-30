@@ -137,7 +137,7 @@ const content: Record<"en" | "ar", Content> = {
             { title: "Terms of Service", text: "Understand what you're agreeing to." },
             { title: "Privacy Policy", text: "See how your data is collected and used." },
             { title: "Potential Risks", text: "Spot clauses that may concern you." },
-            { title: "Plain Language", text: "Complex legal language, simplified — in English or Arabic." },
+            { title: "Plain Language", text: "Complex legal language, simplified in English or Arabic." },
         ],
 
         legendTitle: "Know the risk at a glance",
@@ -190,7 +190,7 @@ const content: Record<"en" | "ar", Content> = {
             { title: "شروط الخدمة", text: "افهم ما الذي توافق عليه." },
             { title: "سياسة الخصوصية", text: "اطلع على كيفية جمع بياناتك واستخدامها." },
             { title: "المخاطر المحتملة", text: "اكتشف البنود التي قد تهمك." },
-            { title: "لغة بسيطة", text: "لغة قانونية معقدة، مبسّطة — بالعربية أو الإنجليزية." },
+            { title: "لغة بسيطة", text: "لغة قانونية معقدة، مبسّطة بالعربية أو الإنجليزية." },
         ],
 
         legendTitle: "اعرف مستوى الخطر بنظرة واحدة",

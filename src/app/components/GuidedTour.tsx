@@ -12,13 +12,8 @@ const STEPS = [
     },
     {
         target: "form",
-        en: { title: "Paste the link and analyze", body: "Enter a website address, then press Analyze. On the next page, choose Free or Full analysis." },
-        ar: { title: "الصق الرابط وابدأ التحليل", body: "أدخل عنوان الموقع ثم اضغط تحليل. في الصفحة التالية اختر التحليل المجاني أو الكامل." },
-    },
-    {
-        target: "cta",
-        en: { title: "Try it: Free or Full", body: "Free reads the first 12,000 characters of a policy and is open to everyone. Full reads the whole policy and needs a discount code." },
-        ar: { title: "جرّب الآن: مجاني أو كامل", body: "المجاني يقرأ أول 12,000 حرف من السياسة ومتاح للجميع. الكامل يقرأ السياسة كاملة ويحتاج رمز خصم." },
+        en: { title: "Paste the link and analyze", body: "Enter a website address, then press Analyze. We find its Terms and Privacy Policy and read them for you." },
+        ar: { title: "الصق الرابط وابدأ التحليل", body: "أدخل عنوان الموقع ثم اضغط تحليل. نجد شروط الخدمة وسياسة الخصوصية ونقرأها نيابةً عنك." },
     },
     {
         target: "sample",
@@ -32,8 +27,8 @@ const STEPS = [
     },
     {
         target: "how",
-        en: { title: "How it works", body: "Three steps: enter a URL, we read the fine print, you get your score." },
-        ar: { title: "كيف يعمل", body: "ثلاث خطوات: أدخل الرابط، نقرأ التفاصيل الدقيقة، وتحصل على درجتك." },
+        en: { title: "How it works", body: "Four steps: enter a URL, we find the policy, we read the fine print, and you get your score." },
+        ar: { title: "كيف يعمل", body: "أربع خطوات: أدخل الرابط، نجد السياسة، نقرأ التفاصيل الدقيقة، وتحصل على درجتك." },
     },
     {
         target: "features",
@@ -49,6 +44,12 @@ const STEPS = [
         target: "disclaimer",
         en: { title: "Disclaimer", body: "BYAN gives informational analysis only, not legal advice. Read the original policy before you agree." },
         ar: { title: "تنبيه", body: "يقدم بيان تحليلاً معلوماتياً فقط وليس استشارة قانونية. اقرأ السياسة الأصلية قبل الموافقة." },
+    },
+    {
+        // Last step: sends the visitor back to the Try it button
+        target: "cta",
+        en: { title: "Start your first analysis", body: "Press Try it to analyze a policy." },
+        ar: { title: "ابدأ تحليلك الأول", body: "اضغط جرّب الآن لتحليل سياسة." },
     },
 ];
 
