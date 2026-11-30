@@ -19,11 +19,6 @@ const STEPS: Step[] = [
         ar: { title: "الصق الرابط وابدأ التحليل", body: "أدخل عنوان الموقع ثم اضغط تحليل. نجد شروط الخدمة وسياسة الخصوصية ونقرأها نيابةً عنك." },
     },
     {
-        target: "sample",
-        en: { title: "What your results include", body: "For each clause we find, you get the original text from the policy, what it means in plain language, why it may be a risk, and what you can do about it." },
-        ar: { title: "ماذا تتضمن نتائجك", body: "لكل بند نجده ستحصل على النص الأصلي من السياسة، وما يعنيه بلغة بسيطة، ولماذا قد يكون خطرًا، وما الذي يمكنك فعله بشأنه." },
-    },
-    {
         target: "chips",
         en: { title: "What you'll get", body: "A 0–100 risk score in plain language, in Arabic or English." },
         ar: { title: "ماذا ستحصل عليه", body: "درجة مخاطر من 0 إلى 100 بلغة بسيطة، بالعربية أو الإنجليزية." },
@@ -37,6 +32,11 @@ const STEPS: Step[] = [
         target: "features",
         en: { title: "What you get", body: "Findings on the Terms of Service and Privacy Policy, potential risks, and plain language in Arabic or English." },
         ar: { title: "ماذا ستحصل عليه", body: "نتائج على شروط الخدمة وسياسة الخصوصية، والمخاطر المحتملة، ولغة بسيطة بالعربية أو الإنجليزية." },
+    },
+    {
+        target: "sample",
+        en: { title: "What your results include", body: "For each clause we find, you get the original text from the policy, what it means in plain language, why it may be a risk, and what you can do about it." },
+        ar: { title: "ماذا تتضمن نتائجك", body: "لكل بند نجده ستحصل على النص الأصلي من السياسة، وما يعنيه بلغة بسيطة، ولماذا قد يكون خطرًا، وما الذي يمكنك فعله بشأنه." },
     },
     {
         target: "legend",
