@@ -1,6 +1,6 @@
 import { detectRiskClauses } from "../../../nlp/extractClauses";
 import { scoreRisk } from "../../../nlp/riskScorer";
-import { saveResult } from "@/database/db"; 
+import { saveResult } from "@/database/db";
 import { validateFindings, scoreFromFindings } from "../../../nlp/evidenceValidator";
 import { ANALYSIS_VERSION, aiFlags, aiLimits, providerConfig, TIERS, tierVersion } from "@/lib/aiConfig";
 import { AiError, callAiChat } from "@/lib/aiClient";
@@ -124,13 +124,40 @@ async function fetchHtml(url) {
     return response.text();
 }
 
+// Blocks that hold navigation, footers, metadata or scripts rather than policy text
+const NON_CONTENT_BLOCKS = /<(script|style|noscript|svg|template|head|nav|footer|header|iframe)\b[\s\S]*?<\/\1>/gi;
+
+// Keeps the first copy of each sentence of 40+ characters and drops later repeats
+// (menus and footers often repeat the same sentence several times)
+function dedupeSentences(text) {
+    const seen = new Set();
+    const sentences = text.match(/[^.!?؟]+[.!?؟]+|[^.!?؟]+$/g) || [];
+    const kept = [];
+
+    for (const raw of sentences) {
+        const sentence = raw.trim();
+        if (!sentence) continue;
+
+        const key = sentence.toLowerCase().replace(/\s+/g, " ");
+        if (key.length >= 40) {
+            if (seen.has(key)) continue;
+            seen.add(key);
+        }
+        kept.push(sentence);
+    }
+
+    return kept.join(" ");
+}
+
 function htmlToText(html) {
-    return html
-        .replace(/<script[\s\S]*?<\/script>/gi, "")
-        .replace(/<style[\s\S]*?<\/style>/gi, "")
+    const withoutBlocks = html.replace(NON_CONTENT_BLOCKS, " ");
+    const plain = withoutBlocks
+        .replace(/<!--[\s\S]*?-->/g, " ")
         .replace(/<[^>]+>/g, " ")
         .replace(/\s+/g, " ")
         .trim();
+
+    return dedupeSentences(plain);
 }
 
 // Decodes common HTML entities found in attribute values (e.g. &amp; -> &)
@@ -482,7 +509,7 @@ export async function runAnalysisForText(text, preferredLang = "en", userId = nu
 
     // Pasted text and screenshots both arrive as text; the label records which one it was
     const label = source === "screenshot" ? "Screenshot" : "Pasted text";
-       return buildAndSaveRecord({
+    return buildAndSaveRecord({
         policyText,
         url: label,
         resolvedUrl: label,
