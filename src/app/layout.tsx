@@ -85,6 +85,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               newHome: aiFlags().newHome,
               dailyAllowance: aiFlags().dailyAllowance,
               cacheTtlDays: aiLimits().cacheTtlDays,
+              findingFeedback: aiFlags().findingFeedback, // ← NEW LINE
             }}
           >
             {/* NEW_HOME: one menu button at every width. POPULAR_PAGE adds "Analyzed websites". Both read per request. */}
