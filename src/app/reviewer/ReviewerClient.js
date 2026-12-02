@@ -33,7 +33,7 @@ export default function ReviewerClient() {
     async function unlock(e) {
         e.preventDefault();
         setCodeError("");
-        const res = await fetch("/api/provider-access", {
+        const res = await fetch("/api/review/access", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ code: code.trim() }),

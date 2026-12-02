@@ -1,19 +1,14 @@
 import { NextResponse } from "next/server";
 import { aiFlags } from "@/lib/aiConfig";
-import { providerFor, PROVIDER_COOKIE } from "@/lib/providerAccess";
+import { isReviewer } from "@/lib/reviewerAccess";
 import { listUnreviewed, markReviewed } from "@/lib/db/findingFeedback";
 
-// Reviewer access uses the same access cookie as the "full" analysis tier (set by /api/provider-access).
-function hasAccess(request) {
-    return providerFor(request.cookies.get(PROVIDER_COOKIE)?.value) === "openai";
-}
-
-// Returns a response when the request may not continue, otherwise null.
+// Reviewer access uses the separate reviewer cookie (set by /api/review/access).
 function gate(request) {
     if (!aiFlags().findingFeedback) {
         return NextResponse.json({ error: "Not found." }, { status: 404 });
     }
-    if (!hasAccess(request)) {
+    if (!isReviewer(request)) {
         return NextResponse.json(
             { error: "Access code required.", code: "access_required" },
             { status: 403 }
@@ -43,7 +38,7 @@ export async function GET(request) {
         const limit = Number(request.nextUrl.searchParams.get("limit")) || 50;
         const rows = await listUnreviewed(limit);
         const items = rows.map((r) => ({
-            id: String(r.id), // bigserial comes back as a string; keep it a string end to end
+            id: String(r.id),
             analysisId: r.analysis_id,
             clauseIndex: r.clause_index,
             vote: r.vote,
@@ -67,7 +62,7 @@ export async function GET(request) {
     }
 }
 
-// POST /api/review/feedback { id, decision: "approved" | "rejected", reviewedBy? }
+// POST /api/review/feedback { id, decision: "approved" | "rejected" }
 export async function POST(request) {
     const blocked = gate(request);
     if (blocked) return blocked;
@@ -76,10 +71,6 @@ export async function POST(request) {
         const body = await request.json().catch(() => null);
         const id = String(body?.id ?? "");
         const decision = body?.decision;
-        const reviewedBy =
-            typeof body?.reviewedBy === "string" && body.reviewedBy.trim()
-                ? body.reviewedBy.trim().slice(0, 80)
-                : "access-code";
 
         if (!/^\d{1,18}$/.test(id) || (decision !== "approved" && decision !== "rejected")) {
             return NextResponse.json(
@@ -88,7 +79,7 @@ export async function POST(request) {
             );
         }
 
-        const updated = await markReviewed({ id, decision, reviewedBy });
+        const updated = await markReviewed({ id, decision, reviewedBy: "reviewer" });
         if (!updated) {
             return NextResponse.json(
                 { error: "Feedback not found or already reviewed.", code: "already_reviewed" },
