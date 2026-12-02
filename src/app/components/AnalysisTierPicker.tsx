@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { useTheme } from "../providers";
 
@@ -8,19 +9,19 @@ type Lang = "en" | "ar";
 
 const TEXT = {
     en: {
-        ariaLabel: "Analysis type",
+        ariaLabel: "Choose an analysis type",
         free: "Free analysis",
         freeNote: "Reads the first 12,000 characters of the policy.",
         freeBadge: "Open to everyone",
         custom: "Custom model",
         customNote: "Our own trained model sorts each clause; OpenAI writes the summary and explanations.",
         customBadge: "Open to everyone",
+        customLink: "How the custom model works",
         full: "Full analysis",
         fullNote: "Everything in the policy, checked clause by clause.",
         premium: "Premium",
         benefits: ["Reads the whole policy", "No 12,000-character limit"],
-        getFull: "Get full analysis",
-        freeCodeHint: "Get it for free with a discount code",
+        codeHint: "Have a discount code? Select this option to enter it.",
         codeLabel: "Discount code",
         codePlaceholder: "Enter your code",
         apply: "Apply",
@@ -30,19 +31,19 @@ const TEXT = {
         unlockedNote: "Discount applied. Full analysis is free for you.",
     },
     ar: {
-        ariaLabel: "نوع التحليل",
+        ariaLabel: "اختر نوع التحليل",
         free: "تحليل مجاني",
         freeNote: "يقرأ أول 12,000 حرف من السياسة.",
         freeBadge: "متاح للجميع",
         custom: "النموذج المخصص",
         customNote: "نموذجنا المدرَّب يصنّف كل بند، ويكتب OpenAI الملخص والشرح.",
         customBadge: "متاح للجميع",
+        customLink: "كيف يعمل النموذج المخصص",
         full: "التحليل الكامل",
         fullNote: "كل ما في السياسة، مع فحص كل بند.",
         premium: "مميز",
         benefits: ["يقرأ السياسة كاملة", "بدون حد 12,000 حرف"],
-        getFull: "احصل على التحليل الكامل",
-        freeCodeHint: "احصل عليه مجانًا برمز خصم",
+        codeHint: "لديك رمز خصم؟ اختر هذا الخيار لإدخاله.",
         codeLabel: "رمز الخصم",
         codePlaceholder: "أدخل الرمز",
         apply: "تطبيق",
@@ -59,6 +60,7 @@ type Props = {
     onTierChange: (tier: Tier) => void;
 };
 
+// Each option is one row in a single list. The user picks a row; nothing else looks like an action.
 // "full" is reported to the parent only after the code is accepted, or when the cookie already exists.
 // The server still checks the cookie on every full request; this component only shows the choice.
 export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange }: Props) {
@@ -92,7 +94,13 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
         onTierChange("free");
     }
 
-    // Clicking the Full card: if already unlocked, select it; otherwise open the discount field.
+    function selectCustom() {
+        setShowCode(false);
+        setError("");
+        onTierChange("custom");
+    }
+
+    // Choosing the full row: if already unlocked, select it; otherwise open the discount field.
     function selectFull() {
         if (unlocked) {
             setShowCode(false);
@@ -127,22 +135,30 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
     const freeActive = tier === "free";
     const customActive = tier === "custom";
     const fullActive = tier === "full";
-
-    // The custom model is open to everyone, so it needs no code.
-    function selectCustom() {
-        setShowCode(false);
-        setError("");
-        onTierChange("custom");
-    }
     const pending = showCode && !unlocked;
 
-    const freeCardStyle = (active: boolean): CSSProperties => ({
-        flex: "1 1 230px",
+    // Makes a row behave like a radio button: click, or Enter/Space on the row itself.
+    // Keys typed inside the discount field are ignored, so they still reach the input.
+    function pick(action: () => void) {
+        return {
+            onClick: action,
+            onKeyDown: (e: { target: EventTarget; currentTarget: EventTarget; key: string; preventDefault: () => void }) => {
+                if (e.target !== e.currentTarget) return;
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    action();
+                }
+            },
+        };
+    }
+
+    const rowStyle = (active: boolean): CSSProperties => ({
         display: "flex",
-        flexDirection: "column",
-        gap: 8,
-        padding: 18,
-        borderRadius: 16,
+        alignItems: "flex-start",
+        gap: 12,
+        width: "100%",
+        padding: 16,
+        borderRadius: 14,
         cursor: "pointer",
         fontFamily: "inherit",
         textAlign: isAr ? "right" : "left",
@@ -152,36 +168,24 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
         transition: "border-color 0.15s, background 0.15s",
     });
 
-    // The Full card is a container, not a button, so the "Get full analysis" button can sit inside it
-    // without nesting one button inside another.
-    const fullCardStyle: CSSProperties = {
-        flex: "1 1 230px",
+    const bodyStyle: CSSProperties = {
         display: "flex",
         flexDirection: "column",
-        gap: 10,
-        padding: 18,
-        borderRadius: 16,
-        color: colors.heading,
-        background: fullActive || unlocked ? colors.accentSoft : colors.card,
-        border: `1.5px ${unlocked || fullActive ? "solid" : "dashed"} ${
-            fullActive || pending ? colors.accent : colors.border
-        }`,
-        transition: "border-color 0.15s, background 0.15s",
+        gap: 6,
+        flex: 1,
+        minWidth: 0,
     };
 
-    // Plain button reset so the selectable area of the Full card looks like part of the card.
-    const resetButton: CSSProperties = {
+    const titleRow: CSSProperties = {
         display: "flex",
-        flexDirection: "column",
+        alignItems: "center",
         gap: 8,
-        padding: 0,
-        border: "none",
-        background: "transparent",
-        cursor: "pointer",
-        fontFamily: "inherit",
-        color: "inherit",
-        textAlign: isAr ? "right" : "left",
+        flexWrap: "wrap",
     };
+
+    const titleStyle: CSSProperties = { fontWeight: 700, fontSize: "1rem" };
+
+    const noteStyle: CSSProperties = { fontSize: "0.85rem", color: colors.muted, lineHeight: 1.6 };
 
     const badgeStyle = (fg: string, bg: string): CSSProperties => ({
         padding: "4px 10px",
@@ -193,18 +197,12 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
         whiteSpace: "nowrap",
     });
 
-    const headRow: CSSProperties = {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 10,
-    };
-
-    const titleGroup: CSSProperties = {
-        display: "flex",
-        alignItems: "center",
-        gap: 8,
-        flexWrap: "wrap",
+    const linkStyle: CSSProperties = {
+        alignSelf: "flex-start",
+        fontSize: "0.85rem",
+        fontWeight: 700,
+        color: colors.accentText,
+        textDecoration: "underline",
     };
 
     const dot = (active: boolean) => (
@@ -213,6 +211,7 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
             style={{
                 width: 18,
                 height: 18,
+                marginTop: 2,
                 borderRadius: "50%",
                 flexShrink: 0,
                 border: `2px solid ${active ? colors.accent : colors.border}`,
@@ -221,201 +220,165 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
                 justifyContent: "center",
             }}
         >
-            {active && (
-                <span style={{ width: 8, height: 8, borderRadius: "50%", background: colors.accent }} />
-            )}
+            {active && <span style={{ width: 8, height: 8, borderRadius: "50%", background: colors.accent }} />}
         </span>
     );
 
+    const okBadge = badgeStyle(colors.low, "rgba(33,134,83,0.12)");
+
     return (
-        <div role="radiogroup" aria-label={t.ariaLabel} dir={isAr ? "rtl" : "ltr"}>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-                {/* Free card */}
-                <button
-                    type="button"
-                    role="radio"
-                    aria-checked={freeActive}
-                    onClick={selectFree}
-                    style={freeCardStyle(freeActive)}
-                >
-                    <span style={headRow}>
-                        <span style={{ fontWeight: 700, fontSize: "1rem" }}>{t.free}</span>
-                        {dot(freeActive)}
+        <div
+            role="radiogroup"
+            aria-label={t.ariaLabel}
+            dir={isAr ? "rtl" : "ltr"}
+            style={{ display: "flex", flexDirection: "column", gap: 10 }}
+        >
+            {/* Free */}
+            <div
+                role="radio"
+                aria-checked={freeActive}
+                tabIndex={0}
+                style={rowStyle(freeActive)}
+                {...pick(selectFree)}
+            >
+                {dot(freeActive)}
+                <span style={bodyStyle}>
+                    <span style={titleRow}>
+                        <span style={titleStyle}>{t.free}</span>
+                        <span style={okBadge}>{t.freeBadge}</span>
                     </span>
-                    <span style={{ fontSize: "0.85rem", color: colors.muted, lineHeight: 1.6 }}>
-                        {t.freeNote}
-                    </span>
-                    <span
-                        style={{
-                            ...badgeStyle(colors.low, "rgba(33,134,83,0.12)"),
-                            alignSelf: "flex-start",
-                            marginTop: "auto",
-                        }}
-                    >
-                        {t.freeBadge}
-                    </span>
-                </button>
-
-                {/* Custom model card */}
-                <button
-                    type="button"
-                    role="radio"
-                    aria-checked={customActive}
-                    onClick={selectCustom}
-                    style={freeCardStyle(customActive)}
-                >
-                    <span style={headRow}>
-                        <span style={{ fontWeight: 700, fontSize: "1rem" }}>{t.custom}</span>
-                        {dot(customActive)}
-                    </span>
-                    <span style={{ fontSize: "0.85rem", color: colors.muted, lineHeight: 1.6 }}>
-                        {t.customNote}
-                    </span>
-                    <span
-                        style={{
-                            ...badgeStyle(colors.low, "rgba(33,134,83,0.12)"),
-                            alignSelf: "flex-start",
-                            marginTop: "auto",
-                        }}
-                    >
-                        {t.customBadge}
-                    </span>
-                </button>
-
-                {/* Full card */}
-                <div style={fullCardStyle}>
-                    <button
-                        type="button"
-                        role="radio"
-                        aria-checked={fullActive}
-                        onClick={selectFull}
-                        style={resetButton}
-                    >
-                        <span style={headRow}>
-                            <span style={titleGroup}>
-                                <span style={{ fontWeight: 700, fontSize: "1rem" }}>{t.full}</span>
-                                {!unlocked && (
-                                    <span style={badgeStyle(colors.accentText, colors.accentSoft)}>{t.premium}</span>
-                                )}
-                                {unlocked && (
-                                    <span style={badgeStyle(colors.low, "rgba(33,134,83,0.12)")}>{t.unlockedBadge}</span>
-                                )}
-                            </span>
-                            {dot(fullActive)}
-                        </span>
-                        <span style={{ fontSize: "0.85rem", color: colors.muted, lineHeight: 1.6 }}>
-                            {t.fullNote}
-                        </span>
-                        <span style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: "0.85rem" }}>
-                            {t.benefits.map((b) => (
-                                <span key={b} style={{ color: colors.heading }}>
-                                    <span style={{ color: colors.low, fontWeight: 700 }}>✓ </span>
-                                    {b}
-                                </span>
-                            ))}
-                        </span>
-                    </button>
-
-                    {!unlocked && (
-                        <>
-                            <button
-                                type="button"
-                                onClick={selectFull}
-                                style={{
-                                    padding: "12px 18px",
-                                    borderRadius: 12,
-                                    border: "none",
-                                    background: colors.accent,
-                                    color: colors.onAccent,
-                                    fontWeight: 700,
-                                    fontFamily: "inherit",
-                                    fontSize: "0.95rem",
-                                    cursor: "pointer",
-                                }}
-                            >
-                                {t.getFull}
-                            </button>
-                            <span style={{ fontSize: "0.8rem", color: colors.muted, textAlign: "center" }}>
-                                {t.freeCodeHint}
-                            </span>
-                        </>
-                    )}
-                </div>
+                    <span style={noteStyle}>{t.freeNote}</span>
+                </span>
             </div>
 
-            {pending && (
-                <form
-                    onSubmit={unlock}
-                    style={{
-                        marginTop: 14,
-                        padding: 16,
-                        borderRadius: 14,
-                        background: colors.input,
-                        border: `1px solid ${colors.border}`,
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 10,
-                    }}
-                >
-                    <label htmlFor="access-code" style={{ fontWeight: 600, fontSize: "0.9rem", color: colors.heading }}>
-                        {t.codeLabel}
-                    </label>
-                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                        <input
-                            ref={codeInputRef}
-                            id="access-code"
-                            type="password"
-                            dir="ltr"
-                            autoComplete="off"
-                            value={code}
-                            onChange={(e) => {
-                                setCode(e.target.value);
-                                setError("");
-                            }}
-                            placeholder={t.codePlaceholder}
+            {/* Custom model */}
+            <div
+                role="radio"
+                aria-checked={customActive}
+                tabIndex={0}
+                style={rowStyle(customActive)}
+                {...pick(selectCustom)}
+            >
+                {dot(customActive)}
+                <span style={bodyStyle}>
+                    <span style={titleRow}>
+                        <span style={titleStyle}>{t.custom}</span>
+                        <span style={okBadge}>{t.customBadge}</span>
+                    </span>
+                    <span style={noteStyle}>{t.customNote}</span>
+                    <Link
+                        href="/custom-model"
+                        onClick={(e) => e.stopPropagation()}
+                        style={linkStyle}
+                    >
+                        {t.customLink}
+                    </Link>
+                </span>
+            </div>
+
+            {/* Full */}
+            <div
+                role="radio"
+                aria-checked={fullActive}
+                tabIndex={0}
+                style={rowStyle(fullActive || pending)}
+                {...pick(selectFull)}
+            >
+                {dot(fullActive)}
+                <span style={bodyStyle}>
+                    <span style={titleRow}>
+                        <span style={titleStyle}>{t.full}</span>
+                        {!unlocked && (
+                            <span style={badgeStyle(colors.accentText, colors.accentSoft)}>{t.premium}</span>
+                        )}
+                        {unlocked && <span style={okBadge}>{t.unlockedBadge}</span>}
+                    </span>
+                    <span style={noteStyle}>{t.fullNote}</span>
+                    <span style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: "0.85rem" }}>
+                        {t.benefits.map((b) => (
+                            <span key={b} style={{ color: colors.heading }}>
+                                <span style={{ color: colors.low, fontWeight: 700 }}>✓ </span>
+                                {b}
+                            </span>
+                        ))}
+                    </span>
+
+                    {!unlocked && !pending && (
+                        <span style={{ fontSize: "0.8rem", color: colors.muted }}>{t.codeHint}</span>
+                    )}
+
+                    {pending && (
+                        <form
+                            onSubmit={unlock}
+                            onClick={(e) => e.stopPropagation()}
                             style={{
-                                flex: "1 1 200px",
-                                padding: "12px 14px",
-                                borderRadius: 10,
+                                marginTop: 6,
+                                padding: 14,
+                                borderRadius: 12,
+                                background: colors.input,
                                 border: `1px solid ${colors.border}`,
-                                background: colors.card,
-                                color: colors.heading,
-                                fontSize: "1rem",
-                                fontFamily: "inherit",
-                                outline: "none",
-                            }}
-                        />
-                        <button
-                            type="submit"
-                            disabled={saving || !code.trim()}
-                            style={{
-                                padding: "12px 22px",
-                                borderRadius: 10,
-                                border: "none",
-                                background: colors.accent,
-                                color: colors.onAccent,
-                                fontWeight: 700,
-                                fontFamily: "inherit",
-                                cursor: saving ? "wait" : "pointer",
-                                opacity: saving || !code.trim() ? 0.6 : 1,
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: 10,
                             }}
                         >
-                            {saving ? t.checking : t.apply}
-                        </button>
-                    </div>
-                    {error && (
-                        <p role="alert" style={{ margin: 0, color: colors.high, fontSize: "0.85rem" }}>
-                            {error}
-                        </p>
+                            <label htmlFor="access-code" style={{ fontWeight: 600, fontSize: "0.9rem", color: colors.heading }}>
+                                {t.codeLabel}
+                            </label>
+                            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                                <input
+                                    ref={codeInputRef}
+                                    id="access-code"
+                                    type="password"
+                                    dir="ltr"
+                                    autoComplete="off"
+                                    value={code}
+                                    onChange={(e) => {
+                                        setCode(e.target.value);
+                                        setError("");
+                                    }}
+                                    placeholder={t.codePlaceholder}
+                                    style={{
+                                        flex: "1 1 200px",
+                                        padding: "12px 14px",
+                                        borderRadius: 10,
+                                        border: `1px solid ${colors.border}`,
+                                        background: colors.card,
+                                        color: colors.heading,
+                                        fontSize: "1rem",
+                                        fontFamily: "inherit",
+                                        outline: "none",
+                                    }}
+                                />
+                                <button
+                                    type="submit"
+                                    disabled={saving || !code.trim()}
+                                    style={{
+                                        padding: "12px 22px",
+                                        borderRadius: 10,
+                                        border: "none",
+                                        background: colors.accent,
+                                        color: colors.onAccent,
+                                        fontWeight: 700,
+                                        fontFamily: "inherit",
+                                        cursor: saving ? "wait" : "pointer",
+                                        opacity: saving || !code.trim() ? 0.6 : 1,
+                                    }}
+                                >
+                                    {saving ? t.checking : t.apply}
+                                </button>
+                            </div>
+                            {error && (
+                                <p role="alert" style={{ margin: 0, color: colors.high, fontSize: "0.85rem" }}>
+                                    {error}
+                                </p>
+                            )}
+                        </form>
                     )}
-                </form>
-            )}
 
-            {unlocked && (
-                <p style={{ margin: "12px 0 0", fontSize: "0.85rem", color: colors.low }}>
-                    {t.unlockedNote}
-                </p>
-            )}
+                    {unlocked && <span style={{ fontSize: "0.85rem", color: colors.low }}>{t.unlockedNote}</span>}
+                </span>
+            </div>
         </div>
     );
 }
