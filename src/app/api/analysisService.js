@@ -1,7 +1,8 @@
 import { detectRiskClauses } from "../../../nlp/extractClauses";
 import { scoreRisk } from "../../../nlp/riskScorer";
-import { saveResult } from "@/database/db";
+import { saveResult } from "@/database/db"; 
 import { validateFindings, scoreFromFindings } from "../../../nlp/evidenceValidator";
+import { classifyClauses } from "@/lib/classifierClient";
 import { ANALYSIS_VERSION, aiFlags, aiLimits, providerConfig, TIERS, tierVersion } from "@/lib/aiConfig";
 import { AiError, callAiChat } from "@/lib/aiClient";
 import { urlCacheKey, urlHash } from "@/lib/urlKey";
@@ -264,6 +265,25 @@ function detectLanguage(text) {
     return ratio > 0.08 ? "ar" : "en";
 }
 
+// Custom tier only: the classifier replaces each verified finding's category with its own label.
+// The LLM's category is kept as llmCategory. If the classifier fails, the LLM category stays and
+// the result says so (categorySource "llm"), so a classifier outage never breaks an analysis.
+async function applyCustomCategories(findings) {
+    if (findings.length === 0) return "classifier";
+    try {
+        const results = await classifyClauses(findings.map((f) => f.evidence || ""));
+        findings.forEach((f, i) => {
+            f.llmCategory = f.category;
+            f.category = results[i].label;
+            f.categoryScore = Number(results[i].score.toFixed(4));
+        });
+        return "classifier";
+    } catch (error) {
+        console.error("CLASSIFIER FAILED:", error?.message || "unknown");
+        return "llm";
+    }
+}
+
 // tier: "free" (Groq, first FREE_MAX_CHARS characters) or "full" (OpenAI, up to FULL_MAX_CHARS).
 async function assessWithAI(policyText, lang, tier = "free") {
     const { provider, maxChars } = TIERS[tier];
@@ -409,6 +429,7 @@ async function buildAndSaveRecord({ policyText, url, resolvedUrl, preferredLang,
     }
 
     const { verified, rejected } = validateFindings(policyText, rawFindings);
+    const categorySource = tier === "custom" ? await applyCustomCategories(verified) : null;
     const { riskScore, riskLevel } = scoreFromFindings(verified);
 
     // "clauses" keeps its old shape (category/text/riskWeight) so the comparison and translation still work
@@ -431,6 +452,7 @@ async function buildAndSaveRecord({ policyText, url, resolvedUrl, preferredLang,
         rejectedFindings: rejected,   // no textual evidence, NOT counted
         analysisSource,
         analysisTier: tier,
+        ...(categorySource ? { categorySource } : {}),
         // FLAG_SHOW_METHOD: which method made this result and why
         ...(flags.showMethod ? { analysisMethod: analysisSource, analysisReason } : {}),
         // FLAG_RESULT_CACHE: the date of the analysis, and whether it was served from the cache
@@ -509,7 +531,7 @@ export async function runAnalysisForText(text, preferredLang = "en", userId = nu
 
     // Pasted text and screenshots both arrive as text; the label records which one it was
     const label = source === "screenshot" ? "Screenshot" : "Pasted text";
-    return buildAndSaveRecord({
+       return buildAndSaveRecord({
         policyText,
         url: label,
         resolvedUrl: label,

@@ -79,7 +79,8 @@ function AnalyzeContent() {
     const searchParams = useSearchParams();
     const url = searchParams.get("url");
     // "full" only when the input page sent it. The server checks the access cookie either way.
-    const tier = searchParams.get("tier") === "full" ? "full" : "free";
+    const tierParam = searchParams.get("tier");
+    const tier = tierParam === "full" || tierParam === "custom" ? tierParam : "free";
     const [error, setError] = useState("");
     const { theme, lang, colors: themeColors } = useTheme();
     const isDark = theme === "dark";

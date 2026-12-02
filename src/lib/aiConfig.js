@@ -57,8 +57,6 @@ export function aiFlags() {
         exportShare: isOn("EXPORT_SHARE"),
         // Home brief: 1 real analysis per visitor per 24 hours (hashed IP). Cache hits and the demo do not count.
         dailyAllowance: isOn("DAILY_ALLOWANCE"),
-        // Finding feedback: thumbs up / down on each finding (results page), /api/feedback, and the
-        // /reviewer queue. Needs migrations/004_add_finding_feedback.sql. Off: no buttons, both routes return 404.
         findingFeedback: isOn("FINDING_FEEDBACK"),
     };
 }
@@ -87,8 +85,6 @@ export function aiLimits() {
         translatePerMinutePerIp: intEnv("TRANSLATE_PER_MINUTE_PER_IP", 10),
         analysisPerMinute: intEnv("ANALYSIS_RATE_PER_MINUTE", 10),
         analysisPerHour: intEnv("ANALYSIS_RATE_PER_HOUR", 30),
-        // Finding feedback votes per IP per minute (rate_events, kind "finding_feedback"). 0 = no limit.
-        feedbackPerMinute: intEnv("FEEDBACK_RATE_PER_MINUTE", 20),
         // A retry-after longer than this is not waited for (a serverless request cannot wait that long)
         maxRetryWaitSeconds: intEnv("AI_MAX_RETRY_WAIT_SECONDS", 20),
     };
@@ -136,10 +132,17 @@ export function providerConfig(name = "groq") {
 export const FREE_MAX_CHARS = 12000;
 export const FULL_MAX_CHARS = intEnv("FULL_MAX_CHARS", 100000);
 
+// "custom": our trained classifier labels each clause (CLASSIFIER_URL); OpenAI writes the summary and explanations.
+// Open to everyone unless CUSTOM_TIER_OPEN is set to "false". Costs per analysis like the full tier.
 export const TIERS = {
     free: { provider: "groq", maxChars: FREE_MAX_CHARS },
     full: { provider: "openai", maxChars: FULL_MAX_CHARS },
+    custom: { provider: "openai", maxChars: FULL_MAX_CHARS },
 };
+
+export function customTierOpen() {
+    return process.env.CUSTOM_TIER_OPEN !== "false";
+}
 
 export function tierVersion(tier) {
     return `${ANALYSIS_VERSION}-${tier}`;

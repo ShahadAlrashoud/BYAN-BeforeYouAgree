@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { runAnalysisForUrl, runAnalysisForText, lookupCachedAnalysis } from "../analysisService";
-import { aiFlags, aiLimits, ALLOWANCE_PER_DAY, ALLOWANCE_WINDOW_SECONDS } from "@/lib/aiConfig";
+import { aiFlags, aiLimits, ALLOWANCE_PER_DAY, ALLOWANCE_WINDOW_SECONDS, customTierOpen } from "@/lib/aiConfig";
 import { aiMessage } from "@/lib/aiMessages";
 import { AiError } from "@/lib/aiClient";
 import { getClientIp } from "@/lib/clientIp";
@@ -42,10 +42,11 @@ export async function POST(request) {
             );
         }
 
-        // "free" is the default. "full" needs the access cookie, checked here on the server.
+        // "free" is the default. "full" needs the access cookie. "custom" is open unless CUSTOM_TIER_OPEN is "false".
         // The page's picker only decides what is sent; this check is what enforces it.
-        const tier = body?.tier === "full" ? "full" : "free";
-        if (tier === "full" && providerFor(request.cookies.get(PROVIDER_COOKIE)?.value) !== "openai") {
+        const tier = body?.tier === "full" || body?.tier === "custom" ? body.tier : "free";
+        const needsPaidAccess = tier === "full" || (tier === "custom" && !customTierOpen());
+        if (needsPaidAccess && providerFor(request.cookies.get(PROVIDER_COOKIE)?.value) !== "openai") {
             return NextResponse.json(
                 { error: "Access code required.", code: "access_required" },
                 { status: 403 }
@@ -112,9 +113,9 @@ export async function POST(request) {
         }
 
         const result = text
-            ? await runAnalysisForText(text, preferredLang, userId, tier, source):
-              await runAnalysisForUrl(url, preferredLang, userId, tier);
-            
+            ? await runAnalysisForText(text, preferredLang, userId, tier, source) :
+            await runAnalysisForUrl(url, preferredLang, userId, tier);
+
 
         return NextResponse.json({ id: result.id, fromCache: false }, { status: 200 });
     } catch (error) {

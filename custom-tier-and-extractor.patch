@@ -1,0 +1,292 @@
+diff --git a/src/app/analyze/page.tsx b/src/app/analyze/page.tsx
+index a880208..77500ac 100644
+--- a/src/app/analyze/page.tsx
++++ b/src/app/analyze/page.tsx
+@@ -79,7 +79,8 @@ function AnalyzeContent() {
+     const searchParams = useSearchParams();
+     const url = searchParams.get("url");
+     // "full" only when the input page sent it. The server checks the access cookie either way.
+-    const tier = searchParams.get("tier") === "full" ? "full" : "free";
++    const tierParam = searchParams.get("tier");
++    const tier = tierParam === "full" || tierParam === "custom" ? tierParam : "free";
+     const [error, setError] = useState("");
+     const { theme, lang, colors: themeColors } = useTheme();
+     const isDark = theme === "dark";
+diff --git a/src/app/api/analysisService.js b/src/app/api/analysisService.js
+index 7a583cf..b280743 100644
+--- a/src/app/api/analysisService.js
++++ b/src/app/api/analysisService.js
+@@ -2,6 +2,7 @@ import { detectRiskClauses } from "../../../nlp/extractClauses";
+ import { scoreRisk } from "../../../nlp/riskScorer";
+ import { saveResult } from "@/database/db"; 
+ import { validateFindings, scoreFromFindings } from "../../../nlp/evidenceValidator";
++import { classifyClauses } from "@/lib/classifierClient";
+ import { ANALYSIS_VERSION, aiFlags, aiLimits, providerConfig, TIERS, tierVersion } from "@/lib/aiConfig";
+ import { AiError, callAiChat } from "@/lib/aiClient";
+ import { urlCacheKey, urlHash } from "@/lib/urlKey";
+@@ -124,13 +125,40 @@ async function fetchHtml(url) {
+     return response.text();
+ }
+ 
++// Blocks that hold navigation, footers, metadata or scripts rather than policy text
++const NON_CONTENT_BLOCKS = /<(script|style|noscript|svg|template|head|nav|footer|header|iframe)\b[\s\S]*?<\/\1>/gi;
++
++// Keeps the first copy of each sentence of 40+ characters and drops later repeats
++// (menus and footers often repeat the same sentence several times)
++function dedupeSentences(text) {
++    const seen = new Set();
++    const sentences = text.match(/[^.!?؟]+[.!?؟]+|[^.!?؟]+$/g) || [];
++    const kept = [];
++
++    for (const raw of sentences) {
++        const sentence = raw.trim();
++        if (!sentence) continue;
++
++        const key = sentence.toLowerCase().replace(/\s+/g, " ");
++        if (key.length >= 40) {
++            if (seen.has(key)) continue;
++            seen.add(key);
++        }
++        kept.push(sentence);
++    }
++
++    return kept.join(" ");
++}
++
+ function htmlToText(html) {
+-    return html
+-        .replace(/<script[\s\S]*?<\/script>/gi, "")
+-        .replace(/<style[\s\S]*?<\/style>/gi, "")
++    const withoutBlocks = html.replace(NON_CONTENT_BLOCKS, " ");
++    const plain = withoutBlocks
++        .replace(/<!--[\s\S]*?-->/g, " ")
+         .replace(/<[^>]+>/g, " ")
+         .replace(/\s+/g, " ")
+         .trim();
++
++    return dedupeSentences(plain);
+ }
+ 
+ // Decodes common HTML entities found in attribute values (e.g. &amp; -> &)
+@@ -237,6 +265,25 @@ function detectLanguage(text) {
+     return ratio > 0.08 ? "ar" : "en";
+ }
+ 
++// Custom tier only: the classifier replaces each verified finding's category with its own label.
++// The LLM's category is kept as llmCategory. If the classifier fails, the LLM category stays and
++// the result says so (categorySource "llm"), so a classifier outage never breaks an analysis.
++async function applyCustomCategories(findings) {
++    if (findings.length === 0) return "classifier";
++    try {
++        const results = await classifyClauses(findings.map((f) => f.evidence || ""));
++        findings.forEach((f, i) => {
++            f.llmCategory = f.category;
++            f.category = results[i].label;
++            f.categoryScore = Number(results[i].score.toFixed(4));
++        });
++        return "classifier";
++    } catch (error) {
++        console.error("CLASSIFIER FAILED:", error?.message || "unknown");
++        return "llm";
++    }
++}
++
+ // tier: "free" (Groq, first FREE_MAX_CHARS characters) or "full" (OpenAI, up to FULL_MAX_CHARS).
+ async function assessWithAI(policyText, lang, tier = "free") {
+     const { provider, maxChars } = TIERS[tier];
+@@ -382,6 +429,7 @@ async function buildAndSaveRecord({ policyText, url, resolvedUrl, preferredLang,
+     }
+ 
+     const { verified, rejected } = validateFindings(policyText, rawFindings);
++    const categorySource = tier === "custom" ? await applyCustomCategories(verified) : null;
+     const { riskScore, riskLevel } = scoreFromFindings(verified);
+ 
+     // "clauses" keeps its old shape (category/text/riskWeight) so the comparison and translation still work
+@@ -404,6 +452,7 @@ async function buildAndSaveRecord({ policyText, url, resolvedUrl, preferredLang,
+         rejectedFindings: rejected,   // no textual evidence, NOT counted
+         analysisSource,
+         analysisTier: tier,
++        ...(categorySource ? { categorySource } : {}),
+         // FLAG_SHOW_METHOD: which method made this result and why
+         ...(flags.showMethod ? { analysisMethod: analysisSource, analysisReason } : {}),
+         // FLAG_RESULT_CACHE: the date of the analysis, and whether it was served from the cache
+diff --git a/src/app/api/analyze/route.js b/src/app/api/analyze/route.js
+index 385a403..7afb3ec 100644
+--- a/src/app/api/analyze/route.js
++++ b/src/app/api/analyze/route.js
+@@ -1,6 +1,6 @@
+ import { NextResponse } from "next/server";
+ import { runAnalysisForUrl, runAnalysisForText, lookupCachedAnalysis } from "../analysisService";
+-import { aiFlags, aiLimits, ALLOWANCE_PER_DAY, ALLOWANCE_WINDOW_SECONDS } from "@/lib/aiConfig";
++import { aiFlags, aiLimits, ALLOWANCE_PER_DAY, ALLOWANCE_WINDOW_SECONDS, customTierOpen } from "@/lib/aiConfig";
+ import { aiMessage } from "@/lib/aiMessages";
+ import { AiError } from "@/lib/aiClient";
+ import { getClientIp } from "@/lib/clientIp";
+@@ -42,10 +42,11 @@ export async function POST(request) {
+             );
+         }
+ 
+-        // "free" is the default. "full" needs the access cookie, checked here on the server.
++        // "free" is the default. "full" needs the access cookie. "custom" is open unless CUSTOM_TIER_OPEN is "false".
+         // The page's picker only decides what is sent; this check is what enforces it.
+-        const tier = body?.tier === "full" ? "full" : "free";
+-        if (tier === "full" && providerFor(request.cookies.get(PROVIDER_COOKIE)?.value) !== "openai") {
++        const tier = body?.tier === "full" || body?.tier === "custom" ? body.tier : "free";
++        const needsPaidAccess = tier === "full" || (tier === "custom" && !customTierOpen());
++        if (needsPaidAccess && providerFor(request.cookies.get(PROVIDER_COOKIE)?.value) !== "openai") {
+             return NextResponse.json(
+                 { error: "Access code required.", code: "access_required" },
+                 { status: 403 }
+diff --git a/src/app/components/AnalysisTierPicker.tsx b/src/app/components/AnalysisTierPicker.tsx
+index 31ef0fd..df49db2 100644
+--- a/src/app/components/AnalysisTierPicker.tsx
++++ b/src/app/components/AnalysisTierPicker.tsx
+@@ -3,7 +3,7 @@
+ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+ import { useTheme } from "../providers";
+ 
+-export type Tier = "free" | "full";
++export type Tier = "free" | "custom" | "full";
+ type Lang = "en" | "ar";
+ 
+ const TEXT = {
+@@ -12,6 +12,9 @@ const TEXT = {
+         free: "Free analysis",
+         freeNote: "Reads the first 12,000 characters of the policy.",
+         freeBadge: "Open to everyone",
++        custom: "Custom model",
++        customNote: "Our own trained model sorts each clause; OpenAI writes the summary and explanations.",
++        customBadge: "Open to everyone",
+         full: "Full analysis",
+         fullNote: "Everything in the policy, checked clause by clause.",
+         premium: "Premium",
+@@ -31,6 +34,9 @@ const TEXT = {
+         free: "تحليل مجاني",
+         freeNote: "يقرأ أول 12,000 حرف من السياسة.",
+         freeBadge: "متاح للجميع",
++        custom: "النموذج المخصص",
++        customNote: "نموذجنا المدرَّب يصنّف كل بند، ويكتب OpenAI الملخص والشرح.",
++        customBadge: "متاح للجميع",
+         full: "التحليل الكامل",
+         fullNote: "كل ما في السياسة، مع فحص كل بند.",
+         premium: "مميز",
+@@ -119,7 +125,15 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange
+     }
+ 
+     const freeActive = tier === "free";
++    const customActive = tier === "custom";
+     const fullActive = tier === "full";
++
++    // The custom model is open to everyone, so it needs no code.
++    function selectCustom() {
++        setShowCode(false);
++        setError("");
++        onTierChange("custom");
++    }
+     const pending = showCode && !unlocked;
+ 
+     const freeCardStyle = (active: boolean): CSSProperties => ({
+@@ -242,6 +256,32 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange
+                     </span>
+                 </button>
+ 
++                {/* Custom model card */}
++                <button
++                    type="button"
++                    role="radio"
++                    aria-checked={customActive}
++                    onClick={selectCustom}
++                    style={freeCardStyle(customActive)}
++                >
++                    <span style={headRow}>
++                        <span style={{ fontWeight: 700, fontSize: "1rem" }}>{t.custom}</span>
++                        {dot(customActive)}
++                    </span>
++                    <span style={{ fontSize: "0.85rem", color: colors.muted, lineHeight: 1.6 }}>
++                        {t.customNote}
++                    </span>
++                    <span
++                        style={{
++                            ...badgeStyle(colors.low, "rgba(33,134,83,0.12)"),
++                            alignSelf: "flex-start",
++                            marginTop: "auto",
++                        }}
++                    >
++                        {t.customBadge}
++                    </span>
++                </button>
++
+                 {/* Full card */}
+                 <div style={fullCardStyle}>
+                     <button
+diff --git a/src/lib/aiConfig.js b/src/lib/aiConfig.js
+index 9c93336..0b0647d 100644
+--- a/src/lib/aiConfig.js
++++ b/src/lib/aiConfig.js
+@@ -12,7 +12,7 @@
+ // (ANALYSIS_VERSION_TEST exists only so the "version change bypasses the cache" test can run without a code
+ // edit. It is ignored when NODE_ENV is "production".)
+ export const ANALYSIS_VERSION =
+-    (process.env.NODE_ENV !== "production" && process.env.ANALYSIS_VERSION_TEST) || "v3";
++    (process.env.NODE_ENV !== "production" && process.env.ANALYSIS_VERSION_TEST) || "v4";
+ 
+ // Default for DAILY_TOKEN_BUDGET. Left unset (no limit enforced) until the team approves a figure
+ // based on the measured usage of one real analysis. The environment variable still overrides it.
+@@ -131,11 +131,18 @@ export function providerConfig(name = "groq") {
+ export const FREE_MAX_CHARS = 12000;
+ export const FULL_MAX_CHARS = intEnv("FULL_MAX_CHARS", 100000);
+ 
++// "custom": our trained classifier labels each clause (CLASSIFIER_URL); OpenAI writes the summary and explanations.
++// Open to everyone unless CUSTOM_TIER_OPEN is set to "false". Costs per analysis like the full tier.
+ export const TIERS = {
+     free: { provider: "groq", maxChars: FREE_MAX_CHARS },
+     full: { provider: "openai", maxChars: FULL_MAX_CHARS },
++    custom: { provider: "openai", maxChars: FULL_MAX_CHARS },
+ };
+ 
++export function customTierOpen() {
++    return process.env.CUSTOM_TIER_OPEN !== "false";
++}
++
+ export function tierVersion(tier) {
+     return `${ANALYSIS_VERSION}-${tier}`;
+ }
+\ No newline at end of file
+diff --git a/src/lib/classifierClient.js b/src/lib/classifierClient.js
+new file mode 100644
+index 0000000..1825c1a
+--- /dev/null
++++ b/src/lib/classifierClient.js
+@@ -0,0 +1,32 @@
++// Calls the BYAN classifier (Hugging Face Space). Used only by the custom tier.
++// Throws on any problem; the caller falls back to the LLM's own category.
++const TIMEOUT_MS = 20000;
++const MAX_SENTENCES = 200;
++
++export async function classifyClauses(texts) {
++    const base = process.env.CLASSIFIER_URL;
++    if (!base) throw new Error("CLASSIFIER_URL is not set");
++
++    const sentences = texts.slice(0, MAX_SENTENCES).map((t) => String(t || ""));
++    const controller = new AbortController();
++    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
++
++    try {
++        const res = await fetch(`${base.replace(/\/$/, "")}/classify`, {
++            method: "POST",
++            headers: { "Content-Type": "application/json" },
++            body: JSON.stringify({ sentences }),
++            signal: controller.signal,
++        });
++        if (!res.ok) throw new Error(`Classifier returned status ${res.status}`);
++
++        const data = await res.json();
++        const items = Array.isArray(data?.items) ? data.items : null;
++        if (!items || items.length !== sentences.length) {
++            throw new Error("Classifier returned an unexpected response");
++        }
++        return items.map((item) => ({ label: String(item.label), score: Number(item.score) }));
++    } finally {
++        clearTimeout(timer);
++    }
++}

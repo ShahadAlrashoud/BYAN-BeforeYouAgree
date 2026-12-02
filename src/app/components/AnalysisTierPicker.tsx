@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { useTheme } from "../providers";
 
-export type Tier = "free" | "full";
+export type Tier = "free" | "custom" | "full";
 type Lang = "en" | "ar";
 
 const TEXT = {
@@ -12,6 +12,9 @@ const TEXT = {
         free: "Free analysis",
         freeNote: "Reads the first 12,000 characters of the policy.",
         freeBadge: "Open to everyone",
+        custom: "Custom model",
+        customNote: "Our own trained model sorts each clause; OpenAI writes the summary and explanations.",
+        customBadge: "Open to everyone",
         full: "Full analysis",
         fullNote: "Everything in the policy, checked clause by clause.",
         premium: "Premium",
@@ -31,6 +34,9 @@ const TEXT = {
         free: "تحليل مجاني",
         freeNote: "يقرأ أول 12,000 حرف من السياسة.",
         freeBadge: "متاح للجميع",
+        custom: "النموذج المخصص",
+        customNote: "نموذجنا المدرَّب يصنّف كل بند، ويكتب OpenAI الملخص والشرح.",
+        customBadge: "متاح للجميع",
         full: "التحليل الكامل",
         fullNote: "كل ما في السياسة، مع فحص كل بند.",
         premium: "مميز",
@@ -119,7 +125,15 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
     }
 
     const freeActive = tier === "free";
+    const customActive = tier === "custom";
     const fullActive = tier === "full";
+
+    // The custom model is open to everyone, so it needs no code.
+    function selectCustom() {
+        setShowCode(false);
+        setError("");
+        onTierChange("custom");
+    }
     const pending = showCode && !unlocked;
 
     const freeCardStyle = (active: boolean): CSSProperties => ({
@@ -239,6 +253,32 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
                         }}
                     >
                         {t.freeBadge}
+                    </span>
+                </button>
+
+                {/* Custom model card */}
+                <button
+                    type="button"
+                    role="radio"
+                    aria-checked={customActive}
+                    onClick={selectCustom}
+                    style={freeCardStyle(customActive)}
+                >
+                    <span style={headRow}>
+                        <span style={{ fontWeight: 700, fontSize: "1rem" }}>{t.custom}</span>
+                        {dot(customActive)}
+                    </span>
+                    <span style={{ fontSize: "0.85rem", color: colors.muted, lineHeight: 1.6 }}>
+                        {t.customNote}
+                    </span>
+                    <span
+                        style={{
+                            ...badgeStyle(colors.low, "rgba(33,134,83,0.12)"),
+                            alignSelf: "flex-start",
+                            marginTop: "auto",
+                        }}
+                    >
+                        {t.customBadge}
                     </span>
                 </button>
 
