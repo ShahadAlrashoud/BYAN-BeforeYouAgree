@@ -1,11 +1,12 @@
 "use client";
 import { useTheme } from "../providers";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import TermsBackground from "../components/TermsBackground";
 import { useFlags } from "../components/FlagsProvider";
 import { isNearHighBoundary, resultAge, displayRiskLabel } from "@/lib/resultDisplay";
+import { FINDING_CATEGORIES } from "@/lib/findingCategories";
 
 /* ---------- Risk colors (light + dark) ---------- */
 // Light-mode text colors darkened to reach 4.5:1 contrast on their backgrounds
@@ -140,10 +141,229 @@ function formatCheckedDate(raw, isArabic) {
     });
 }
 
+/* ---------- Finding feedback (FINDING_FEEDBACK) ---------- */
+
+const FEEDBACK_STORAGE_PREFIX = "byan_finding_fb_v1";
+
+// "Was this finding helpful?" with thumbs up / down. Thumbs down opens an optional "correct category" picker.
+// The vote is remembered in localStorage only to show "Thanks" again on reload; the server keeps one vote per
+// visitor per finding either way.
+function FindingFeedback({ analysisId, clauseIndex, isArabic }) {
+    const p = usePalette();
+    const t = (en, ar) => (isArabic ? ar : en);
+    const selectId = useId();
+    const storageKey = `${FEEDBACK_STORAGE_PREFIX}:${analysisId}:${clauseIndex}`;
+
+    // Findings only render after the result is fetched on the client, so reading storage here is hydration-safe
+    const [savedVote] = useState(() => {
+        try {
+            const v = typeof window !== "undefined" ? localStorage.getItem(storageKey) : null;
+            return v === "up" || v === "down" ? v : null;
+        } catch {
+            return null; // storage unavailable: start fresh
+        }
+    });
+    const [vote, setVote] = useState(savedVote); // "up" | "down" | null
+    const [pickerOpen, setPickerOpen] = useState(false);
+    const [category, setCategory] = useState("");
+    const [status, setStatus] = useState(savedVote ? "sent" : "idle"); // idle | sending | sent | error | busy
+
+    async function submit(nextVote, suggestedCategory) {
+        setStatus("sending");
+        try {
+            const res = await fetch("/api/feedback", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    analysisId,
+                    clauseIndex,
+                    vote: nextVote,
+                    ...(nextVote === "down" && suggestedCategory ? { suggestedCategory } : {})
+                })
+            });
+            if (res.status === 429) {
+                setStatus("busy");
+                return;
+            }
+            if (!res.ok) throw new Error("feedback failed");
+            setVote(nextVote);
+            setPickerOpen(false);
+            setStatus("sent");
+            try {
+                localStorage.setItem(storageKey, nextVote);
+            } catch {
+                /* ignore */
+            }
+        } catch {
+            setStatus("error");
+        }
+    }
+
+    function handleUp() {
+        if (status === "sending") return;
+        setPickerOpen(false);
+        submit("up");
+    }
+
+    function handleDown() {
+        if (status === "sending") return;
+        setVote("down");
+        setPickerOpen(true);
+        setStatus("idle");
+    }
+
+    function handleChange() {
+        setStatus("idle");
+        setPickerOpen(false);
+        setVote(null);
+    }
+
+    const sending = status === "sending";
+
+    const pill = (active) => ({
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 6,
+        padding: "4px 12px",
+        borderRadius: 999,
+        ...borders(active ? p.accent : p.border),
+        background: active ? p.accentSoft : "transparent",
+        color: active ? p.accentText : p.muted,
+        fontSize: "0.8rem",
+        fontWeight: 600,
+        cursor: sending ? "wait" : "pointer",
+        lineHeight: 1.4
+    });
+
+    const linkButton = {
+        background: "none",
+        border: "none",
+        padding: 0,
+        color: p.accentText,
+        fontSize: "0.8rem",
+        fontWeight: 600,
+        cursor: "pointer",
+        textDecoration: "underline"
+    };
+
+    return (
+        <div
+            style={{
+                marginTop: 14,
+                paddingTop: 10,
+                borderTop: `1px dashed ${p.line}`,
+                display: "flex",
+                flexDirection: "column",
+                gap: 8
+            }}
+        >
+            {status === "sent" ? (
+                <p role="status" style={{ margin: 0, fontSize: "0.8rem", color: p.muted }}>
+                    <span aria-hidden="true">✓ </span>
+                    {t("Thanks for your feedback.", "شكرًا على ملاحظاتك.")}{" "}
+                    <button type="button" onClick={handleChange} style={linkButton}>
+                        {t("Change", "تغيير")}
+                    </button>
+                </p>
+            ) : (
+                <div
+                    role="group"
+                    aria-label={t("Was this finding helpful?", "هل كانت هذه النتيجة مفيدة؟")}
+                    style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}
+                >
+                    <span style={{ fontSize: "0.8rem", color: p.muted }}>
+                        {t("Was this finding helpful?", "هل كانت هذه النتيجة مفيدة؟")}
+                    </span>
+                    <button type="button" onClick={handleUp} disabled={sending} aria-pressed={vote === "up"} style={pill(vote === "up")}>
+                        <span aria-hidden="true">👍</span>
+                        {t("Yes", "نعم")}
+                    </button>
+                    <button type="button" onClick={handleDown} disabled={sending} aria-pressed={vote === "down"} style={pill(vote === "down")}>
+                        <span aria-hidden="true">👎</span>
+                        {t("No", "لا")}
+                    </button>
+                </div>
+            )}
+
+            {pickerOpen && status !== "sent" && (
+                <form
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        submit("down", category);
+                    }}
+                    style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 8,
+                        flexWrap: "wrap",
+                        padding: "10px 12px",
+                        background: p.altBg,
+                        ...borders(p.line),
+                        borderRadius: 10
+                    }}
+                >
+                    <label htmlFor={selectId} style={{ fontSize: "0.8rem", color: p.text }}>
+                        {t("Wrong category? Pick the right one (optional):", "تصنيف غير صحيح؟ اختر التصنيف الصحيح (اختياري):")}
+                    </label>
+                    <select
+                        id={selectId}
+                        value={category}
+                        onChange={(e) => setCategory(e.target.value)}
+                        disabled={sending}
+                        style={{
+                            padding: "5px 10px",
+                            borderRadius: 8,
+                            ...borders(p.border),
+                            background: p.input,
+                            color: p.inputText,
+                            fontSize: "0.82rem"
+                        }}
+                    >
+                        <option value="">{t("Category is fine / not sure", "التصنيف صحيح / لست متأكدًا")}</option>
+                        {FINDING_CATEGORIES.map((c) => (
+                            <option key={c.key} value={c.key}>
+                                {isArabic ? c.ar : c.en}
+                            </option>
+                        ))}
+                    </select>
+                    <button
+                        type="submit"
+                        disabled={sending}
+                        style={{
+                            padding: "5px 14px",
+                            borderRadius: 999,
+                            border: "none",
+                            background: p.accent,
+                            color: p.onAccent,
+                            fontSize: "0.8rem",
+                            fontWeight: 600,
+                            cursor: sending ? "wait" : "pointer"
+                        }}
+                    >
+                        {sending ? t("Sending…", "جارٍ الإرسال…") : t("Send", "إرسال")}
+                    </button>
+                    <button type="button" onClick={handleChange} disabled={sending} style={linkButton}>
+                        {t("Cancel", "إلغاء")}
+                    </button>
+                </form>
+            )}
+
+            {(status === "error" || status === "busy") && (
+                <p role="alert" style={{ margin: 0, fontSize: "0.78rem", color: p.error }}>
+                    {status === "busy"
+                        ? t("Too many votes in a short time. Try again in a minute.", "عدد كبير من التقييمات في وقت قصير. حاول مرة أخرى بعد دقيقة.")
+                        : t("Couldn't send your feedback. Please try again.", "تعذّر إرسال ملاحظاتك. حاول مرة أخرى.")}
+                </p>
+            )}
+        </div>
+    );
+}
+
 /* ---------- Finding card ---------- */
 
-function FindingCard({ finding, isArabic, index }) {
+function FindingCard({ finding, isArabic, index, analysisId }) {
     const p = usePalette();
+    const { findingFeedback } = useFlags();
     const severity =
         finding.severity ||
         (finding.riskWeight >= 15 ? "high" : finding.riskWeight >= 8 ? "medium" : "low");
@@ -245,6 +465,11 @@ function FindingCard({ finding, isArabic, index }) {
                     )}
                 </div>
             </div>
+
+            {/* FINDING_FEEDBACK: index is the position in result.clauses (translation merges by position) */}
+            {findingFeedback && analysisId && (
+                <FindingFeedback analysisId={String(analysisId)} clauseIndex={index} isArabic={isArabic} />
+            )}
         </div>
     );
 }
@@ -1760,7 +1985,7 @@ function ResultsContent() {
                                         </p>
                                     ) : (
                                         activeClauses.map((c, idx) => (
-                                            <FindingCard key={idx} index={idx} finding={c} isArabic={isArabic} />
+                                            <FindingCard key={idx} index={idx} finding={c} isArabic={isArabic} analysisId={result?.id} />
                                         ))
                                     )}
                                 </div>

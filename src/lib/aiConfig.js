@@ -57,6 +57,9 @@ export function aiFlags() {
         exportShare: isOn("EXPORT_SHARE"),
         // Home brief: 1 real analysis per visitor per 24 hours (hashed IP). Cache hits and the demo do not count.
         dailyAllowance: isOn("DAILY_ALLOWANCE"),
+        // Finding feedback: thumbs up / down on each finding (results page), /api/feedback, and the
+        // /reviewer queue. Needs migrations/004_add_finding_feedback.sql. Off: no buttons, both routes return 404.
+        findingFeedback: isOn("FINDING_FEEDBACK"),
     };
 }
 
@@ -84,6 +87,8 @@ export function aiLimits() {
         translatePerMinutePerIp: intEnv("TRANSLATE_PER_MINUTE_PER_IP", 10),
         analysisPerMinute: intEnv("ANALYSIS_RATE_PER_MINUTE", 10),
         analysisPerHour: intEnv("ANALYSIS_RATE_PER_HOUR", 30),
+        // Finding feedback votes per IP per minute (rate_events, kind "finding_feedback"). 0 = no limit.
+        feedbackPerMinute: intEnv("FEEDBACK_RATE_PER_MINUTE", 20),
         // A retry-after longer than this is not waited for (a serverless request cannot wait that long)
         maxRetryWaitSeconds: intEnv("AI_MAX_RETRY_WAIT_SECONDS", 20),
     };
