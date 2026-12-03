@@ -39,6 +39,13 @@ export default function TermClient({ id }) {
       )}
 
       <p lang={c.lang} dir={cDir} style={{ fontSize: "1.1rem", lineHeight: 1.8 }}>{c.def}</p>
+      {term.source?.[l] && (
+        <p>
+          <a href={term.source[l].url} target="_blank" rel="noopener noreferrer">
+            {term.source[l].label} ↗
+          </a>
+        </p>
+      )}
       {term.pdplNote && <p>{term.pdplNote[l]}</p>}
 
       {c.example && (

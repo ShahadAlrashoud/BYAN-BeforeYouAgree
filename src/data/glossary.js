@@ -105,8 +105,13 @@ export const GLOSSARY = [
         pdpl: true,
         related: ["personal-data", "data-controller"],
         match: { en: ["PDPL"], ar: ["نظام حماية البيانات الشخصية"] },
-        en: { term: "PDPL", def: "Saudi Arabia's Personal Data Protection Law, which sets rights and duties for handling personal data." },
-        ar: { term: "نظام حماية البيانات الشخصية", def: "نظام في المملكة العربية السعودية يحدد الحقوق والواجبات عند التعامل مع البيانات الشخصية." },
+        en: { term: "PDPL", def: "Saudi Arabia's Personal Data Protection Law, which sets rights and duties for handling personal data. Issued by Royal Decree No. M/19 dated 16 September 2021, as amended by Royal Decree No. M/148 dated 27 March 2023." },
+        ar: { term: "نظام حماية البيانات الشخصية", def: "نظام في المملكة العربية السعودية يحدد الحقوق والواجبات عند التعامل مع البيانات الشخصية. صدر بالمرسوم الملكي رقم م/19 بتاريخ 16 سبتمبر 2021، وعُدّل بالمرسوم الملكي رقم م/148 بتاريخ 27 مارس 2023." },
+        // Official text, linked from the term page. The Arabic URL has not been confirmed to load; check it before release.
+        source: {
+            en: { url: "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf", label: "Read the PDPL (English, PDF) on the SDAIA website" },
+            ar: { url: "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalData.pdf", label: "اطلع على النظام (PDF) في موقع سدايا" },
+        },
     },
     {
         id: "governing-law",

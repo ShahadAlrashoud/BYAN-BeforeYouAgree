@@ -31,7 +31,11 @@ const content = {
             },
             {
                 title: "Reference to the PDPL",
-                text: "BYAN's analysis references principles of Saudi Arabia's Personal Data Protection Law (PDPL). This does not certify, confirm, or deny any organization's legal compliance with the PDPL or any other law."
+                text: "BYAN's analysis references principles of Saudi Arabia's Personal Data Protection Law (PDPL). This does not certify, confirm, or deny any organization's legal compliance with the PDPL or any other law.",
+                link: {
+                    url: "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf",
+                    label: "Read the PDPL (English, PDF) on the SDAIA website"
+                }
             },
             {
                 title: "Third-party websites",
@@ -70,7 +74,11 @@ const content = {
             },
             {
                 title: "الإشارة إلى نظام حماية البيانات الشخصية",
-                text: "يستند تحليل بيان إلى مبادئ نظام حماية البيانات الشخصية السعودي (PDPL)، ولا يُعد ذلك شهادة أو تأكيدًا أو نفيًا لامتثال أي جهة لهذا النظام أو لأي نظام آخر."
+                text: "يستند تحليل بيان إلى مبادئ نظام حماية البيانات الشخصية السعودي (PDPL)، ولا يُعد ذلك شهادة أو تأكيدًا أو نفيًا لامتثال أي جهة لهذا النظام أو لأي نظام آخر.",
+                link: {
+                    url: "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalData.pdf",
+                    label: "اطلع على النظام (PDF) في موقع سدايا"
+                }
             },
             {
                 title: "مواقع الأطراف الثالثة",
@@ -150,6 +158,13 @@ export default function DisclaimerPage() {
                             <div>
                                 <h2 style={{ margin: "0 0 8px", fontSize: "1.1rem", fontWeight: 700 }}>{s.title}</h2>
                                 <p style={{ margin: 0, color: colors.body, lineHeight: 1.8 }}>{s.text}</p>
+                                {s.link && (
+                                    <p style={{ margin: "10px 0 0" }}>
+                                        <a href={s.link.url} target="_blank" rel="noopener noreferrer" style={{ color: themeColors.accentText, fontWeight: 600 }}>
+                                            {s.link.label} ↗
+                                        </a>
+                                    </p>
+                                )}
                             </div>
                         </section>
                     ))}

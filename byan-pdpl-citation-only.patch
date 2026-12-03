@@ -1,0 +1,82 @@
+diff --git a/src/app/disclaimer/DisclaimerClient.tsx b/src/app/disclaimer/DisclaimerClient.tsx
+index c48682e..d5a9750 100644
+--- a/src/app/disclaimer/DisclaimerClient.tsx
++++ b/src/app/disclaimer/DisclaimerClient.tsx
+@@ -31,7 +31,11 @@ const content = {
+             },
+             {
+                 title: "Reference to the PDPL",
+-                text: "BYAN's analysis references principles of Saudi Arabia's Personal Data Protection Law (PDPL). This does not certify, confirm, or deny any organization's legal compliance with the PDPL or any other law."
++                text: "BYAN's analysis references principles of Saudi Arabia's Personal Data Protection Law (PDPL). This does not certify, confirm, or deny any organization's legal compliance with the PDPL or any other law.",
++                link: {
++                    url: "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf",
++                    label: "Read the PDPL (English, PDF) on the SDAIA website"
++                }
+             },
+             {
+                 title: "Third-party websites",
+@@ -70,7 +74,11 @@ const content = {
+             },
+             {
+                 title: "الإشارة إلى نظام حماية البيانات الشخصية",
+-                text: "يستند تحليل بيان إلى مبادئ نظام حماية البيانات الشخصية السعودي (PDPL)، ولا يُعد ذلك شهادة أو تأكيدًا أو نفيًا لامتثال أي جهة لهذا النظام أو لأي نظام آخر."
++                text: "يستند تحليل بيان إلى مبادئ نظام حماية البيانات الشخصية السعودي (PDPL)، ولا يُعد ذلك شهادة أو تأكيدًا أو نفيًا لامتثال أي جهة لهذا النظام أو لأي نظام آخر.",
++                link: {
++                    url: "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalData.pdf",
++                    label: "اطلع على النظام (PDF) في موقع سدايا"
++                }
+             },
+             {
+                 title: "مواقع الأطراف الثالثة",
+@@ -150,6 +158,13 @@ export default function DisclaimerPage() {
+                             <div>
+                                 <h2 style={{ margin: "0 0 8px", fontSize: "1.1rem", fontWeight: 700 }}>{s.title}</h2>
+                                 <p style={{ margin: 0, color: colors.body, lineHeight: 1.8 }}>{s.text}</p>
++                                {s.link && (
++                                    <p style={{ margin: "10px 0 0" }}>
++                                        <a href={s.link.url} target="_blank" rel="noopener noreferrer" style={{ color: themeColors.accentText, fontWeight: 600 }}>
++                                            {s.link.label} ↗
++                                        </a>
++                                    </p>
++                                )}
+                             </div>
+                         </section>
+                     ))}
+diff --git a/src/app/glossary/[slug]/TermClient.jsx b/src/app/glossary/[slug]/TermClient.jsx
+index c9a0998..c2cb7dc 100644
+--- a/src/app/glossary/[slug]/TermClient.jsx
++++ b/src/app/glossary/[slug]/TermClient.jsx
+@@ -39,6 +39,13 @@ export default function TermClient({ id }) {
+       )}
+ 
+       <p lang={c.lang} dir={cDir} style={{ fontSize: "1.1rem", lineHeight: 1.8 }}>{c.def}</p>
++      {term.source?.[l] && (
++        <p>
++          <a href={term.source[l].url} target="_blank" rel="noopener noreferrer">
++            {term.source[l].label} ↗
++          </a>
++        </p>
++      )}
+       {term.pdplNote && <p>{term.pdplNote[l]}</p>}
+ 
+       {c.example && (
+diff --git a/src/data/glossary.js b/src/data/glossary.js
+index 56f0c0d..fe41881 100644
+--- a/src/data/glossary.js
++++ b/src/data/glossary.js
+@@ -105,8 +105,13 @@ export const GLOSSARY = [
+         pdpl: true,
+         related: ["personal-data", "data-controller"],
+         match: { en: ["PDPL"], ar: ["نظام حماية البيانات الشخصية"] },
+-        en: { term: "PDPL", def: "Saudi Arabia's Personal Data Protection Law, which sets rights and duties for handling personal data." },
+-        ar: { term: "نظام حماية البيانات الشخصية", def: "نظام في المملكة العربية السعودية يحدد الحقوق والواجبات عند التعامل مع البيانات الشخصية." },
++        en: { term: "PDPL", def: "Saudi Arabia's Personal Data Protection Law, which sets rights and duties for handling personal data. Issued by Royal Decree No. M/19 dated 16 September 2021, as amended by Royal Decree No. M/148 dated 27 March 2023." },
++        ar: { term: "نظام حماية البيانات الشخصية", def: "نظام في المملكة العربية السعودية يحدد الحقوق والواجبات عند التعامل مع البيانات الشخصية. صدر بالمرسوم الملكي رقم م/19 بتاريخ 16 سبتمبر 2021، وعُدّل بالمرسوم الملكي رقم م/148 بتاريخ 27 مارس 2023." },
++        // Official text, linked from the term page. The Arabic URL has not been confirmed to load; check it before release.
++        source: {
++            en: { url: "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf", label: "Read the PDPL (English, PDF) on the SDAIA website" },
++            ar: { url: "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalData.pdf", label: "اطلع على النظام (PDF) في موقع سدايا" },
++        },
+     },
+     {
+         id: "governing-law",
