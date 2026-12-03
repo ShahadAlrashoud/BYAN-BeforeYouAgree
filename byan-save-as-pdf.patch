@@ -1,0 +1,134 @@
+diff --git a/src/app/results/ResultsClient.js b/src/app/results/ResultsClient.js
+index 3ffb8f7..3a749b9 100644
+--- a/src/app/results/ResultsClient.js
++++ b/src/app/results/ResultsClient.js
+@@ -1518,6 +1518,55 @@ function ResultsContent() {
+         cursor: "pointer"
+     };
+ 
++    // "Save as PDF": the report (date, reminder, score, summary, findings) is copied into a clean print window.
++    // The browser's own "Save as PDF" writes the file. The document title becomes the default file name.
++    // Arabic, RTL and page breaks are handled by the browser, so no extra PDF library is needed.
++    const reportRef = useRef(null);
++    const pdfButtonStyle = {
++        padding: "8px 16px",
++        borderRadius: 10,
++        ...borders(p.border),
++        background: "transparent",
++        color: p.accentText,
++        fontWeight: 700,
++        fontSize: "0.82rem",
++        cursor: "pointer"
++    };
++    const handleSavePdf = () => {
++        if (!reportRef.current || !result) return;
++        const host = getHostname(result.resolvedUrl || result.url).replace(/[^a-z0-9.-]/gi, "_") || "policy";
++        const day = checkedIso ? checkedIso.slice(0, 10) : new Date().toISOString().slice(0, 10);
++        const fileTitle = `BYAN-${host}-${day}`;
++        const win = window.open("", "_blank");
++        if (!win) {
++            setLiveStatus(t("Allow pop-ups for this site to save the PDF.", "اسمح بالنوافذ المنبثقة لهذا الموقع لحفظ الملف."));
++            return;
++        }
++        // Copy the report without the buttons and anything marked data-print-hide
++        const copy = reportRef.current.cloneNode(true);
++        copy.querySelectorAll("button, [data-print-hide]").forEach((el) => el.remove());
++        // Reuse the page's own stylesheets so the copy looks the same
++        const styles = Array.from(document.querySelectorAll('link[rel="stylesheet"], style'))
++            .map((node) => node.outerHTML)
++            .join("");
++        // Dark theme colors would be hard to read on paper, so the copy uses dark text on white
++        const forceLight = p.isDark
++            ? "* { color: #1e293b !important; background-color: transparent !important; background-image: none !important; box-shadow: none !important; }"
++            : "";
++        win.document.open();
++        win.document.write(`<!doctype html><html lang="${isArabic ? "ar" : "en"}" dir="${dir}"><head><meta charset="utf-8"><base href="${window.location.origin}/"><title>${fileTitle}</title>${styles}<style>
++            @page { margin: 14mm; }
++            html, body { background: #fff !important; }
++            body { margin: 0; padding: 16px; }
++            .byan-fade { animation: none !important; opacity: 1 !important; }
++            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
++            ${forceLight}
++        </style></head><body>${copy.outerHTML}</body></html>`);
++        win.document.close();
++        win.focus();
++        setTimeout(() => win.print(), 500);
++    };
++
+     return (
+         <div dir={dir} lang={isArabic ? "ar" : "en"} style={{ background: p.pageBg, color: p.heading }}>
+             <style>{`
+@@ -1833,6 +1882,31 @@ function ResultsContent() {
+ 
+                         {!loading && result && (
+                             <>
++                                {/* Report: everything inside this div is what "Save as PDF" copies */}
++                                <div ref={reportRef}>
++                                {/* Analysis date and a reminder that this summary is not a substitute for the policy */}
++                                <div
++                                    style={{
++                                        background: p.altBg,
++                                        ...borders(p.border),
++                                        borderRadius: 12,
++                                        padding: "14px 16px",
++                                        marginBottom: 24,
++                                        textAlign
++                                    }}
++                                >
++                                    <p style={{ margin: "0 0 8px", color: p.heading, fontWeight: 700, fontSize: "0.9rem" }}>
++                                        {t("Analyzed on", "تاريخ التحليل")}: {checkedDate || t("Date not recorded", "التاريخ غير مسجل")}
++                                    </p>
++                                    {/* [AR review pending] */}
++                                    <p style={{ margin: 0, color: p.text, fontSize: "0.85rem", lineHeight: 1.7 }}>
++                                        {t(
++                                            "This is an automated summary, not legal advice. It can miss clauses or misread them, and it may be out of date if the policy has changed since the date above. Do not rely on it alone. Read the original Terms and Privacy Policy, and ask a qualified professional when it matters.",
++                                            "هذا ملخص آلي وليس استشارة قانونية. قد يغفل بعض البنود أو يفسرها بشكل غير دقيق، وقد لا يعكس أحدث نسخة إذا تغيّرت السياسة بعد التاريخ أعلاه. لا تعتمد عليه وحده: راجع نص الشروط وسياسة الخصوصية الأصلية، واستشر مختصًا عند الأهمية."
++                                        )}
++                                    </p>
++                                </div>
++
+                                 {/* Score */}
+                                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 32 }}>
+                                     <div id="tour-score" style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: 8, ...highlight("tour-score") }}>
+@@ -1865,16 +1939,23 @@ function ResultsContent() {
+                                         )}
+                                     </div>
+ 
+-                                    <ShareBar
+-                                        resultId={id}
+-                                        isArabic={isArabic}
+-                                        onStatus={setLiveStatus}
+-                                    />
+-                                    {liveStatus && (
+-                                        <p aria-hidden="true" style={{ margin: "10px 0 0", color: p.accentText, fontSize: "0.82rem", fontWeight: 600 }}>
+-                                            {liveStatus}
+-                                        </p>
+-                                    )}
++                                    <div data-print-hide>
++                                        <ShareBar
++                                            resultId={id}
++                                            isArabic={isArabic}
++                                            onStatus={setLiveStatus}
++                                        />
++                                        <div style={{ display: "flex", justifyContent: "center", marginTop: 10 }}>
++                                            <button type="button" onClick={handleSavePdf} style={pdfButtonStyle}>
++                                                {t("Save as PDF", "حفظ كملف PDF")}
++                                            </button>
++                                        </div>
++                                        {liveStatus && (
++                                            <p aria-hidden="true" style={{ margin: "10px 0 0", color: p.accentText, fontSize: "0.82rem", fontWeight: 600 }}>
++                                                {liveStatus}
++                                            </p>
++                                        )}
++                                    </div>
+                                 </div>
+ 
+                                 {/* Summary */}
+@@ -1989,6 +2070,7 @@ function ResultsContent() {
+                                         ))
+                                     )}
+                                 </div>
++                                </div>
+ 
+                                 {/* ---------- Comparison ---------- */}
+                                 <div
