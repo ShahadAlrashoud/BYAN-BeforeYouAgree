@@ -49,6 +49,8 @@ const translations = {
     invalid1: "Please enter a valid URL for the first website.",
     invalid2: "Please enter a valid URL for the second website.",
     different: "Please enter two different website URLs.",
+    sampleOnly:
+      "These are example names, not real websites, so they cannot be analyzed. Enter the addresses of two real websites instead.",
     failed: "Unable to compare the websites. Please try again.",
     helperUrl: "Enter the website address as shown in your browser's address bar.",
     comparabilityNote: "Policies of different types of services may not be directly comparable.",
@@ -117,6 +119,8 @@ const translations = {
     invalid1: "يرجى إدخال رابط صحيح للموقع الأول.",
     invalid2: "يرجى إدخال رابط صحيح للموقع الثاني.",
     different: "يرجى إدخال رابطين مختلفين.",
+    sampleOnly:
+      "هذان اسمان توضيحيان وليسا موقعين حقيقيين، لذلك لا يمكن تحليلهما. أدخل عنواني موقعين حقيقيين بدلًا من ذلك.", // [AR review pending]
     failed: "تعذرت مقارنة الموقعين. حاول مرة أخرى.",
     helperUrl: "أدخل عنوان الموقع كما يظهر في شريط عناوين المتصفح.", // [AR review pending]
     comparabilityNote: "قد لا تكون سياسات أنواع الخدمات المختلفة قابلة للمقارنة بشكل مباشر.", // [AR review pending]
@@ -236,6 +240,9 @@ function getRiskLevel(score: number, t: T, isDark: boolean) {
 
   return { key: "low" as const, label: t.low, color: c.low, background: "#e6f7ee", symbol: "✓" };
 }
+
+// Fictional domains used by the sample pair (see translations.sampleSites)
+const SAMPLE_HOSTS = new Set(["example-shop.com", "sample-app.com"]);
 
 function getClauseScore(value: unknown): number | null {
   if (value === undefined || value === null || value === "") return null;
@@ -377,6 +384,12 @@ export default function ComparePage() {
       return;
     }
 
+    // The sample pair uses fictional domains that do not resolve; show the built-in sample instead of calling the analyzer.
+    if (SAMPLE_HOSTS.has(getHostname(normalized1)) || SAMPLE_HOSTS.has(getHostname(normalized2))) {
+      setError(t.sampleOnly);
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -433,30 +446,6 @@ export default function ComparePage() {
             marginBottom: 20,
           }}
         >
-          <div>
-            {level && (
-              <span
-                style={{
-                  padding: "6px 14px",
-                  borderRadius: 99,
-                  background: isDark ? "transparent" : level.background,
-                  border: `1px solid ${level.color}`,
-                  color: level.color,
-                  fontWeight: 700,
-                  fontSize: 13,
-                }}
-              >
-                <span aria-hidden="true">{level.symbol} </span>
-                {level.label}
-              </span>
-            )}
-            {result.coverage && (
-              <p style={{ margin: "6px 0 0", fontSize: 12, color: colors.muted }}>
-                {t.coverage(result.coverage.analyzedChars, result.coverage.totalChars)}
-              </p>
-            )}
-          </div>
-
           {level && (
             <span
               style={{
@@ -472,6 +461,11 @@ export default function ComparePage() {
               <span aria-hidden="true">{level.symbol} </span>
               {level.label}
             </span>
+          )}
+          {result.coverage && (
+            <p style={{ margin: 0, fontSize: 12, color: colors.muted }}>
+              {t.coverage(result.coverage.analyzedChars, result.coverage.totalChars)}
+            </p>
           )}
         </div>
 
