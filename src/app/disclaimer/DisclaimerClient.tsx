@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "@/app/components/LocalizedLink";
 import { useTheme } from "../providers";
 
@@ -95,90 +96,293 @@ const content = {
     }
 };
 
+const css = `
+.disc-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--page-bg);
+  color: var(--heading);
+  font-family: var(--font);
+}
+.disc-page[dir="rtl"] { font-family: var(--font-ar); }
+
+/* Soft accent glow behind the header, as on the FAQ page */
+.disc-page::before {
+  content: "";
+  position: absolute;
+  top: -180px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  width: 720px;
+  height: 480px;
+  background: radial-gradient(closest-side, var(--accent-glow), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.disc-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 80px 24px 96px;
+  text-align: start;
+}
+
+.disc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.disc-page[dir="rtl"] .disc-eyebrow { letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
+.disc-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.disc-title {
+  margin: 0 0 10px;
+  font-size: clamp(2.1rem, 5vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.disc-updated {
+  margin: 0 0 24px;
+  color: var(--body);
+  font-size: 0.85rem;
+}
+
+.disc-intro {
+  margin: 0 0 40px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--cta-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--heading);
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+.disc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.disc-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.disc-card--highlight {
+  border-color: var(--accent-border);
+  background: var(--cta-bg);
+}
+
+.disc-num {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.disc-body { min-width: 0; }
+
+.disc-card-title {
+  margin: 2px 0 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.disc-card-text {
+  margin: 0;
+  color: var(--body);
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.disc-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.disc-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.disc-cta {
+  position: relative;
+  overflow: hidden;
+  margin-top: 56px;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--cta-bg);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.disc-cta-text { margin: 0; color: var(--heading); font-weight: 600; }
+
+.disc-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 26px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -8px var(--accent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.disc-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -8px var(--accent);
+  filter: brightness(1.06);
+}
+
+.disc-back {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 40px;
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.disc-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.disc-page a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .disc-wrap { padding: 56px 20px 72px; }
+  .disc-card { padding: 18px; gap: 14px; }
+  .disc-cta { flex-direction: column; align-items: stretch; padding: 22px; }
+  .disc-cta-btn { justify-content: center; }
+}
+`;
+
 export default function DisclaimerPage() {
     const { theme, lang, colors: themeColors } = useTheme();
     const isDark = theme === "dark";
     const isAr = lang === "ar";
     const t = content[lang];
-    const align = isAr ? "right" : "left";
 
-    // Page-specific neutral tokens (accent comes from themeColors)
-    const colors = {
-        bg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "#ffffff",
-        heading: isDark ? "#f1f1f1" : "#1e293b",
-        body: isDark ? "#94a3b8" : "#64748b",
-        line: isDark ? "#1e293b" : "#e2e8f0"
-    };
+    const vars = {
+        "--page-bg": isDark
+            ? "linear-gradient(180deg, #0a0e1a 0%, #0f1629 60%, #111827 100%)"
+            : "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
+        "--heading": isDark ? "#f1f5f9" : "#0f172a",
+        "--body": isDark ? "#a1acc0" : "#5b6679",
+        "--line": isDark ? "#1f2a3d" : "#e2e8f0",
+        "--card": isDark ? "rgba(17, 24, 39, 0.6)" : "#ffffff",
+        "--shadow-sm": isDark
+            ? "0 1px 2px rgba(0, 0, 0, 0.4)"
+            : "0 1px 2px rgba(15, 23, 42, 0.04)",
+        "--shadow-md": isDark
+            ? "0 12px 32px -12px rgba(0, 0, 0, 0.6)"
+            : "0 12px 32px -12px rgba(15, 23, 42, 0.12)",
+        "--font": "'Segoe UI', system-ui, Arial, sans-serif",
+        "--font-ar": "'Noto Sans Arabic', Tahoma, 'Segoe UI', sans-serif",
+        "--accent": themeColors.accent,
+        "--accent-text": themeColors.accentText,
+        "--accent-soft": themeColors.accentSoft,
+        "--accent-border": `color-mix(in srgb, ${themeColors.accent} ${isDark ? 40 : 28}%, transparent)`,
+        "--accent-glow": `color-mix(in srgb, ${themeColors.accent} ${isDark ? 22 : 14}%, transparent)`,
+        "--cta-bg": `linear-gradient(135deg, ${themeColors.accentSoft} 0%, color-mix(in srgb, ${themeColors.accent} ${isDark ? 14 : 8}%, transparent) 100%)`,
+        "--on-accent": themeColors.onAccent,
+    } as CSSProperties;
 
     const num = (n: number) => (isAr ? n.toLocaleString("ar-SA") : String(n).padStart(2, "0"));
 
     return (
-        <main
-            dir={isAr ? "rtl" : "ltr"}
-            style={{ minHeight: "100vh", background: colors.bg, fontFamily: "Segoe UI, Arial, sans-serif", color: colors.heading }}
-        >
-            <div style={{ maxWidth: 760, margin: "0 auto", padding: "72px 24px", textAlign: align }}>
-                <p
-                    style={{
-                        margin: "0 0 12px",
-                        color: themeColors.accentText,
-                        fontSize: "0.85rem",
-                        fontWeight: 700,
-                        letterSpacing: isAr ? 0 : "0.12em",
-                        textTransform: "uppercase"
-                    }}
-                >
-                    {t.eyebrow}
-                </p>
-                <h1 style={{ margin: "0 0 10px", fontSize: "clamp(2rem, 5vw, 2.6rem)", fontWeight: 800 }}>{t.title}</h1>
-                <p style={{ margin: "0 0 28px", color: colors.body, fontSize: "0.85rem" }}>
+        <main dir={isAr ? "rtl" : "ltr"} lang={lang} className="disc-page" style={vars}>
+            <style>{css}</style>
+
+            <div className="disc-wrap">
+                <span className="disc-eyebrow">{t.eyebrow}</span>
+                <h1 className="disc-title">{t.title}</h1>
+                <p className="disc-updated">
                     {t.updated} {LAST_UPDATED[lang]}
                 </p>
-                <p style={{ margin: "0 0 40px", color: colors.heading, fontSize: "1.05rem", lineHeight: 1.8 }}>{t.intro}</p>
+                <p className="disc-intro">{t.intro}</p>
 
-                <div style={{ borderTop: `1px solid ${colors.line}` }}>
+                <div className="disc-list">
                     {t.sections.map((s, i) => (
-                        <section
-                            key={s.title}
-                            style={{ display: "flex", gap: 20, padding: "24px 0", borderBottom: `1px solid ${colors.line}` }}
-                        >
-                            <span
-                                style={{
-                                    flexShrink: 0,
-                                    width: 32,
-                                    color: themeColors.accentText,
-                                    fontWeight: 700,
-                                    fontSize: "0.9rem",
-                                    paddingTop: 2,
-                                    fontVariantNumeric: "tabular-nums"
-                                }}
-                            >
+                        <section key={s.title} className={s.link ? "disc-card disc-card--highlight" : "disc-card"}>
+                            <span className="disc-num" aria-hidden="true">
                                 {num(i + 1)}
                             </span>
-                            <div>
-                                <h2 style={{ margin: "0 0 8px", fontSize: "1.1rem", fontWeight: 700 }}>{s.title}</h2>
-                                <p style={{ margin: 0, color: colors.body, lineHeight: 1.8 }}>{s.text}</p>
+                            <div className="disc-body">
+                                <h2 className="disc-card-title">{s.title}</h2>
+                                <p className="disc-card-text">{s.text}</p>
                                 {s.link && (
-                                    <p style={{ margin: "10px 0 0" }}>
-                                        <a href={s.link.url} target="_blank" rel="noopener noreferrer" style={{ color: themeColors.accentText, fontWeight: 600 }}>
-                                            {s.link.label} ↗
-                                        </a>
-                                    </p>
+                                    <a
+                                        className="disc-link"
+                                        href={s.link.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        {s.link.label} ↗
+                                    </a>
                                 )}
                             </div>
                         </section>
                     ))}
                 </div>
 
-                <p style={{ margin: "36px 0 0", color: colors.body }}>
-                    {t.questions}{" "}
-                    <Link href="/contact" style={{ color: themeColors.accentText, fontWeight: 600, textDecoration: "none" }}>
+                <section className="disc-cta">
+                    <p className="disc-cta-text">{t.questions}</p>
+                    <Link href="/contact" className="disc-cta-btn">
                         {t.contact}
                     </Link>
-                </p>
+                </section>
 
-                <Link href="/" style={{ display: "inline-block", marginTop: 28, color: themeColors.accentText, fontWeight: 600, textDecoration: "none" }}>
-                    {t.backLink}
+                <Link href="/" className="disc-back">
+                    <span>{t.backLink}</span>
                 </Link>
             </div>
         </main>

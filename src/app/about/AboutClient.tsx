@@ -14,6 +14,13 @@ const plex = IBM_Plex_Sans_Arabic({
 // TODO: point this at the exact PDPL page or article you want to cite.
 const PDPL_SOURCE_URL = "https://sdaia.gov.sa";
 
+// GitHub profiles, in the same order as the team lists in the translations below
+const TEAM_GITHUB = [
+  "https://github.com/ShahadAlrashoud",
+  "https://github.com/gadah0204-oss",
+  "https://github.com/Nourah20302030",
+];
+
 const RISK_COLORS = ["#22c55e", "#f59e0b", "#ef4444"];
 
 type Item = { title: string; text: string };
@@ -852,7 +859,7 @@ export default function AboutPage() {
           </p>
 
           <ul style={{ ...grid(220), listStyle: "none", padding: 0 }}>
-            {t.team.map((name) => (
+            {t.team.map((name, i) => (
               <li
                 key={name}
                 style={{
@@ -884,6 +891,14 @@ export default function AboutPage() {
                   {name.charAt(0)}
                 </div>
                 <h3 style={{ margin: 0, color: c.heading, fontSize: "1.05rem", fontWeight: 700 }}>{name}</h3>
+                <a
+                  href={TEAM_GITHUB[i]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: themeColors.accentText, fontWeight: 600, fontSize: "0.9rem", textDecoration: "none" }}
+                >
+                  GitHub ↗
+                </a>
               </li>
             ))}
           </ul>

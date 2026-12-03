@@ -18,8 +18,6 @@ const ui = {
     indexLabel: "Jump to letter",
     none: "No matching terms.",
     pdpl: "PDPL",
-    why: "Why it matters",
-    where: "Where you'll see it",
     more: "Missing a term? Tell us and we'll add it.",
   },
   ar: {
@@ -34,8 +32,6 @@ const ui = {
     indexLabel: "الانتقال إلى حرف",
     none: "لا توجد مصطلحات مطابقة.",
     pdpl: "PDPL",
-    why: "لماذا يهم",
-    where: "أين ستجده",
     more: "لم تجد مصطلحًا؟ أخبرنا وسنضيفه.",
   },
 };
@@ -383,8 +379,6 @@ export default function GlossaryClient() {
           pending: x.pending,
           lang: l,
           ...localized(x, l),
-          why: block.why,
-          where: block.where,
         };
       })
       .sort((a, b) => collator.compare(a.term, b.term));
@@ -507,22 +501,6 @@ export default function GlossaryClient() {
 
                     <p className="gl-def">{x.def}</p>
 
-                    {(x.why || x.where) && (
-                      <dl className="gl-meta">
-                        {x.why && (
-                          <div>
-                            <dt>{t.why}</dt>
-                            <dd>{x.why}</dd>
-                          </div>
-                        )}
-                        {x.where && (
-                          <div>
-                            <dt>{t.where}</dt>
-                            <dd>{x.where}</dd>
-                          </div>
-                        )}
-                      </dl>
-                    )}
                   </article>
                 </li>
               );
