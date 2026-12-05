@@ -1,218 +1,172 @@
+
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useTheme } from "../providers";
 import TermsBackground from "../components/TermsBackground";
-import AnalyzeInput from "./AnalyzeInput";
-import { useFlags } from "../components/FlagsProvider";
-
-const content = {
-    en: {
-        titlePrefix: "Reading the ",
-        titleAccent: "fine print",
-        failedPrefix: "Analysis ",
-        failedAccent: "failed",
-        wait: "We're reading the policy and checking every finding against the original text. This usually takes a few seconds.",
-        analyzing: "Analyzing...",
-        chips: ["Verified quotes only", "0–100 risk score", "Plain language"],
-        tryAnother: "Analyze another URL",
-        back: "← Back to Homepage",
-        missingUrl: "Missing URL. Go back and paste a valid URL.",
-        blocked:
-            "This site blocks automated tools from reading it directly. Try copying the link to its Terms of Service or Privacy Policy page yourself and paste that instead.",
-        connectError: "Could not connect to API.",
-        accessRequired:
-            "The full analysis needs an access code. Choose Full analysis on the input page and enter the code.",
-    },
-    ar: {
-        titlePrefix: "نقرأ ",
-        titleAccent: "التفاصيل الدقيقة",
-        failedPrefix: "فشل ",
-        failedAccent: "التحليل",
-        wait: "نقرأ السياسة ونتحقق من كل نتيجة مقابل النص الأصلي. يستغرق ذلك عادةً بضع ثوانٍ.",
-        analyzing: "جارٍ التحليل...",
-        chips: ["اقتباسات موثّقة فقط", "درجة من 0 إلى 100", "لغة بسيطة"],
-        tryAnother: "تحليل رابط آخر",
-        back: "→ العودة إلى الصفحة الرئيسية",
-        missingUrl: "الرابط مفقود. ارجع والصق رابطًا صالحًا.",
-        blocked:
-            "يمنع هذا الموقع الأدوات الآلية من قراءته مباشرة. حاول نسخ رابط صفحة شروط الخدمة أو سياسة الخصوصية بنفسك ولصقه هنا بدلاً من ذلك.",
-        connectError: "تعذر الاتصال بالخادم.",
-        accessRequired:
-            "التحليل الكامل يحتاج رمز وصول. اختر التحليل الكامل من صفحة الإدخال وأدخل الرمز.",
-    },
-};
-
-function Spinner({ track, ring }: { track: string; ring: string }) {
-    const radius = 30;
-    const circumference = 2 * Math.PI * radius;
-    return (
-        <svg width={76} height={76} viewBox="0 0 76 76" aria-hidden="true">
-            <circle cx="38" cy="38" r={radius} fill="none" stroke={track} strokeWidth="7" />
-            <circle
-                cx="38"
-                cy="38"
-                r={radius}
-                fill="none"
-                stroke={ring}
-                strokeWidth="7"
-                strokeLinecap="round"
-                strokeDasharray={`${circumference * 0.28} ${circumference}`}
-            >
-                <animateTransform
-                    attributeName="transform"
-                    type="rotate"
-                    from="0 38 38"
-                    to="360 38 38"
-                    dur="1s"
-                    repeatCount="indefinite"
-                />
-            </circle>
-        </svg>
-    );
-}
+import AnalysisErrorNotice from "../components/AnalysisErrorNotice";
 
 function AnalyzeContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const url = searchParams.get("url");
-    // "full" only when the input page sent it. The server checks the access cookie either way.
-    const tierParam = searchParams.get("tier");
-    const tier = tierParam === "full" || tierParam === "custom" ? tierParam : "free";
-    const [error, setError] = useState("");
+
     const { theme, lang, colors: themeColors } = useTheme();
     const isDark = theme === "dark";
     const isAr = lang === "ar";
-    const t = content[lang];
-    // NEW_HOME: with no ?url=, show the input page (link / screenshots / pasted text) instead of "Missing URL"
-    const { newHome } = useFlags();
 
-    // Same neutral tokens as the homepage
+    const [error, setError] = useState("");
+    const [policyText, setPolicyText] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [analysisFailed, setAnalysisFailed] = useState(false);
+
+    const [mode, setMode] = useState<"url" | "text">(
+        url ? "url" : "text"
+    );
+
+    const t = {
+        title: isAr ? "تحليل سياسة الخصوصية" : "Privacy Policy Analysis",
+        description: isAr
+            ? "الصقي نص سياسة الخصوصية أو استخدمي رابط الموقع."
+            : "Paste a privacy policy or use a website URL.",
+        paste: isAr ? "لصق نص السياسة" : "Paste policy text",
+        url: isAr ? "تحليل رابط" : "Analyze URL",
+        placeholder: isAr
+            ? "الصقي نص سياسة الخصوصية هنا..."
+            : "Paste the privacy policy text here...",
+        analyze: isAr ? "ابدأ التحليل" : "Start Analysis",
+        analyzing: isAr ? "جارٍ التحليل..." : "Analyzing...",
+        tooShort: isAr
+            ? "النص قصير جدًا. يرجى إدخال نص سياسة خصوصية كافٍ (50 حرفًا على الأقل)."
+            : "The text is too short. Please enter at least 50 characters.",
+        missingUrl: isAr
+            ? "رابط الموقع غير موجود."
+            : "Website URL is missing.",
+        back: isAr ? "العودة للرئيسية" : "Back to Homepage",
+        connectError: isAr
+            ? "تعذر الاتصال بالخادم."
+            : "Could not connect to server."
+    };
+
     const colors = {
-        pageBg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "#ffffff",
+        pageBg: isDark
+            ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)"
+            : "#ffffff",
         heading: isDark ? "#f1f1f1" : "#1e293b",
         body: isDark ? "#94a3b8" : "#64748b"
     };
 
-    // Guard so only ONE analysis request is sent per URL
-    // (blocks Strict Mode's double run and re-runs when `lang` loads from the theme provider)
-    const startedForRef = useRef<string | null>(null);
+    async function startAnalysis() {
+        setError("");
+        setAnalysisFailed(false);
 
-    useEffect(() => {
-        if (!url) {
-            if (!newHome) setError(t.missingUrl);
+        if (mode === "text" && policyText.trim().length < 50) {
+            setError(t.tooShort);
             return;
         }
 
-        if (startedForRef.current === url) return;
-        startedForRef.current = url;
-
-        async function runAnalysis() {
-            try {
-                const response = await fetch("/api/analyze", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ url, lang, tier })
-                });
-
-                const text = await response.text();
-
-                let data;
-                try {
-                    data = JSON.parse(text);
-                } catch {
-                    throw new Error(`Server returned: ${text}`);
-                }
-
-                if (!response.ok) {
-                    const message = data.error || "Analysis failed.";
-                    if (data.code === "access_required") setError(t.accessRequired);
-                    else setError(message.startsWith("BLOCKED:") ? t.blocked : message);
-                    return;
-                }
-
-                router.replace(`/results?id=${data.id}`);
-            } catch (err) {
-                console.error("Analysis error:", err);
-                setError(err instanceof Error ? err.message : t.connectError);
-            }
+        if (mode === "url" && !url) {
+            setError(t.missingUrl);
+            return;
         }
 
-        runAnalysis();
-        // Only re-run when the URL itself changes
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [url]);
+        setLoading(true);
 
-    // All hooks above run on every render, so this early return is safe
-    if (newHome && !url) return <AnalyzeInput />;
+        try {
+            const response = await fetch("/api/analyze", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(
+                    mode === "text"
+                        ? { text: policyText.trim(), lang }
+                        : { url, lang }
+                )
+            });
 
-    const accentButton = {
-        display: "inline-block",
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || t.connectError);
+            }
+
+            if (!data.id) {
+                throw new Error(t.connectError);
+            }
+
+            router.push(`/results?id=${data.id}`);
+
+        } catch (err) {
+            setAnalysisFailed(true);
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : t.connectError
+            );
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    const buttonStyle = {
+        padding: "13px 22px",
         border: "none",
         borderRadius: 12,
-        padding: "13px 26px",
         background: themeColors.accent,
         color: themeColors.onAccent,
         fontWeight: 700,
-        fontSize: "0.95rem",
-        textDecoration: "none",
-        boxShadow: `0 0 0 6px ${themeColors.accentSoft}`
+        cursor: loading ? "not-allowed" : "pointer",
+        opacity: loading ? 0.7 : 1,
+        fontSize: "1rem"
     };
 
     return (
         <div
             dir={isAr ? "rtl" : "ltr"}
-            style={{ background: colors.pageBg, color: colors.heading }}
+            style={{
+                background: colors.pageBg,
+                color: colors.heading,
+                minHeight: "100vh"
+            }}
         >
-            <div style={{ position: "relative", overflow: "hidden", width: "100%" }}>
+            <div style={{ position: "relative", overflow: "hidden" }}>
                 <TermsBackground />
 
-                <div
+                <main
                     style={{
                         position: "relative",
                         zIndex: 1,
                         maxWidth: 760,
                         margin: "0 auto",
-                        width: "100%",
-                        padding: "80px 24px 72px",
-                        textAlign: "center"
+                        padding: "75px 24px"
                     }}
                 >
                     <h1
                         style={{
+                            textAlign: "center",
                             fontSize: "clamp(2rem, 4.5vw, 3rem)",
                             fontWeight: 800,
-                            margin: "0 0 16px",
-                            lineHeight: 1.15
+                            marginBottom: 14
                         }}
                     >
-                        {error ? t.failedPrefix : t.titlePrefix}
-                        <span style={{ color: error ? themeColors.high : themeColors.accent }}>
-                            {error ? t.failedAccent : t.titleAccent}
-                        </span>
+                        {t.title}
                     </h1>
 
-                    {!error && (
-                        <p
-                            style={{
-                                fontSize: "1.05rem",
-                                color: colors.body,
-                                margin: "0 auto 32px",
-                                maxWidth: 520,
-                                lineHeight: 1.6
-                            }}
-                        >
-                            {t.wait}
-                        </p>
-                    )}
-
-                    {/* Card — same style as the homepage input card */}
-                    <div
+                    <p
                         style={{
-                            maxWidth: 580,
-                            margin: error ? "24px auto 0" : "0 auto",
+                            textAlign: "center",
+                            color: colors.body,
+                            marginBottom: 30
+                        }}
+                    >
+                        {t.description}
+                    </p>
+
+                    <section
+                        style={{
                             padding: 24,
                             borderRadius: 20,
                             background: themeColors.card,
@@ -222,98 +176,166 @@ function AnalyzeContent() {
                                 : "0 10px 30px rgba(15,23,42,0.08)"
                         }}
                     >
-                        {!error ? (
-                            <div role="status" aria-live="polite">
-                                <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
-                                    <Spinner track={themeColors.accentSoft} ring={themeColors.accent} />
-                                </div>
-                                <p style={{ margin: "0 0 18px", fontWeight: 700, color: colors.heading }}>
-                                    {t.analyzing}
-                                </p>
-                                {url && (
-                                    <div
-                                        dir="ltr"
-                                        style={{
-                                            padding: "14px 16px",
-                                            borderRadius: 12,
-                                            border: `1px solid ${themeColors.border}`,
-                                            background: themeColors.input,
-                                            color: themeColors.heading,
-                                            fontSize: "0.9rem",
-                                            wordBreak: "break-all",
-                                            textAlign: "left"
-                                        }}
-                                    >
-                                        {url}
-                                    </div>
-                                )}
-                            </div>
-                        ) : (
-                            <div role="alert">
-                                <div
-                                    style={{
-                                        borderRadius: 12,
-                                        border: `1px solid ${themeColors.high}`,
-                                        padding: "14px 16px",
-                                        color: themeColors.high,
-                                        fontSize: "0.92rem",
-                                        lineHeight: 1.7,
-                                        textAlign: isAr ? "right" : "left",
-                                        marginBottom: 22
-                                    }}
-                                >
-                                    {error}
-                                </div>
-                                <Link href="/" style={accentButton}>
-                                    {t.tryAnother}
-                                </Link>
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Chips — same as homepage trust chips */}
-                    {!error && (
                         <div
                             style={{
                                 display: "flex",
-                                flexWrap: "wrap",
-                                justifyContent: "center",
                                 gap: 10,
-                                marginTop: 22
+                                marginBottom: 22
                             }}
                         >
-                            {t.chips.map((chip) => (
-                                <span
-                                    key={chip}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setMode("url");
+                                    setError("");
+                                    setAnalysisFailed(false);
+                                }}
+                                style={{
+                                    ...buttonStyle,
+                                    flex: 1,
+                                    background: mode === "url"
+                                        ? themeColors.accent
+                                        : themeColors.input,
+                                    color: mode === "url"
+                                        ? themeColors.onAccent
+                                        : colors.heading
+                                }}
+                            >
+                                {t.url}
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setMode("text");
+                                    setError("");
+                                    setAnalysisFailed(false);
+                                }}
+                                style={{
+                                    ...buttonStyle,
+                                    flex: 1,
+                                    background: mode === "text"
+                                        ? themeColors.accent
+                                        : themeColors.input,
+                                    color: mode === "text"
+                                        ? themeColors.onAccent
+                                        : colors.heading
+                                }}
+                            >
+                                {t.paste}
+                            </button>
+                        </div>
+
+                        {mode === "url" ? (
+                            <div
+                                style={{
+                                    padding: 15,
+                                    borderRadius: 12,
+                                    background: themeColors.input,
+                                    border: `1px solid ${themeColors.border}`,
+                                    direction: "ltr",
+                                    textAlign: "left",
+                                    wordBreak: "break-all"
+                                }}
+                            >
+                                {url || t.missingUrl}
+                            </div>
+                        ) : (
+                            <>
+                                <textarea
+                                    value={policyText}
+                                    onChange={(e) =>
+                                        setPolicyText(e.target.value)
+                                    }
+                                    placeholder={t.placeholder}
+                                    rows={10}
+                                    maxLength={100000}
                                     style={{
-                                        padding: "6px 14px",
-                                        borderRadius: 999,
-                                        fontSize: "0.8rem",
-                                        fontWeight: 600,
-                                        background: themeColors.accentSoft,
-                                        color: themeColors.accentText
+                                        width: "100%",
+                                        boxSizing: "border-box",
+                                        padding: 16,
+                                        borderRadius: 12,
+                                        border: `1px solid ${themeColors.border}`,
+                                        background: themeColors.input,
+                                        color: colors.heading,
+                                        resize: "vertical",
+                                        fontSize: "1rem",
+                                        lineHeight: 1.7,
+                                        fontFamily: "inherit"
+                                    }}
+                                />
+
+                                <p
+                                    style={{
+                                        color: colors.body,
+                                        fontSize: "0.85rem"
                                     }}
                                 >
-                                    ✓ {chip}
-                                </span>
-                            ))}
-                        </div>
-                    )}
+                                    {policyText.length} / 100000
+                                </p>
+                            </>
+                        )}
 
-                    <div style={{ marginTop: 28 }}>
+                      {analysisFailed ? (
+    <>
+        <AnalysisErrorNotice
+            language={isAr ? "ar" : "en"}
+        />
+        <p
+            role="alert"
+            style={{
+                color: themeColors.high,
+                fontSize: "0.85rem",
+                marginTop: 8,
+                lineHeight: 1.6
+            }}
+        >
+            {error}
+        </p>
+    </>
+) : error ? (
+    <div
+        role="alert"
+        style={{
+            marginTop: 18,
+            padding: 14,
+            borderRadius: 12,
+            border: `1px solid ${themeColors.high}`,
+            color: themeColors.high,
+            lineHeight: 1.7
+        }}
+    >
+        {error}
+    </div>
+) : null}
+
+                        <button
+                            type="button"
+                            onClick={startAnalysis}
+                            disabled={loading}
+                            style={{
+                                ...buttonStyle,
+                                width: "100%",
+                                marginTop: 20
+                            }}
+                        >
+                            {loading ? t.analyzing : t.analyze}
+                        </button>
+                    </section>
+
+                    <div style={{ textAlign: "center", marginTop: 28 }}>
                         <Link
                             href="/"
                             style={{
                                 color: themeColors.accentText,
                                 fontWeight: 700,
-                                fontSize: "0.9rem",
                                 textDecoration: "none"
                             }}
                         >
                             {t.back}
                         </Link>
                     </div>
-                </div>
+                </main>
             </div>
         </div>
     );
@@ -321,7 +343,13 @@ function AnalyzeContent() {
 
 export default function AnalyzePage() {
     return (
-        <Suspense fallback={<p style={{ textAlign: "center", padding: "48px" }}>Loading...</p>}>
+        <Suspense
+            fallback={
+                <p style={{ textAlign: "center", padding: 48 }}>
+                    Loading...
+                </p>
+            }
+        >
             <AnalyzeContent />
         </Suspense>
     );
