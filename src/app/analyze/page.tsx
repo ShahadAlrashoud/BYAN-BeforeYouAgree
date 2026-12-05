@@ -45,6 +45,72 @@ const content = {
     },
 };
 
+// Marker stored in `error` when the analysis itself failed (no risk result available)
+const ANALYSIS_FAILED = "__ANALYSIS_FAILED__";
+
+function AnalysisFailedBlock({
+    isAr,
+    colors
+}: {
+    isAr: boolean;
+    colors: ReturnType<typeof useTheme>["colors"];
+}) {
+    const reasons = isAr
+        ? [
+              "تعذّر الوصول إلى صفحة سياسة الخصوصية.",
+              "عدم توفر نص السياسة أو تعذّر استخراجه.",
+              "قيود يفرضها الموقع على الوصول إلى محتواه.",
+              "مشكلة مؤقتة في استجابة الموقع."
+          ]
+        : [
+              "The privacy policy page could not be reached.",
+              "The policy text is unavailable or could not be extracted.",
+              "The website restricts access to its content.",
+              "A temporary issue with the website's response."
+          ];
+
+    return (
+        <div
+            style={{
+                marginBottom: 22,
+                padding: 20,
+                borderRadius: 12,
+                border: `1px solid ${colors.border}`,
+                background: colors.accentSoft,
+                color: colors.text,
+                lineHeight: 1.8,
+                textAlign: isAr ? "right" : "left"
+            }}
+        >
+            <h2 style={{ margin: "0 0 6px", fontSize: "1.2rem", fontWeight: 800, color: colors.heading }}>
+                {isAr ? "تعذّر إكمال التحليل" : "Unable to Complete Analysis"}
+            </h2>
+            <p style={{ margin: "0 0 10px" }}>
+                {isAr ? "لم نتمكن من إكمال تحليل هذا الموقع." : "We couldn't complete the analysis of this website."}
+            </p>
+            <p style={{ margin: "0 0 4px", fontWeight: 700 }}>
+                {isAr ? "قد يكون السبب أحد الأمور التالية:" : "This may be due to one of the following:"}
+            </p>
+            <ul style={{ margin: "0 0 16px", paddingInlineStart: 22 }}>
+                {reasons.map((r) => <li key={r}>{r}</li>)}
+            </ul>
+            <h3 style={{ margin: "0 0 4px", fontSize: "1rem", fontWeight: 800, color: colors.heading }}>
+                {isAr ? "ملاحظة مهمة" : "Important Note"}
+            </h3>
+            <p style={{ margin: "0 0 10px" }}>
+                {isAr
+                    ? "تعذّر التحليل لا يعني أن الموقع آمن أو غير آمن، وإنما يعني أن النظام لم يتمكن من الحصول على معلومات كافية لإكمال الفحص."
+                    : "A failed analysis does not mean the website is safe or unsafe. It means the system could not obtain enough information to complete the check."}
+            </p>
+            <p style={{ margin: 0, fontWeight: 700, color: colors.heading }}>
+                {isAr
+                    ? "لم يكتمل التحليل. لا يتم تقديم أي تصنيف للمخاطر."
+                    : "Analysis could not be completed. No risk classification is provided."}
+            </p>
+        </div>
+    );
+}
+
 function Spinner({ track, ring }: { track: string; ring: string }) {
     const radius = 30;
     const circumference = 2 * Math.PI * radius;
@@ -129,7 +195,8 @@ function AnalyzeContent() {
                 if (!response.ok) {
                     const message = data.error || "Analysis failed.";
                     if (data.code === "access_required") setError(t.accessRequired);
-                    else setError(message.startsWith("BLOCKED:") ? t.blocked : message);
+                    else if (data.code === "busy" || response.status === 400) setError(message);
+                    else setError(ANALYSIS_FAILED);
                     return;
                 }
 
@@ -250,20 +317,24 @@ function AnalyzeContent() {
                             </div>
                         ) : (
                             <div role="alert">
-                                <div
-                                    style={{
-                                        borderRadius: 12,
-                                        border: `1px solid ${themeColors.high}`,
-                                        padding: "14px 16px",
-                                        color: themeColors.high,
-                                        fontSize: "0.92rem",
-                                        lineHeight: 1.7,
-                                        textAlign: isAr ? "right" : "left",
-                                        marginBottom: 22
-                                    }}
-                                >
-                                    {error}
-                                </div>
+                                {error === ANALYSIS_FAILED ? (
+                                    <AnalysisFailedBlock isAr={isAr} colors={themeColors} />
+                                ) : (
+                                    <div
+                                        style={{
+                                            borderRadius: 12,
+                                            border: `1px solid ${themeColors.high}`,
+                                            padding: "14px 16px",
+                                            color: themeColors.high,
+                                            fontSize: "0.92rem",
+                                            lineHeight: 1.7,
+                                            textAlign: isAr ? "right" : "left",
+                                            marginBottom: 22
+                                        }}
+                                    >
+                                        {error}
+                                    </div>
+                                )}
                                 <Link href="/" style={accentButton}>
                                     {t.tryAnother}
                                 </Link>
