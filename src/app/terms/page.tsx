@@ -1,6 +1,7 @@
 import LegalLayout from "../components/LegalLayout";
 import { pageMetadata } from "@/lib/seo";
 
+
 const content = {
     en: {
         title: "Terms of Use",
@@ -43,7 +44,7 @@ const content = {
             {
                 title: "Public results",
                 body: [
-                    `Anyone who has a results link can open that result, and some analyses may appear on our Popular page, as described in our Privacy Policy. Do not submit anything you want to keep private.`
+                    `Anyone who has a results link can open that result, as described in our Privacy Policy. Do not submit anything you want to keep private.`
                 ]
             },
             {
@@ -68,7 +69,7 @@ const content = {
             {
                 title: "Intellectual property",
                 body: [
-                    `BYAN's name, logo, design and software belong to the BYAN graduation project team. You may use the results for your personal, educational or professional reference, but you may not copy or redistribute the service itself.`
+                    `BYAN's name, logo, design and software belong to the BYAN team. You may use the results for your personal, educational or professional reference, but you may not copy or redistribute the service itself.`
                 ]
             },
             {
@@ -79,7 +80,13 @@ const content = {
             },
             {
                 title: "Privacy",
-                body: [`Your use of BYAN is also covered by our Privacy Policy, which explains how we handle your data.`]
+                body: [
+                    "Your use of BYAN is also covered by our Privacy Policy, which explains how we handle your data.",
+                ],
+                link: {
+                    url: "/privacy",
+                    label: "Read BYAN's Privacy Policy",
+                },
             },
             {
                 title: "Changes to the service and these Terms",
@@ -93,8 +100,14 @@ const content = {
             },
             {
                 title: "Contact us",
-                body: [`For questions about these Terms, email contact@byan.website.`]
-            }
+                body: [
+                    "For questions about these Terms, email [contact@byan.website](mailto:contact@byan.website).",
+                ],
+                link: {
+                    url: "/contact",
+                    label: "Contact us",
+                },
+            },
         ]
     },
     ar: {
@@ -170,7 +183,11 @@ const content = {
             },
             {
                 title: "الخصوصية",
-                body: [`يخضع استخدامك لبيان أيضًا لسياسة الخصوصية الخاصة بنا، التي توضح كيفية تعاملنا مع بياناتك.`]
+                body: [`يخضع استخدامك لبيان أيضًا لسياسة الخصوصية الخاصة بنا، التي توضح كيفية تعاملنا مع بياناتك.`],
+                link: {
+                    url: "/privacy",
+                    label: "اقرأ سياسة الخصوصية الخاصة بـ BYAN",
+                },
             },
             {
                 title: "التعديلات على الخدمة وعلى هذه الشروط",
@@ -182,15 +199,21 @@ const content = {
             },
             {
                 title: "تواصل معنا",
-                body: [`للاستفسار عن هذه الشروط، راسلنا على contact@byan.website.`]
+                body: [`للاستفسار عن هذه الشروط، راسلنا على [contact@byan.website](mailto:contact@byan.website).`],
+                link: {
+                    url: "/contact",
+                    label: "تواصل معنا",
+                },
             }
         ]
     }
 };
 
+
 export async function generateMetadata() {
     return pageMetadata("terms");
 }
+
 
 export default function TermsPage() {
     return <LegalLayout content={content} />;

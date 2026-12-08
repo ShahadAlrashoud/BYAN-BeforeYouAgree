@@ -1,6 +1,7 @@
 import LegalLayout from "../components/LegalLayout";
 import { pageMetadata } from "@/lib/seo";
 
+
 const content = {
     en: {
         title: "Privacy Policy",
@@ -94,14 +95,14 @@ const content = {
                 title: "Your rights",
                 body: [
                     `Under the PDPL you have the right to be informed about how your data is processed, to access your data, to request its correction, completion or update, to request its destruction when it is no longer needed, and to withdraw your consent.`,
-                    `To exercise these rights, email contact@byan.website with "Data request" in the subject. If you want a specific analysis deleted, include its results link. Because BYAN has no accounts, we may ask you for information to confirm that a request relates to you.`,
+                    `To exercise these rights, email [contact@byan.website](mailto:contact@byan.website) with "Data request" in the subject. If you want a specific analysis deleted, include its results link. Because BYAN has no accounts, we may ask you for information to confirm that a request relates to you.`,
                     `If you believe your data has not been handled properly, please contact us first. You may also complain to the competent authority, the Saudi Data and Artificial Intelligence Authority (SDAIA).`
                 ]
             },
             {
                 title: "Minors",
                 body: [
-                    `BYAN is not directed at anyone under 18 years old, and we do not knowingly collect personal data from them. If you believe a person under 18 has sent us personal data, contact us and we will delete it.`
+                    `BYAN is not directed at anyone under 18 years old, and we do not knowingly collect personal data from them.`
                 ]
             },
             {
@@ -117,8 +118,12 @@ const content = {
             {
                 title: "Contact us",
                 body: [
-                    `The data controller is the BYAN graduation project team, represented by team lead Shahad Alrashoud. For privacy questions or requests, email contact@byan.website.`
-                ]
+                    `The data controller is the BYAN team, represented by team lead Shahad Alrashoud. For privacy questions or requests, email [contact@byan.website](mailto:contact@byan.website).`
+                ],
+                link: {
+                    url: "/contact",
+                    label: "Contact us"
+                }
             }
         ]
     },
@@ -214,7 +219,7 @@ const content = {
                 title: "حقوقك",
                 body: [
                     `بموجب نظام حماية البيانات الشخصية، يحق لك العلم بكيفية معالجة بياناتك، والاطلاع عليها، وطلب تصحيحها أو استكمالها أو تحديثها، وطلب إتلافها عندما تنتفي الحاجة إليها، وسحب موافقتك.`,
-                    `لممارسة هذه الحقوق، راسلنا على contact@byan.website بعنوان "طلب بيانات". وإذا أردت حذف تحليل محدد، فأرفق رابط نتيجته. ولأن "بيان" لا يتطلب حسابات، قد نطلب منك معلومات للتأكد من أن الطلب يخصك.`,
+                    `لممارسة هذه الحقوق، راسلنا على [contact@byan.website](mailto:contact@byan.website) بعنوان "طلب بيانات". وإذا أردت حذف تحليل محدد، فأرفق رابط نتيجته. ولأن "بيان" لا يتطلب حسابات، قد نطلب منك معلومات للتأكد من أن الطلب يخصك.`,
                     `إذا رأيت أن بياناتك لم تُعالج على الوجه الصحيح، فيرجى التواصل معنا أولًا. ويمكنك أيضًا تقديم شكوى إلى الجهة المختصة، وهي الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا).`
                 ]
             },
@@ -237,16 +242,22 @@ const content = {
             {
                 title: "تواصل معنا",
                 body: [
-                    `مسؤول معالجة البيانات هو فريق مشروع "بيان" للتخرج، ويمثله قائد الفريق شهد الرشود. للاستفسارات أو الطلبات المتعلقة بالخصوصية، راسلنا على contact@byan.website.`
-                ]
+                    `مسؤول معالجة البيانات هو فريق مشروع "بيان" للتخرج، ويمثله قائد الفريق شهد الرشود. للاستفسارات أو الطلبات المتعلقة بالخصوصية، راسلنا على [contact@byan.website](mailto:contact@byan.website).`
+                ],
+                link: {
+                    url: "/contact",
+                    label: "تواصل معنا",
+                }
             }
         ]
     }
 };
 
+
 export async function generateMetadata() {
     return pageMetadata("privacy");
 }
+
 
 export default function PrivacyPage() {
     return <LegalLayout content={content} />;
