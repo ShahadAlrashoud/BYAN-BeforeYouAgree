@@ -4,63 +4,111 @@ import { pageMetadata } from "@/lib/seo";
 const content = {
     en: {
         title: "Privacy Policy",
-        updated: "Last updated: October 5, 2026",
+        updated: "Last updated: December 8, 2026",
         backLink: "← Back to Homepage",
-        intro: `BYAN ("we", "us") helps you understand Terms of Service and Privacy Policies. This policy explains what personal data we collect when you use BYAN, why we collect it, and the rights you have under Saudi Arabia's Personal Data Protection Law (PDPL).`,
+        intro: `This policy explains what personal data BYAN ("we", "us") handles when you use our website, which analyzes Terms of Service and Privacy Policies, and what rights you have under Saudi Arabia's Personal Data Protection Law (PDPL). BYAN does not require an account, so you can use it without giving us your name or creating a profile.`,
         sections: [
             {
                 title: "Information we collect",
                 body: [
-                    `Account information: when you sign in, we receive basic profile details such as your name, email address and profile picture from your sign-in provider Google.`,
-                    `Content you submit: the website URLs you enter for analysis.`,
-                    `Analysis data: the policy text retrieved from those websites and the results we generate, such as summaries and Risk Scores. We store the analysis results (summaries and Risk Scores) linked to your account so you can view them again.`,
-                    `Technical data: basic information such as browser type, device and language preference, used to keep the service working. We do not use any third-party analytics tools.`
+                    { label: "Website addresses you submit:", text: "the address of a website you ask us to analyze. We fetch the public pages of that site to find its Terms and Privacy Policy." },
+                    { label: "Screenshots you upload:", text: "if you upload screenshots of a policy, text is read from them in your browser. Only the extracted text is sent to us for analysis, and we do not store the screenshots." },
+                    { label: "Analysis results:", text: "each result is stored under a unique link so it can be opened again. A result includes the website address, the date, the Risk Score, a summary, and the clauses we flagged, with short quotes from the policy." },
+                    { label: "Public links:", text: "anyone who has a results link can open that result, so do not submit information you want to keep private." },
+                    { label: "Popular page:", text: "websites analyzed at least five times may appear on our \"Websites analyzed at least 5 times\" page, which shows the domain, score and date of the analysis." },
+                    { label: "Feedback on findings:", text: "if you vote on a finding (helpful or not helpful, with an optional suggested category), we store your vote, the analysis it refers to, and a one-way hash of your IP address, so each visitor can vote once per finding." },
+                    { label: "Contact messages:", text: "if you use the contact form, we receive your name, email address, topic and message, and we send a confirmation email to the address you gave." },
+                    { label: "Technical data:", text: "your IP address, which we use only in hashed form to limit how often the service can be used, and the standard request logs kept by our hosting provider." },
+                    { label: "Access codes:", text: "some features need an access code that we provide. If you enter one, your browser stores a cookie that proves the code was accepted. The cookie does not contain the code itself." }
                 ]
             },
             {
                 title: "How we use your information",
                 body: [
-                    `To provide the service: locating and analyzing the policies of the websites you submit and showing you the results.`,
-                    `To manage your account and keep the service secure.`,
-                    `To improve BYAN's accuracy, performance and language support.`,
-                    `We do not sell your personal data.`
+                    `To analyze the websites or policy text you submit and to show you the results.`,
+                    `To keep the service secure, prevent abuse, and apply our daily and per-minute usage limits.`,
+                    `To answer your messages sent through the contact form.`,
+                    `To review votes on findings and improve the accuracy of our analysis.`,
+                    `We do not sell your personal data, and we do not use it for advertising.`
                 ]
             },
             {
                 title: "Legal basis",
                 body: [
-                    `We process your personal data based on your consent and as needed to provide the service you request, in line with the PDPL.`
-                ]
+                    `We process personal data based on your consent. You give consent when you submit a website address, upload screenshots, vote on a finding, or send us a message. You can withdraw consent at any time by not using these features, and you can ask us to delete stored data as described in section 8.`,
+                    `We also process limited technical data, such as hashed IP addresses, where this is needed to operate, secure and protect the service from abuse. We keep this processing to what that purpose requires.`,
+                    `Where the law requires us to keep or disclose data, we do so on the basis of that legal obligation.`
+                ],
+                link: {
+                    url: "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf",
+                    label: "Read the PDPL (English, PDF) on the SDAIA website"
+                }
             },
             {
-                title: "Sharing and third parties",
+                title: "Who we share data with",
                 body: [
-                    `We may use service providers for hosting, authentication and language analysis (Vercel for hosting, Google for sign-in and Groq for AI language analysis). They only process data on our behalf and for these purposes.`,
-                    `We may disclose information when required by law or by a competent authority.`
+                    `We use the following service providers. Each processes data on our behalf and only for the purposes described in section 2:`,
+                    {
+                        list: [
+                            { label: "Vercel:", text: "hosts the website and keeps server request logs. It may process data outside Saudi Arabia." },
+                            { label: "Neon:", text: "stores analysis results, votes and limited usage records in a database hosted in the United States (AWS US East, N. Virginia)." },
+                            { label: "Groq:", text: "receives the policy text to generate the AI analysis, outside Saudi Arabia. Analyses requested with an access code are processed by OpenAI instead, which is also outside Saudi Arabia." },
+                            { label: "Resend:", text: "sends contact-form messages and confirmation emails. It may process them outside Saudi Arabia." },
+                            { label: "Hugging Face:", text: "hosts the classifier used when the custom analysis option is selected. It receives individual sentences from the policy, not your identity, and may process them outside Saudi Arabia." }
+                        ]
+                    },
+                    `When we analyze a website, our servers request its public pages. The website operator can see those requests.`,
+                    `Our database is hosted in the United States, and the other providers listed above also process data outside Saudi Arabia. We have not yet put formal data-transfer agreements in place with these providers. If you do not want your data processed outside Saudi Arabia, do not submit personal information to BYAN.`,
+                    `We may disclose information when required by law or by a competent authority. We do not share personal data with advertisers, data brokers or analytics companies.`
                 ]
             },
             {
                 title: "Data retention",
                 body: [
-                    `We keep personal data only as long as needed for the purposes above or as required by law (We keep your account data until you delete your account, and stored results are kept until you delete them). You can ask us to delete your data at any time.`
+                    {
+                        list: [
+                            { label: "Analysis results:", text: "remain available until you ask us to delete them. We do not delete them automatically." },
+                            { label: "Votes on findings:", text: "kept for as long as needed to review and improve the analysis." },
+                            { label: "Usage-limit records (hashed IP addresses):", text: "kept for 2 days. Analysis event logs, which contain no personal data, are kept for 60 days." },
+                            { label: "Contact messages:", text: "kept for as long as needed to answer them and keep a record of the request." },
+                            { label: "Access-code cookies:", text: "expire after 30 days. Reviewer cookies expire after 8 hours." }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "Cookies and local storage",
+                body: [
+                    `BYAN does not use advertising cookies or third-party analytics.`,
+                    `Your browser stores a few preferences on your device: the light or dark theme, the language, the text size, whether you have seen the tutorial, and your vote on a finding. This data stays on your device, and you can clear it in your browser settings.`,
+                    `Access-code and reviewer cookies are secure, HTTP-only cookies that keep that access active. They are used only for the features they support.`
                 ]
             },
             {
                 title: "Data security",
                 body: [
-                    `We use reasonable technical and organizational measures to protect your data. No system is completely secure, so we cannot guarantee absolute security.`
+                    `We store IP addresses only as one-way hashes and use secure connections (HTTPS) for the service. We apply other reasonable technical and organizational measures to protect your data. No system is completely secure, so we cannot guarantee absolute security.`
                 ]
             },
             {
                 title: "Your rights",
                 body: [
-                    `Under the PDPL you may have the right to be informed about how your data is processed, to access your data, to request correction or deletion, and to withdraw your consent.`,
-                    `To exercise these rights, contact us at the address below.`
+                    `Under the PDPL you have the right to be informed about how your data is processed, to access your data, to request its correction, completion or update, to request its destruction when it is no longer needed, and to withdraw your consent.`,
+                    `To exercise these rights, email contact@byan.website with "Data request" in the subject. If you want a specific analysis deleted, include its results link. Because BYAN has no accounts, we may ask you for information to confirm that a request relates to you.`,
+                    `If you believe your data has not been handled properly, please contact us first. You may also complain to the competent authority, the Saudi Data and Artificial Intelligence Authority (SDAIA).`
                 ]
             },
             {
-                title: "Children",
-                body: [`BYAN is not directed at children, and we do not knowingly collect their personal data.`]
+                title: "Minors",
+                body: [
+                    `BYAN is not directed at anyone under 18 years old, and we do not knowingly collect personal data from them. If you believe a person under 18 has sent us personal data, contact us and we will delete it.`
+                ]
+            },
+            {
+                title: "Automated analysis",
+                body: [
+                    `Analysis results are generated automatically using AI and rule-based checks. They may be incomplete or inaccurate. A Risk Score describes the wording of a policy, not a company's actual practices, and BYAN does not make decisions about you.`
+                ]
             },
             {
                 title: "Changes to this policy",
@@ -68,63 +116,119 @@ const content = {
             },
             {
                 title: "Contact us",
-                body: [`For privacy questions or requests, email contact@byan.website.`]
+                body: [
+                    `The data controller is the BYAN graduation project team, represented by team lead Shahad Alrashoud. For privacy questions or requests, email contact@byan.website.`
+                ]
             }
         ]
     },
     ar: {
         title: "سياسة الخصوصية",
-        updated: "آخر تحديث: 5 أكتوبر 2026",
+        updated: "آخر تحديث: 8 ديسمبر 2026",
         backLink: "→ العودة إلى الصفحة الرئيسية",
-        intro: `يساعدك "بيان" ("نحن") على فهم شروط الخدمة وسياسات الخصوصية. توضح هذه السياسة البيانات الشخصية التي نجمعها عند استخدامك بيان، ولماذا نجمعها، والحقوق المتاحة لك بموجب نظام حماية البيانات الشخصية (PDPL) في المملكة العربية السعودية.`,
+        intro: `توضح هذه السياسة البيانات الشخصية التي يعالجها "بيان" ("نحن") عند استخدامك موقعنا الذي يحلل شروط الخدمة وسياسات الخصوصية، والحقوق المتاحة لك بموجب نظام حماية البيانات الشخصية (PDPL) في المملكة العربية السعودية. لا يتطلب "بيان" إنشاء حساب، فلا تحتاج إلى تقديم اسمك أو إنشاء ملف شخصي لاستخدامه.`,
         sections: [
             {
                 title: "المعلومات التي نجمعها",
                 body: [
-                    `معلومات الحساب: عند تسجيل الدخول، نستلم بيانات أساسية من مزوّد تسجيل الدخول مثل الاسم والبريد الإلكتروني وصورة الملف الشخصي عبر Google.`,
-                    `المحتوى الذي تقدمه: روابط المواقع التي تدخلها للتحليل.`,
-                    `بيانات التحليل: نص السياسات المستخرج من تلك المواقع والنتائج التي ننتجها مثل الملخصات ودرجات المخاطر ونحفظ النتائج في حسابك حتى تتمكن من الرجوع إليها .`,
-                    `البيانات التقنية: معلومات أساسية مثل نوع المتصفح والجهاز وتفضيل اللغة، لضمان عمل الخدمة ولا نستخدم أي أدوات تحليلات من أطراف ثالثة.`
+                    { label: "روابط المواقع التي تقدمها:", text: "عنوان الموقع الذي تطلب تحليله. نجلب الصفحات العامة من ذلك الموقع للعثور على شروط الخدمة وسياسة الخصوصية فيه." },
+                    { label: "لقطات الشاشة التي ترفعها:", text: "إذا رفعت لقطات شاشة لسياسة ما، يُقرأ النص منها في متصفحك. ولا يُرسل إلينا سوى النص المستخرج لتحليله، ولا نحفظ لقطات الشاشة." },
+                    { label: "نتائج التحليل:", text: "تُحفظ كل نتيجة برابط فريد حتى تتمكن من فتحها لاحقًا. وتتضمن النتيجة عنوان الموقع وتاريخ التحليل ودرجة المخاطر وملخصًا والبنود التي وضعناها عليها مع اقتباسات قصيرة من السياسة." },
+                    { label: "الروابط العامة:", text: "يمكن لأي شخص يملك رابط نتيجة أن يفتح تلك النتيجة، لذا لا ترسل معلومات تريد إبقاءها خاصة." },
+                    { label: "صفحة \"مواقع تم تحليلها 5 مرات على الأقل\":", text: "قد تظهر المواقع التي حُلّلت خمس مرات على الأقل في هذه الصفحة، وتعرض نطاق الموقع ودرجته وتاريخ التحليل." },
+                    { label: "ملاحظاتك على البنود:", text: "إذا صوّتّ على بند (مفيد أو غير مفيد، مع فئة مقترحة اختيارية)، نحفظ تصويتك والتحليل الذي يتعلق به، وتجزئة أحادية الاتجاه لعنوان بروتوكول الإنترنت (IP) الخاص بك، حتى يصوّت كل زائر مرة واحدة على كل بند." },
+                    { label: "رسائل التواصل:", text: "إذا استخدمت نموذج التواصل، نستلم اسمك وبريدك الإلكتروني وموضوع الرسالة ونصها، ونرسل رسالة تأكيد إلى البريد الذي أدخلته." },
+                    { label: "البيانات التقنية:", text: "عنوان بروتوكول الإنترنت (IP) الخاص بك، ونستخدمه بصيغة مُجزّأة فقط للحد من عدد مرات استخدام الخدمة، وسجلات الطلبات المعتادة التي يحتفظ بها مزوّد الاستضافة." },
+                    { label: "رموز الوصول:", text: "بعض الميزات تحتاج إلى رمز وصول نوفره نحن. إذا أدخلته، يحفظ متصفحك ملف تعريف (Cookie) يثبت قبول الرمز، ولا يحتوي على الرمز نفسه." }
                 ]
             },
             {
                 title: "كيف نستخدم معلوماتك",
                 body: [
-                    `لتقديم الخدمة: العثور على سياسات المواقع التي تدخلها وتحليلها وعرض النتائج لك.`,
-                    `لإدارة حسابك والحفاظ على أمان الخدمة.`,
-                    `لتحسين دقة بيان وأدائه ودعمه للغات.`,
-                    `نحن لا نبيع بياناتك الشخصية.`
+                    `لتحليل المواقع أو نص السياسات الذي تقدمه، ولعرض النتائج لك.`,
+                    `للحفاظ على أمان الخدمة ومنع إساءة الاستخدام وتطبيق حدودنا اليومية والدقيقة للاستخدام.`,
+                    `للرد على رسائلك المرسلة عبر نموذج التواصل.`,
+                    `لمراجعة التصويت على البنود وتحسين دقة التحليل.`,
+                    `نحن لا نبيع بياناتك الشخصية، ولا نستخدمها للإعلان.`
                 ]
             },
             {
                 title: "الأساس النظامي",
-                body: [`نعالج بياناتك الشخصية بناءً على موافقتك ولما يلزم لتقديم الخدمة التي تطلبها، وفقًا لنظام حماية البيانات الشخصية.`]
+                body: [
+                    `نعالج بياناتك الشخصية استنادًا إلى موافقتك. وتمنح الموافقة عند تقديم عنوان موقع، أو رفع لقطات شاشة، أو التصويت على بند، أو إرسال رسالة إلينا. ويمكنك سحب موافقتك في أي وقت بالامتناع عن استخدام هذه الميزات، ويمكنك طلب حذف البيانات المحفوظة كما هو موضح في القسم 8.`,
+                    `كما نعالج بيانات تقنية محدودة، مثل عناوين بروتوكول الإنترنت المُجزّأة، عندما يكون ذلك لازمًا لتشغيل الخدمة وتأمينها وحمايتها من إساءة الاستخدام، ونقصر هذه المعالجة على ما يقتضيه هذا الغرض.`,
+                    `وحيث يوجب النظام حفظ البيانات أو الإفصاح عنها، نفعل ذلك استنادًا إلى هذا الالتزام النظامي.`
+                ],
+                link: {
+                    url: "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalData.pdf",
+                    label: "اطلع على النظام (PDF) في موقع سدايا"
+                }
             },
             {
-                title: "المشاركة والأطراف الثالثة",
+                title: "مع من نشارك البيانات",
                 body: [
-                    `قد نستعين بمزوّدي خدمات للاستضافة والمصادقة وتحليل اللغة مثل Vercel للاستضافة وGoogle لتسجيل الدخول وGroqلتحليل اللغة بالذكاء الاصطناعي. ويعالجون البيانات نيابةً عنا ولهذه الأغراض فقط.`,
-                    `قد نفصح عن المعلومات عندما يقتضي النظام ذلك أو تطلبه جهة مختصة.`
+                    `نستعين بمزوّدي الخدمة التالية، ويعالج كل منهم البيانات نيابةً عنا وللأغراض الموضحة في القسم 2 فقط:`,
+                    {
+                        list: [
+                            { label: "Vercel:", text: "تستضيف الموقع وتحتفظ بسجلات طلبات الخادم، وقد تعالج البيانات خارج المملكة العربية السعودية." },
+                            { label: "Neon:", text: "تخزن نتائج التحليل والتصويتات وسجلات الاستخدام المحدودة في قاعدة بيانات مستضافة في الولايات المتحدة (شرق الولايات المتحدة، ولاية فرجينيا الشمالية)." },
+                            { label: "Groq:", text: "تستقبل نص السياسة لتوليد تحليل الذكاء الاصطناعي، وتعالجه خارج المملكة العربية السعودية. ويُعالج التحليل المطلوب برمز وصول لدى OpenAI بدلًا من ذلك، وهي أيضًا خارج المملكة." },
+                            { label: "Resend:", text: "ترسل رسائل نموذج التواصل ورسائل التأكيد، وقد تعالجها خارج المملكة العربية السعودية." },
+                            { label: "Hugging Face:", text: "تستضيف المصنِّف المستخدم عند اختيار خيار التحليل المخصص، وتتلقى جُمَلًا فردية من السياسة لا هويتك، وقد تعالجها خارج المملكة العربية السعودية." }
+                        ]
+                    },
+                    `عند تحليل موقع، تطلب خوادمنا صفحاته العامة، ويمكن لمشغّل الموقع رؤية تلك الطلبات.`,
+                    `قاعدة بياناتنا مستضافة في الولايات المتحدة، ويعالج مزوّدو الخدمة الآخرون المذكورون أعلاه البيانات خارج المملكة العربية السعودية. ولم نُبرم بعد اتفاقيات رسمية لنقل البيانات معهم. وإذا كنت لا تريد أن تُعالج بياناتك خارج المملكة، فلا ترسل معلومات شخصية إلى "بيان".`,
+                    `قد نفصح عن المعلومات عندما يقتضي النظام ذلك أو تطلبه جهة مختصة. ولا نشارك البيانات الشخصية مع جهات إعلانية أو وسطاء بيانات أو شركات تحليلات.`
                 ]
             },
             {
                 title: "الاحتفاظ بالبيانات",
-                body: [`نحتفظ بالبيانات الشخصية للمدة اللازمة للأغراض المذكورة أو وفق ما يقتضيه النظام ونحتفظ ببيانات حسابك حتى تحذف حسابك وبالنتائج المحفوظة حتى تحذفها. ويمكنك طلب حذف بياناتك في أي وقت.`]
+                body: [
+                    {
+                        list: [
+                            { label: "نتائج التحليل:", text: "تبقى متاحة حتى تطلب حذفها. ولا نحذفها تلقائيًا." },
+                            { label: "التصويتات على البنود:", text: "تُحفظ للمدة اللازمة لمراجعة التحليل وتحسينه." },
+                            { label: "سجلات حدود الاستخدام (عناوين بروتوكول الإنترنت المُجزّأة):", text: "تُحفظ لمدة يومين. وتُحفظ سجلات أحداث التحليل، التي لا تحتوي على بيانات شخصية، لمدة 60 يومًا." },
+                            { label: "رسائل التواصل:", text: "تُحفظ للمدة اللازمة للرد عليها وللاحتفاظ بسجل للطلب." },
+                            { label: "ملفات تعريف رموز الوصول:", text: "تنتهي صلاحيتها بعد 30 يومًا. وملفات تعريف المراجعين تنتهي بعد 8 ساعات." }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "ملفات تعريف الارتباط والتخزين المحلي",
+                body: [
+                    `لا يستخدم "بيان" ملفات تعريف إعلانية ولا أدوات تحليلات من أطراف ثالثة.`,
+                    `يحفظ متصفحك بعض التفضيلات على جهازك: السمة الفاتحة أو الداكنة، واللغة، وحجم النص، وما إذا كنت قد شاهدت الدليل التعريفي، وتصويتك على أي بند. تبقى هذه البيانات على جهازك، ويمكنك مسحها من إعدادات متصفحك.`,
+                    `ملفات تعريف رموز الوصول وملفات تعريف المراجعين آمنة وغير متاحة للنصوص البرمجية في المتصفح، وتُستخدم فقط لإبقاء الوصول الذي تدعمه هذه الميزات فعّالًا.`
+                ]
             },
             {
                 title: "أمن البيانات",
-                body: [`نطبّق إجراءات تقنية وتنظيمية معقولة لحماية بياناتك. ولا يوجد نظام آمن بالكامل، لذلك لا يمكننا ضمان أمان مطلق.`]
+                body: [
+                    `نحفظ عناوين بروتوكول الإنترنت بصيغة تجزئة أحادية الاتجاه فقط، ونستخدم اتصالًا آمنًا (HTTPS) للخدمة. ونطبّق إجراءات تقنية وتنظيمية معقولة أخرى لحماية بياناتك. ولا يوجد نظام آمن بالكامل، لذلك لا يمكننا ضمان أمان مطلق.`
+                ]
             },
             {
                 title: "حقوقك",
                 body: [
-                    `بموجب نظام حماية البيانات الشخصية، قد يكون لك الحق في العلم بكيفية معالجة بياناتك، والاطلاع عليها، وطلب تصحيحها أو إتلافها، وسحب موافقتك.`,
-                    `لممارسة هذه الحقوق، تواصل معنا عبر البيانات أدناه.`
+                    `بموجب نظام حماية البيانات الشخصية، يحق لك العلم بكيفية معالجة بياناتك، والاطلاع عليها، وطلب تصحيحها أو استكمالها أو تحديثها، وطلب إتلافها عندما تنتفي الحاجة إليها، وسحب موافقتك.`,
+                    `لممارسة هذه الحقوق، راسلنا على contact@byan.website بعنوان "طلب بيانات". وإذا أردت حذف تحليل محدد، فأرفق رابط نتيجته. ولأن "بيان" لا يتطلب حسابات، قد نطلب منك معلومات للتأكد من أن الطلب يخصك.`,
+                    `إذا رأيت أن بياناتك لم تُعالج على الوجه الصحيح، فيرجى التواصل معنا أولًا. ويمكنك أيضًا تقديم شكوى إلى الجهة المختصة، وهي الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا).`
                 ]
             },
             {
-                title: "الأطفال",
-                body: [`بيان غير موجّه للأطفال، ولا نجمع بياناتهم الشخصية عن علم.`]
+                title: "القاصرون",
+                body: [
+                    `بيان غير موجّه لمن هم دون سن 18 عامًا، ولا نجمع بياناتهم الشخصية عن علم. وإذا رأيت أن شخصًا دون 18 عامًا أرسل إلينا بيانات شخصية، فراسلنا وسنحذفها.`
+                ]
+            },
+            {
+                title: "التحليل الآلي",
+                body: [
+                    `تُنتج نتائج التحليل تلقائيًا باستخدام الذكاء الاصطناعي وفحوصات قائمة على القواعد. وقد تكون غير مكتملة أو غير دقيقة. ودرجة المخاطر تصف صياغة السياسة، لا الممارسات الفعلية لأي جهة، و"بيان" لا يتخذ قرارات بشأنك.`
+                ]
             },
             {
                 title: "التعديلات على هذه السياسة",
@@ -132,7 +236,9 @@ const content = {
             },
             {
                 title: "تواصل معنا",
-                body: [`للاستفسارات أو الطلبات المتعلقة بالخصوصية، راسلنا على contact@byan.website.`]
+                body: [
+                    `مسؤول معالجة البيانات هو فريق مشروع "بيان" للتخرج، ويمثله قائد الفريق شهد الرشود. للاستفسارات أو الطلبات المتعلقة بالخصوصية، راسلنا على contact@byan.website.`
+                ]
             }
         ]
     }

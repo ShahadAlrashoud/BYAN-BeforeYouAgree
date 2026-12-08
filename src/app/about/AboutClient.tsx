@@ -11,9 +11,6 @@ const plex = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
-// TODO: point this at the exact PDPL page or article you want to cite.
-const PDPL_SOURCE_URL = "https://sdaia.gov.sa";
-
 // GitHub profiles, in the same order as the team lists in the translations below
 const TEAM_GITHUB = [
   "https://github.com/ShahadAlrashoud",
@@ -60,6 +57,7 @@ type Content = {
   pdplPrinciples: Item[];
   pdplDisclaimer: string;
   pdplSourceLabel: string;
+  pdplSourceUrl: string;
 
   resultsTitle: string;
   resultsIntro: string;
@@ -150,17 +148,18 @@ const content: Record<"en" | "ar", Content> = {
     pdplDisclaimer:
       "A highlighted practice is not automatically a violation. BYAN is an informational tool, not an official PDPL assessment, legal opinion, or certification of compliance.",
     pdplSourceLabel: "Read the PDPL on the official SDAIA website",
+    pdplSourceUrl: "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf",
 
     resultsTitle: "Understanding the results",
     resultsIntro:
       "BYAN uses AI to summarize policy text and flag possible privacy-related findings. Use the output to decide where to look, not as a replacement for reading the terms or seeking qualified advice.",
     riskLevels: [
       {
-        label: "Low risk",
+        label: "Low",
         text: "No significant concerns were flagged in the analyzed text. This does not mean the policy is free of privacy concerns or compliant with applicable law.",
       },
-      { label: "Moderate risk", text: "Some findings deserve closer examination." },
-      { label: "High risk", text: "Potentially significant privacy concerns were flagged for review." },
+      { label: "Moderate Risk", text: "Some findings deserve closer examination." },
+      { label: "High Risk", text: "Potentially significant privacy concerns were flagged for review." },
     ],
     limitsTitle: "Limits of the analysis",
     limitations:
@@ -175,7 +174,7 @@ const content: Record<"en" | "ar", Content> = {
     teamTitle: "The BYAN team",
     teamSub:
       "BYAN is a university graduation project built by a student team with a shared interest in making digital privacy easier to understand.",
-    team: ["Shahad Alrashoud", "Ghadah Almutairi", "Nourah Almudbil"],
+    team: ["Shahad Alrashoud", "Gadah Almutairi", "Nourah Almudbil"],
 
     closingTitle: "Before you agree, understand first.",
     closingText:
@@ -252,17 +251,18 @@ const content: Record<"en" | "ar", Content> = {
     pdplDisclaimer:
       "الممارسة المُبرزة ليست مخالفة بالضرورة. بيان أداة معلوماتية، ولا تُعد نتائجه تقييمًا رسميًا للامتثال للنظام أو رأيًا قانونيًا أو شهادة امتثال.",
     pdplSourceLabel: "اطلع على النظام في موقع الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
+    pdplSourceUrl: "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalData.pdf",
 
     resultsTitle: "فهم النتائج",
     resultsIntro:
       "يستخدم بيان الذكاء الاصطناعي لتلخيص نصوص السياسات ورصد مؤشرات محتملة تتعلق بالخصوصية. استخدم النتائج لتحديد ما تراجعه، لا بديلًا عن قراءة الشروط أو طلب المشورة من مختص.",
     riskLevels: [
       {
-        label: "مخاطر منخفضة",
+        label: "منخفض",
         text: "لم تُرصد ملاحظات جوهرية في النص المحلَّل. ولا يعني ذلك أن السياسة خالية من مخاوف الخصوصية أو متوافقة مع الأنظمة المعمول بها.",
       },
-      { label: "مخاطر متوسطة", text: "بعض النتائج تستحق مراجعة أدق." },
-      { label: "مخاطر مرتفعة", text: "رُصدت مخاوف قد تكون جوهرية على صعيد الخصوصية وتستحق المراجعة." },
+      { label: "متوسط الخطورة", text: "بعض النتائج تستحق مراجعة أدق." },
+      { label: "عالي الخطورة", text: "رُصدت مخاوف قد تكون جوهرية على صعيد الخصوصية وتستحق المراجعة." },
     ],
     limitsTitle: "حدود التحليل",
     limitations:
@@ -758,7 +758,7 @@ export default function AboutPage() {
             </p>
 
             <a
-              href={PDPL_SOURCE_URL}
+              href={t.pdplSourceUrl}
               target="_blank"
               rel="noopener noreferrer"
               style={{ display: "inline-block", marginTop: 14, ...linkStyle, fontSize: "0.92rem" }}

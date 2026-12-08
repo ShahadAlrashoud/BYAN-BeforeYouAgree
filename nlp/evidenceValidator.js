@@ -269,6 +269,5 @@ export function validateFindings(policyText, rawFindings = []) {
 export function scoreFromFindings(verifiedFindings = []) {
     const total = verifiedFindings.reduce((sum, f) => sum + (f.riskWeight || 0), 0);
     const riskScore = Math.min(100, Math.round(total));
-    const riskLevel = riskScore >= 60 ? "High Risk" : riskScore >= 30 ? "Moderate Risk" : "Safe";
-    return { riskScore, riskLevel };
+    const riskLevel = riskScore >= 60 ? "High Risk" : riskScore >= 30 ? "Moderate Risk" : "Low";    return { riskScore, riskLevel };
 }

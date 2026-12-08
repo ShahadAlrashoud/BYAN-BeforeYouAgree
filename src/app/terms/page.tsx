@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 const content = {
     en: {
         title: "Terms of Use",
-        updated: "Last updated: October 5, 2026",
+        updated: "Last updated: December 8, 2026",
         backLink: "← Back to Homepage",
         intro: `These Terms govern your use of BYAN. By using the service, you agree to them. If you do not agree, please do not use BYAN.`,
         sections: [
@@ -29,15 +29,34 @@ const content = {
                 ]
             },
             {
-                title: "Accounts",
+                title: "No accounts",
                 body: [
-                    `You are responsible for your account activity and for keeping your sign-in details secure. Please provide accurate information and tell us if you suspect unauthorized access.`
+                    `BYAN does not require an account. You do not need to sign up or sign in to use the service.`
+                ]
+            },
+            {
+                title: "Your submissions",
+                body: [
+                    `You are responsible for the website addresses and text you submit. Only submit material you are allowed to analyze, and do not submit personal information about other people unless you have a legitimate reason to do so.`
+                ]
+            },
+            {
+                title: "Public results",
+                body: [
+                    `Anyone who has a results link can open that result, and some analyses may appear on our Popular page, as described in our Privacy Policy. Do not submit anything you want to keep private.`
+                ]
+            },
+            {
+                title: "Feedback",
+                body: [
+                    `If you vote on a finding or suggest a correction, you allow us to use that feedback to review and improve BYAN.`
                 ]
             },
             {
                 title: "Acceptable use",
                 body: [
-                    `You agree not to misuse BYAN. This includes attempting to disrupt or overload the service, bypass its security, scrape or resell its results in bulk without permission, or use it for unlawful purposes.`
+                    `You agree not to misuse BYAN. This includes attempting to disrupt or overload the service, bypass its security, scrape or resell its results in bulk without permission, or use it for unlawful purposes.`,
+                    `Some features need an access code that we provide. Do not share the codes you have been given, and do not try to obtain codes you have not been given.`
                 ]
             },
             {
@@ -49,7 +68,7 @@ const content = {
             {
                 title: "Intellectual property",
                 body: [
-                    `BYAN's name, logo, design and software belong to us [or the project owners]. You may use the results for your personal, educational or professional reference, but you may not copy or redistribute the service itself.`
+                    `BYAN's name, logo, design and software belong to the BYAN graduation project team. You may use the results for your personal, educational or professional reference, but you may not copy or redistribute the service itself.`
                 ]
             },
             {
@@ -63,14 +82,14 @@ const content = {
                 body: [`Your use of BYAN is also covered by our Privacy Policy, which explains how we handle your data.`]
             },
             {
-                title: "Changes and termination",
+                title: "Changes to the service and these Terms",
                 body: [
-                    `We may update these Terms or change or suspend the service at any time. Continued use after changes means you accept the updated Terms.`
+                    `We may update these Terms or change the service at any time. Continued use after changes means you accept the updated Terms.`
                 ]
             },
             {
                 title: "Governing law",
-                body: [`These Terms are governed by the laws of the Kingdom of Saudi Arabia [confirm jurisdiction and dispute process].`]
+                body: [`These Terms are governed by the laws of the Kingdom of Saudi Arabia.`]
             },
             {
                 title: "Contact us",
@@ -80,7 +99,7 @@ const content = {
     },
     ar: {
         title: "شروط الاستخدام",
-        updated: "آخر تحديث: 5 أكتوبر 2026",
+        updated: "آخر تحديث: 8 ديسمبر 2026",
         backLink: "→ العودة إلى الصفحة الرئيسية",
         intro: `تحكم هذه الشروط استخدامك لبيان. باستخدامك للخدمة فإنك توافق عليها. وإذا كنت لا توافق، فيرجى عدم استخدام بيان.`,
         sections: [
@@ -105,13 +124,30 @@ const content = {
                 ]
             },
             {
-                title: "الحسابات",
-                body: [`أنت مسؤول عن نشاط حسابك وعن حماية بيانات تسجيل دخولك. يرجى تقديم معلومات صحيحة وإبلاغنا إذا اشتبهت في دخول غير مصرح به.`]
+                title: "لا حسابات",
+                body: [`لا يتطلب "بيان" إنشاء حساب. ولا تحتاج إلى التسجيل أو تسجيل الدخول لاستخدام الخدمة.`]
+            },
+            {
+                title: "ما تقدمه",
+                body: [
+                    `أنت مسؤول عن عناوين المواقع والنصوص التي تقدمها. لا تقدّم إلا مواد يحق لك تحليلها، ولا تقدّم معلومات شخصية عن أشخاص آخرين إلا إذا كان لديك سبب مشروع لذلك.`
+                ]
+            },
+            {
+                title: "النتائج العامة",
+                body: [
+                    `يمكن لأي شخص يملك رابط نتيجة أن يفتح تلك النتيجة، وقد تظهر بعض التحليلات في صفحة "الأكثر تحليلًا" كما هو موضح في سياسة الخصوصية. لا تقدّم ما تريد إبقاءه خاصًا.`
+                ]
+            },
+            {
+                title: "الملاحظات",
+                body: [`إذا صوّتّ على بند أو اقترحت تصحيحًا، فإنك تسمح لنا باستخدام هذه الملاحظات لمراجعة "بيان" وتحسينه.`]
             },
             {
                 title: "الاستخدام المقبول",
                 body: [
-                    `توافق على عدم إساءة استخدام بيان، ويشمل ذلك محاولة تعطيل الخدمة أو إثقالها، أو تجاوز إجراءاتها الأمنية، أو جمع نتائجها بكميات كبيرة أو إعادة بيعها دون إذن، أو استخدامها لأغراض غير مشروعة.`
+                    `توافق على عدم إساءة استخدام بيان، ويشمل ذلك محاولة تعطيل الخدمة أو إثقالها، أو تجاوز إجراءاتها الأمنية، أو جمع نتائجها بكميات كبيرة أو إعادة بيعها دون إذن، أو استخدامها لأغراض غير مشروعة.`,
+                    `بعض الميزات تحتاج إلى رمز وصول نوفره نحن. لا تشارك الرموز التي أُعطيتها، ولا تحاول الحصول على رموز لم تُعطَ لك.`
                 ]
             },
             {
@@ -123,7 +159,7 @@ const content = {
             {
                 title: "الملكية الفكرية",
                 body: [
-                    `اسم بيان وشعاره وتصميمه وبرمجياته مملوكة لنا [أو لأصحاب المشروع]. يمكنك استخدام النتائج للرجوع الشخصي أو التعليمي أو المهني، ولا يجوز نسخ الخدمة نفسها أو إعادة توزيعها.`
+                    `اسم بيان وشعاره وتصميمه وبرمجياته مملوكة لفريق مشروع "بيان" للتخرج. يمكنك استخدام النتائج للرجوع الشخصي أو التعليمي أو المهني، ولا يجوز نسخ الخدمة نفسها أو إعادة توزيعها.`
                 ]
             },
             {
@@ -137,16 +173,16 @@ const content = {
                 body: [`يخضع استخدامك لبيان أيضًا لسياسة الخصوصية الخاصة بنا، التي توضح كيفية تعاملنا مع بياناتك.`]
             },
             {
-                title: "التعديلات وإنهاء الخدمة",
-                body: [`قد نحدّث هذه الشروط أو نغيّر الخدمة أو نوقفها في أي وقت. ويعني استمرارك في الاستخدام بعد التعديل قبولك للشروط المحدّثة.`]
+                title: "التعديلات على الخدمة وعلى هذه الشروط",
+                body: [`قد نحدّث هذه الشروط أو نغيّر الخدمة في أي وقت. ويعني استمرارك في الاستخدام بعد التعديل قبولك للشروط المحدّثة.`]
             },
             {
                 title: "النظام الواجب التطبيق",
-                body: [`تخضع هذه الشروط لأنظمة المملكة العربية السعودية [أكد الاختصاص القضائي وآلية حل النزاعات].`]
+                body: [`تخضع هذه الشروط لأنظمة المملكة العربية السعودية.`]
             },
             {
                 title: "تواصل معنا",
-                body: [`للاستفسار عن هذه الشروط، راسلنا على [البريد الإلكتروني].`]
+                body: [`للاستفسار عن هذه الشروط، راسلنا على contact@byan.website.`]
             }
         ]
     }

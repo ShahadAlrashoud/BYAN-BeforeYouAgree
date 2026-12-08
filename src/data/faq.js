@@ -20,7 +20,7 @@ export const FAQ = {
         },
         {
             "q": "How is the Risk Score calculated?",
-            "a": "The policy text is analyzed to identify clauses that may affect you, such as how your data is collected, shared, or retained. Each clause receives a risk weight, and the policy gets an overall score from 0 to 100 in one of three categories: Safe, Moderate Risk, or High Risk."
+            "a": "The policy text is analyzed to identify clauses that may affect you, such as how your data is collected, shared, or retained. Each clause receives a risk weight, and the policy gets an overall score from 0 to 100 in one of three categories: Low, Moderate Risk, or High Risk."
         },
         {
             "q": "What do the clause colors mean?",
@@ -36,11 +36,11 @@ export const FAQ = {
         },
         {
             "q": "Do I need an account?",
-            "a": "No. Your analysis is not stored. BYAN doesn't have accounts, sign-up, or login, so Once you leave the page, the results are gone. nothing is saved to a profile."
+            "a": "No. BYAN doesn't have accounts, sign-up, or login. You can analyze a website without giving us any personal details."
         },
         {
             "q": "Is my analysis stored?",
-            "a": "Each analysis result is stored so it can be opened from its results link. If you're signed in, it's also added to your saved analyses. See our Privacy Policy for details."
+            "a": "Yes. Each analysis result is stored so it can be opened from its results link. Anyone who has that link can open it. Results are not linked to a profile, because BYAN has no accounts. See our Privacy Policy for details."
         },
         {
             "q": "Can the results be wrong?",
@@ -66,7 +66,7 @@ export const FAQ = {
         },
         {
             "q": "كيف تُحسب درجة المخاطر؟",
-            "a": "يُحلَّل نص السياسة لتحديد البنود التي قد تؤثر عليك، مثل طريقة جمع بياناتك أو مشاركتها أو الاحتفاظ بها. يحصل كل بند على وزن مخاطر، وتحصل السياسة على درجة إجمالية من 0 إلى 100 ضمن إحدى ثلاث فئات: آمن، متوسط الخطورة، أو عالي الخطورة."
+            "a": "يُحلَّل نص السياسة لتحديد البنود التي قد تؤثر عليك، مثل طريقة جمع بياناتك أو مشاركتها أو الاحتفاظ بها. يحصل كل بند على وزن مخاطر، وتحصل السياسة على درجة إجمالية من 0 إلى 100 ضمن إحدى ثلاث فئات:منخفض، متوسط الخطورة، أو عالي الخطورة."
         },
         {
             "q": "ماذا تعني ألوان البنود؟",
@@ -82,11 +82,11 @@ export const FAQ = {
         },
         {
             "q": "هل أحتاج إلى حساب؟",
-            "a": "لا، يمكنك تحليل المواقع دون تسجيل الدخول."
+            "a": "لا. لا يوجد في بيان حسابات أو تسجيل أو تسجيل دخول، ويمكنك تحليل المواقع دون تقديم أي بيانات شخصية."
         },
         {
             "q": "هل يتم حفظ التحليل؟",
-            "a": "يُحفظ كل تحليل ليمكن فتحه من رابط النتائج الخاص به. وإذا كنت مسجلًا، يُضاف أيضًا إلى تحليلاتك المحفوظة. راجع سياسة الخصوصية لمزيد من التفاصيل."
+            "a": "نعم، يُحفظ كل تحليل ليمكن فتحه من رابط النتائج الخاص به، ومن يملك هذا الرابط يستطيع فتحه. ولأن بيان لا يتطلب حسابات، فالنتائج غير مرتبطة بملف شخصي. راجع سياسة الخصوصية لمزيد من التفاصيل."
         },
         {
             "q": "هل يمكن أن تكون النتائج خاطئة؟",

@@ -4,7 +4,7 @@ const COLORS = { safe: "#1f7a4d", moderate: "#8a6410", high: "#b42323", none: "#
 
 function tierOf(level) {
     const l = String(level || "").toLowerCase();
-    if (l.includes("safe")) return "safe";
+    if (l.includes("safe") || l.includes("low")) return "safe";
     if (l.includes("high")) return "high";
     return "moderate";
 }

@@ -3,11 +3,17 @@
 import Link from "@/app/components/LocalizedLink";
 import { useTheme } from "../providers";
 
+// A single line: plain text, or a bold label followed by text
+export type LegalItem = string | { label: string; text: string };
+
+// A block inside a section: a paragraph, a labelled paragraph, or a bulleted list
+export type LegalBlock = LegalItem | { list: LegalItem[] };
+
 export type LegalContent = {
     title: string;
     updated: string;
     intro: string;
-    sections: { title: string; body: string[] }[];
+    sections: { title: string; body: LegalBlock[]; link?: { url: string; label: string } }[];
     backLink: string;
 };
 
@@ -25,6 +31,43 @@ export default function LegalLayout({ content }: { content: Record<"en" | "ar", 
         heading: isDark ? "#f1f1f1" : "#1e293b",
         body: isDark ? "#94a3b8" : "#64748b",
         line: isDark ? "#1e293b" : "#e2e8f0"
+    };
+
+    const renderItem = (item: LegalItem) =>
+        typeof item === "string" ? (
+            item
+        ) : (
+            <>
+                <strong style={{ color: colors.heading, fontWeight: 700 }}>{item.label}</strong> {item.text}
+            </>
+        );
+
+    const renderBlock = (block: LegalBlock, j: number) => {
+        if (typeof block === "string" || "label" in block) {
+            return (
+                <p key={j} style={{ margin: "0 0 10px", color: colors.body, lineHeight: 1.8 }}>
+                    {renderItem(block)}
+                </p>
+            );
+        }
+        return (
+            <ul
+                key={j}
+                style={{
+                    margin: "0 0 12px",
+                    paddingInlineStart: 22,
+                    color: colors.body,
+                    lineHeight: 1.8,
+                    listStyleType: "disc"
+                }}
+            >
+                {block.list.map((item, k) => (
+                    <li key={k} style={{ margin: "0 0 6px" }}>
+                        {renderItem(item)}
+                    </li>
+                ))}
+            </ul>
+        );
     };
 
     return (
@@ -57,11 +100,23 @@ export default function LegalLayout({ content }: { content: Record<"en" | "ar", 
                         <h2 style={{ margin: "0 0 12px", color: colors.heading, fontSize: "1.2rem", fontWeight: 700 }}>
                             {isAr ? (i + 1).toLocaleString("ar-SA") : i + 1}. {s.title}
                         </h2>
-                        {s.body.map((p, j) => (
-                            <p key={j} style={{ margin: "0 0 10px", color: colors.body, lineHeight: 1.8 }}>
-                                {p}
-                            </p>
-                        ))}
+                        {s.body.map((block, j) => renderBlock(block, j))}
+                        {s.link && (
+                            <a
+                                href={s.link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{
+                                    display: "inline-block",
+                                    marginTop: 6,
+                                    color: ACCENT,
+                                    fontWeight: 600,
+                                    textDecoration: "none"
+                                }}
+                            >
+                                {s.link.label} ↗
+                            </a>
+                        )}
                     </section>
                 ))}
 

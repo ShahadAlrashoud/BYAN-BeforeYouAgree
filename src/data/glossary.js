@@ -1,11 +1,4 @@
 // "pdpl: true" terms get a PDPL badge. Have a legal reviewer confirm the pdplNote wording.
-//
-// "arPending: true" means the Arabic text has NOT been approved by a native speaker yet.
-// Such entries keep ar: { term: "", def: "" } here on purpose: this file is bundled into the
-// browser, so unreviewed Arabic must not live in it. The Arabic view shows the English text
-// with an "AR pending" tag instead (see localized() below). The Arabic drafts are in
-// docs/glossary-ar-pending.md. When approved: paste the Arabic into ar, delete arPending,
-// and add the Arabic phrases to match.ar.
 
 export const GLOSSARY = [
     {
@@ -35,8 +28,8 @@ export const GLOSSARY = [
         related: ["data-processor", "personal-data"],
         match: { en: ["data controller"], ar: ["المتحكم في البيانات", "جهة التحكم"] },
         pdplNote: {
-            en: "The PDPL uses this concept under the name “controlling entity” (جهة التحكم). Confirm exact wording with the official text.",
-            ar: "يستخدم النظام هذا المفهوم تحت مسمى «جهة التحكم». يُرجى التأكد من الصياغة الدقيقة من النص الرسمي.",
+            en: "The PDPL uses this concept under the name “Controller” (جهة التحكم). A Controller is any public entity, natural person, or private legal person that specifies the purpose and manner of processing personal data, whether it processes the data itself or through a Processor.",
+            ar: "يستخدم النظام هذا المفهوم تحت مسمى «جهة التحكم». جهة التحكم هي أي جهة عامة، أو أي شخصية ذات صفة طبيعية أو اعتبارية خاصة؛ تحدد الغرض من معالجة البيانات الشخصية وكيفية ذلك؛ سواء أباشرت معالجة البيانات بوساطتها أم بوساطة جهة المعالجة.",
         },
         en: { term: "Data controller", def: "The organization that decides why and how your personal data is used.", example: "“We act as the controller of the personal data you provide.”" },
         ar: { term: "جهة التحكم (المتحكم في البيانات)", def: "الجهة التي تقرر سبب استخدام بياناتك الشخصية وكيفية استخدامها.", example: "«نحن جهة التحكم في البيانات الشخصية التي تقدمها.»" },
@@ -47,8 +40,8 @@ export const GLOSSARY = [
         related: ["data-controller", "third-party-sharing"],
         match: { en: ["data processor"], ar: ["معالج البيانات", "جهة المعالجة"] },
         pdplNote: {
-            en: "The PDPL uses this concept under the name “processing entity” (جهة المعالجة). Confirm exact wording with the official text.",
-            ar: "يستخدم النظام هذا المفهوم تحت مسمى «جهة المعالجة». يُرجى التأكد من الصياغة الدقيقة من النص الرسمي.",
+            en: "The PDPL uses this concept under the name “Processor” (جهة المعالجة). A Processor is any public entity, natural person, or private legal person that processes personal data for the benefit of, and on behalf of, a Controller.",
+            ar: "يستخدم النظام هذا المفهوم تحت مسمى «جهة المعالجة». جهة المعالجة هي أي جهة عامة، أو أي شخصية ذات صفة طبيعية أو اعتبارية خاصة؛ تعالج البيانات الشخصية لمصلحة جهة التحكم ونيابةً عنها.",
         },
         en: { term: "Data processor", def: "A company that handles personal data on behalf of the controller, following its instructions.", example: "“Our cloud provider processes data on our behalf.”" },
         ar: { term: "جهة المعالجة (معالج البيانات)", def: "جهة تتعامل مع البيانات الشخصية نيابة عن المتحكم وفق تعليماته.", example: "«يعالج مزود الخدمة السحابية البيانات نيابة عنا.»" },
@@ -80,8 +73,8 @@ export const GLOSSARY = [
         related: ["sensitive-data", "third-party-sharing"],
         match: { en: ["personal data", "personal information"], ar: ["البيانات الشخصية"] },
         pdplNote: {
-            en: "Defined and protected by the PDPL. Confirm the exact definition with the official text.",
-            ar: "معرّفة ومحمية بموجب النظام. يُرجى التأكد من التعريف الدقيق من النص الرسمي.",
+            en: "Personal data is defined and protected by the PDPL. It includes any data that may identify an individual directly or indirectly, such as name, contact details, photos, or account numbers.",
+            ar: "البيانات الشخصية معرّفة ومحمية بموجب النظام، وتشمل أي بيانات قد تؤدي إلى التعرف على الفرد بشكل مباشر أو غير مباشر، مثل الاسم وبيانات التواصل والصور وأرقام الحسابات.",
         },
         en: { term: "Personal data", def: "Any information that can identify you, such as your name, email, phone number, or location." },
         ar: { term: "البيانات الشخصية", def: "أي معلومات يمكن أن تحدد هويتك، مثل الاسم أو البريد الإلكتروني أو رقم الهاتف أو الموقع." },
@@ -107,7 +100,6 @@ export const GLOSSARY = [
         match: { en: ["PDPL"], ar: ["نظام حماية البيانات الشخصية"] },
         en: { term: "PDPL", def: "Saudi Arabia's Personal Data Protection Law, which sets rights and duties for handling personal data. Issued by Royal Decree No. M/19 dated 16 September 2021, as amended by Royal Decree No. M/148 dated 27 March 2023." },
         ar: { term: "نظام حماية البيانات الشخصية", def: "نظام في المملكة العربية السعودية يحدد الحقوق والواجبات عند التعامل مع البيانات الشخصية. صدر بالمرسوم الملكي رقم م/19 بتاريخ 16 سبتمبر 2021، وعُدّل بالمرسوم الملكي رقم م/148 بتاريخ 27 مارس 2023." },
-        // Official text, linked from the term page. The Arabic URL has not been confirmed to load; check it before release.
         source: {
             en: { url: "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf", label: "Read the PDPL (English, PDF) on the SDAIA website" },
             ar: { url: "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalData.pdf", label: "اطلع على النظام (PDF) في موقع سدايا" },
@@ -133,8 +125,8 @@ export const GLOSSARY = [
         related: ["personal-data", "data-breach"],
         match: { en: ["sensitive data", "sensitive information"], ar: ["البيانات الحساسة"] },
         pdplNote: {
-            en: "The PDPL gives sensitive data extra protection. Confirm the listed categories with the official text.",
-            ar: "يمنح النظام البيانات الحساسة حماية إضافية. يُرجى التأكد من الفئات من النص الرسمي.",
+            en: "The PDPL gives sensitive data extra protection. Sensitive data includes data revealing racial or ethnic origin, religious, intellectual or political beliefs, criminal records, biometric or genetic data used for identification, health data, and data indicating unknown parentage.",
+            ar: "يمنح النظام البيانات الحساسة حماية إضافية. وتشمل البيانات الحساسة البيانات المتعلقة بالأصل العرقي أو الإثني، أو المعتقد الديني أو الفكري أو السياسي، والبيانات الأمنية والجنائية، والبيانات الحيوية والوراثية المستخدمة للتعرف على الهوية، والبيانات الصحية، والبيانات التي تدل على أن الفرد مجهول الأبوين أو أحداهما.",
         },
         en: { term: "Sensitive data", def: "Personal data that could harm you if misused, such as health, religion, biometrics or financial details (to be confirmed against the PDPL).", example: "“We may collect biometric information to verify your identity.”" },
         ar: { term: "البيانات الحساسة", def: "بيانات شخصية قد تضرك إذا أُسيء استخدامها، مثل البيانات الصحية أو الدينية أو الحيوية أو المالية.", example: "«قد نجمع بيانات حيوية للتحقق من هويتك.»" },
@@ -145,8 +137,8 @@ export const GLOSSARY = [
         related: ["sensitive-data", "data-retention"],
         match: { en: ["data breach", "security breach"], ar: ["تسرب البيانات", "اختراق البيانات"] },
         pdplNote: {
-            en: "The PDPL has rules on notifying people about data leaks. Confirm the details with the official text.",
-            ar: "يتضمن النظام أحكاماً بشأن إشعار الأفراد عند تسرب البيانات. يُرجى التأكد من التفاصيل من النص الرسمي.",
+            en: "The PDPL requires controllers to notify the competent authority of any breach, damage, or illegal access to personal data, and to notify affected individuals when the breach may cause damage or prejudice their rights.",
+            ar: "يلتزم المتحكم بموجب النظام بإبلاغ الجهة المختصة عند علمه بأي تسرب أو ضرر أو وصول غير مشروع إلى البيانات الشخصية، وإبلاغ أصحاب البيانات المتأثرين إذا كان التسرب قد يسبب ضرراً لبياناتهم أو يمس حقوقهم أو مصالحهم.",
         },
         en: { term: "Data breach", def: "When personal data is accessed, leaked or stolen by someone who shouldn't have it.", example: "“We will notify you of a breach where required by law.”" },
         ar: { term: "تسرب البيانات", def: "عندما يصل شخص غير مصرّح له إلى بيانات شخصية أو تتسرب أو تُسرق.", example: "«سنخطرك بأي تسرب للبيانات عندما يقتضي النظام ذلك.»" },
@@ -156,184 +148,160 @@ export const GLOSSARY = [
         related: ["third-party-sharing", "automatic-renewal"],
         match: { en: ["opt out", "opt-out"], ar: ["الانسحاب"] },
         pdplNote: {
-            en: "How the PDPL treats opting out is to be confirmed against the official text.",
-            ar: "طريقة تناول النظام للانسحاب يجب التأكد منها من النص الرسمي.",
+            en: "The PDPL addresses the ability to withdraw consent for processing personal data at any time, which is closely related to opting out of data collection or use.",
+            ar: "يتناول النظام حق صاحب البيانات في سحب الموافقة على معالجة بياناته الشخصية في أي وقت، وهو ما يرتبط ارتباطاً وثيقاً بالانسحاب من جمع البيانات أو استخدامها.",
         },
         en: { term: "Opt-out", def: "Your ability to say no to something that is on by default, such as marketing or data sharing.", example: "“You may opt out of marketing emails at any time.”" },
         ar: { term: "الانسحاب (Opt-out)", def: "قدرتك على رفض أمر مفعّل افتراضياً، مثل الرسائل التسويقية أو مشاركة البيانات.", example: "«يمكنك الانسحاب من الرسائل التسويقية في أي وقت.»" },
     },
     {
         id: "tracking",
-        arPending: true,
         related: ["cookies", "third-party-sharing"],
-        match: { en: ["tracking", "trackers"], ar: [] },
+        match: { en: ["tracking", "trackers"], ar: ["التتبع", "أدوات التتبع"] },
         en: { term: "Tracking", def: "Following your activity across websites or apps.", example: "“We track your activity across sites.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "التتبع", def: "متابعة نشاطك عبر المواقع الإلكترونية أو التطبيقات.", example: "«نتتبع نشاطك عبر المواقع.»" },
     },
     {
         id: "advertising",
-        arPending: true,
         related: ["third-party-sharing"],
-        match: { en: ["advertising", "ads"], ar: [] },
+        match: { en: ["advertising", "ads"], ar: ["الإعلانات", "الإعلان"] },
         en: { term: "Advertising", def: "Showing ads based on your data or activity.", example: "“We may show you ads based on your data.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "الإعلانات", def: "عرض إعلانات بناءً على بياناتك أو نشاطك.", example: "«قد نعرض عليك إعلانات بناءً على بياناتك.»" },
     },
     {
         id: "consent",
-        arPending: true,
         related: ["opt-out"],
-        match: { en: ["consent"], ar: [] },
+        match: { en: ["consent"], ar: ["الموافقة"] },
         en: { term: "Consent", def: "Your agreement to a company collecting or using your data.", example: "“By continuing, you consent to our use of cookies.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "الموافقة", def: "موافقتك على قيام شركة بجمع بياناتك أو استخدامها.", example: "«بمتابعتك، فإنك توافق على استخدامنا لملفات تعريف الارتباط.»" },
     },
     {
         id: "data-broker",
-        arPending: true,
         related: ["third-party-sharing", "personal-data"],
-        match: { en: ["data broker", "data brokers"], ar: [] },
+        match: { en: ["data broker", "data brokers"], ar: ["وسيط البيانات", "وسطاء البيانات"] },
         en: { term: "Data broker", def: "A company that collects personal information from many sources and sells it to other companies." },
-        ar: { term: "", def: "" },
+        ar: { term: "وسيط البيانات", def: "شركة تجمع معلومات شخصية من مصادر متعددة وتبيعها لشركات أخرى." },
     },
     {
         id: "telemetry",
-        arPending: true,
         related: ["personal-data", "cookies"],
-        match: { en: ["telemetry"], ar: [] },
+        match: { en: ["telemetry"], ar: ["بيانات القياس عن بُعد"] },
         en: { term: "Telemetry", def: "Automatic data a service collects about how you use its software or device.", example: "“We collect usage data to improve performance.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "بيانات القياس عن بُعد", def: "بيانات يجمعها الخدم تلقائياً عن كيفية استخدامك لبرامجه أو أجهزته.", example: "«نجمع بيانات الاستخدام لتحسين الأداء.»" },
     },
     {
         id: "negative-option",
-        arPending: true,
         related: ["automatic-renewal", "opt-out"],
-        match: { en: ["negative option"], ar: [] },
+        match: { en: ["negative option"], ar: ["الخيار السلبي"] },
         en: { term: "Negative option", def: "A clause that treats your silence or continued use as agreement, such as an automatic renewal." },
-        ar: { term: "", def: "" },
+        ar: { term: "الخيار السلبي", def: "بند يعتبر صمتك أو استمرارك في الاستخدام موافقة، مثل التجديد التلقائي." },
     },
-
-    // NEW ENTRIES
-    // Arabic translations are intentionally pending native-speaker review.
-
     {
         id: "data-subject-rights",
-        arPending: true,
         related: ["personal-data", "consent", "data-portability", "consent-withdrawal"],
-        match: { en: ["data subject rights", "rights of data subjects"], ar: [] },
+        match: { en: ["data subject rights", "rights of data subjects"], ar: ["حقوق صاحب البيانات", "حقوق أصحاب البيانات"] },
         en: { term: "Data subject rights", def: "The rights a person may have over their personal data, such as requesting access, correction, or deletion where applicable under the law.", example: "“You may request access to or correction of your personal data.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "حقوق صاحب البيانات", def: "الحقوق التي قد يملكها الشخص تجاه بياناته الشخصية، مثل طلب الوصول أو التصحيح أو الحذف عند تطبيق ذلك بموجب القانون.", example: "«يمكنك طلب الوصول إلى بياناتك الشخصية أو تصحيحها.»" },
     },
     {
         id: "data-processing",
-        arPending: true,
         related: ["data-controller", "data-processor", "personal-data", "lawful-basis"],
-        match: { en: ["data processing", "processing of personal data"], ar: [] },
+        match: { en: ["data processing", "processing of personal data"], ar: ["معالجة البيانات", "معالجة البيانات الشخصية"] },
         en: { term: "Data processing", def: "Any action performed on personal data, such as collecting, recording, organizing, storing, using, sharing, or deleting it.", example: "“We process your information to provide and maintain the service.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "معالجة البيانات", def: "أي إجراء يتم على البيانات الشخصية، مثل جمعها أو تسجيلها أو تنظيمها أو تخزينها أو استخدامها أو مشاركتها أو حذفها.", example: "«نعالج معلوماتك لتقديم الخدمة وصيانتها.»" },
     },
     {
         id: "lawful-basis",
-        arPending: true,
         related: ["consent", "data-processing", "purpose-limitation"],
-        match: { en: ["lawful basis", "legal basis for processing"], ar: [] },
+        match: { en: ["lawful basis", "legal basis for processing"], ar: ["الأساس النظامي", "الأساس القانوني للمعالجة"] },
         en: { term: "Lawful basis", def: "The legal reason an organization relies on to process personal data. Consent may be one basis, but it is not the only possible one.", example: "“We process this information where we have a lawful basis to do so.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "الأساس النظامي", def: "السبب النظامي الذي تعتمد عليه الجهة لمعالجة البيانات الشخصية. قد تكون الموافقة أحد الأسس، لكنها ليست الأساس الوحيد الممكن.", example: "«نعالج هذه المعلومات عندما يكون لدينا أساس نظامي للقيام بذلك.»" },
     },
     {
         id: "purpose-limitation",
-        arPending: true,
         related: ["data-minimization", "lawful-basis", "data-processing"],
-        match: { en: ["purpose limitation", "specified purposes"], ar: [] },
+        match: { en: ["purpose limitation", "specified purposes"], ar: ["تحديد الغرض", "الأغراض المحددة"] },
         en: { term: "Purpose limitation", def: "The principle that personal data should be collected for clear purposes and not used in ways that are incompatible with those purposes.", example: "“We use the information for the purposes explained when it was collected.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "تحديد الغرض", def: "مبدأ يقضي بجمع البيانات الشخصية لأغراض واضحة وعدم استخدامها بطرق تتعارض مع تلك الأغراض.", example: "«نستخدم المعلومات للأغراض التي وُضحت عند جمعها.»" },
     },
     {
         id: "data-minimization",
-        arPending: true,
         related: ["purpose-limitation", "personal-data", "data-processing"],
-        match: { en: ["data minimization", "data minimisation", "minimum amount of data"], ar: [] },
+        match: { en: ["data minimization", "data minimisation", "minimum amount of data"], ar: ["تقليل البيانات", "الحد الأدنى من البيانات"] },
         en: { term: "Data minimization", def: "The principle of collecting and using only the personal data that is necessary for a specific purpose.", example: "“We only request the information needed to create your account.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "تقليل البيانات", def: "مبدأ جمع واستخدام البيانات الشخصية الضرورية فقط لتحقيق غرض محدد.", example: "«نطلب فقط المعلومات اللازمة لإنشاء حسابك.»" },
     },
     {
         id: "cross-border-data-transfer",
-        arPending: true,
         related: ["personal-data", "data-controller", "data-processor"],
-        match: { en: ["cross-border data transfer", "international data transfer", "transfer data overseas"], ar: [] },
+        match: { en: ["cross-border data transfer", "international data transfer", "transfer data overseas"], ar: ["نقل البيانات عبر الحدود", "نقل البيانات دولياً", "نقل البيانات خارج المملكة"] },
         en: { term: "Cross-border data transfer", def: "Sending personal data to, or making it accessible in, another country. Additional legal requirements may apply depending on the countries and circumstances.", example: "“Your information may be transferred to service providers in other countries.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "نقل البيانات عبر الحدود", def: "إرسال البيانات الشخصية إلى دولة أخرى أو إتاحتها فيها. قد تنطبق متطلبات نظامية إضافية حسب الدول والظروف.", example: "«قد يتم نقل معلوماتك إلى مزودي الخدمة في دول أخرى.»" },
     },
     {
         id: "consent-withdrawal",
-        arPending: true,
         related: ["consent", "data-subject-rights", "opt-out"],
-        match: { en: ["withdraw consent", "withdrawal of consent", "consent withdrawal"], ar: [] },
+        match: { en: ["withdraw consent", "withdrawal of consent", "consent withdrawal"], ar: ["سحب الموافقة", "الانسحاب من الموافقة"] },
         en: { term: "Consent withdrawal", def: "Taking back permission you previously gave for a particular use of your personal data. Withdrawal may not affect processing that was lawful before you withdrew consent.", example: "“You can withdraw your consent at any time through your account settings.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "سحب الموافقة", def: "سحب الإذن الذي منحته سابقاً لاستخدام معين لبياناتك الشخصية. قد لا يؤثر السحب على المعالجة التي كانت نظامية قبل سحب الموافقة.", example: "«يمكنك سحب موافقتك في أي وقت من خلال إعدادات حسابك.»" },
     },
     {
         id: "data-portability",
-        arPending: true,
         related: ["data-subject-rights", "personal-data"],
-        match: { en: ["data portability", "portable copy of your data"], ar: [] },
+        match: { en: ["data portability", "portable copy of your data"], ar: ["قابلية نقل البيانات", "نسخة قابلة للنقل من بياناتك"] },
         en: { term: "Data portability", def: "The ability, where provided by applicable law, to receive certain personal data in a usable format and sometimes transfer it to another organization.", example: "“You may request a copy of eligible account data in a downloadable format.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "قابلية نقل البيانات", def: "القدرة، عندما يتيحها القانون المعمول به، على الحصول على بيانات شخصية معينة بصيغة قابلة للاستخدام ونقلها أحياناً إلى جهة أخرى.", example: "«يمكنك طلب نسخة من بيانات حسابك المؤهلة بصيغة قابلة للتنزيل.»" },
     },
     {
         id: "profiling",
-        arPending: true,
-        related: ["personal-data", "behavioral-advertising", "automated-decision-making"],
-        match: { en: ["profiling", "profile you", "build a profile"], ar: [] },
+        related: ["personal-data", "behavioral-advertising", "device-fingerprinting"],
+        match: { en: ["profiling", "profile you", "build a profile"], ar: ["التنميط", "بناء ملف شخصي"] },
         en: { term: "Profiling", def: "Using personal data to analyze or predict things about a person, such as their interests, preferences, behavior, or likely choices.", example: "“We may use your activity to build a profile of your interests.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "التنميط", def: "استخدام البيانات الشخصية لتحليل أو التنبؤ بأمور تتعلق بالشخص، مثل اهتماماته أو تفضيلاته أو سلوكه أو خياراته المحتملة.", example: "«قد نستخدم نشاطك لبناء ملف لاهتماماتك.»" },
     },
     {
         id: "behavioral-advertising",
-        arPending: true,
         related: ["advertising", "tracking", "profiling", "cookies"],
-        match: { en: ["behavioral advertising", "behavioural advertising", "interest-based advertising"], ar: [] },
+        match: { en: ["behavioral advertising", "behavioural advertising", "interest-based advertising"], ar: ["الإعلانات السلوكية", "الإعلانات المبنية على الاهتمامات"] },
         en: { term: "Behavioral advertising", def: "Advertising selected or personalized based on information about your activity, interests, or behavior, often collected over time.", example: "“We use browsing activity to show interest-based ads.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "الإعلانات السلوكية", def: "إعلانات تُختار أو تُخصص بناءً على معلومات عن نشاطك أو اهتماماتك أو سلوكك، وغالباً ما تُجمع مع مرور الوقت.", example: "«نستخدم نشاط التصفح لعرض إعلانات مبنية على الاهتمامات.»" },
     },
     {
         id: "device-fingerprinting",
-        arPending: true,
         related: ["tracking", "cookies", "personal-data"],
-        match: { en: ["device fingerprinting", "browser fingerprinting", "digital fingerprint"], ar: [] },
+        match: { en: ["device fingerprinting", "browser fingerprinting", "digital fingerprint"], ar: ["بصمة الجهاز", "بصمة المتصفح", "البصمة الرقمية"] },
         en: { term: "Device fingerprinting", def: "A technique that combines details about your device or browser, such as settings and technical characteristics, to recognize it or distinguish it from other devices.", example: "“We may use device characteristics to help recognize returning visitors.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "بصمة الجهاز", def: "تقنية تجمع تفاصيل عن جهازك أو متصفحك، مثل الإعدادات والخصائص التقنية، للتعرف عليه أو تمييزه عن الأجهزة الأخرى.", example: "«قد نستخدم خصائص الجهاز للمساعدة في التعرف على الزوار العائدين.»" },
     },
     {
         id: "termination",
-        arPending: true,
         related: ["suspension", "automatic-renewal", "unilateral-changes"],
-        match: { en: ["termination", "terminate this agreement", "terminate your account"], ar: [] },
+        match: { en: ["termination", "terminate this agreement", "terminate your account"], ar: ["الإنهاء", "إنهاء هذه الاتفاقية", "إنهاء حسابك"] },
         en: { term: "Termination", def: "Ending an agreement or service. The terms may explain when you or the company can end it and what happens afterward.", example: "“Either party may terminate this agreement by giving written notice.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "الإنهاء", def: "إنهاء اتفاقية أو خدمة. قد توضح الشروط متى يمكنك أنت أو الشركة إنهاؤها وما يحدث بعد ذلك.", example: "«يمكن لأي من الطرفين إنهاء هذه الاتفاقية بإشعار كتابي.»" },
     },
     {
         id: "suspension",
-        arPending: true,
         related: ["termination", "unilateral-changes"],
-        match: { en: ["suspension", "suspend your account", "suspend access"], ar: [] },
+        match: { en: ["suspension", "suspend your account", "suspend access"], ar: ["الإيقاف المؤقت", "تعليق حسابك", "تعليق الوصول"] },
         en: { term: "Suspension", def: "A temporary restriction on your account or access to a service, often because of suspected rule violations, security concerns, or non-payment.", example: "“We may suspend access if we detect activity that violates these terms.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "الإيقاف المؤقت", def: "تقييد مؤقت على حسابك أو وصولك إلى خدمة، وغالباً بسبب اشتباه في مخالفة القواعد أو مخاوف أمنية أو عدم السداد.", example: "«قد نوقف الوصول إذا اكتشفنا نشاطاً ينتهك هذه الشروط.»" },
     },
     {
         id: "license-agreement",
-        arPending: true,
-        related: ["intellectual-property-rights", "termination"],
-        match: { en: ["license agreement", "software license", "licence agreement"], ar: [] },
+        related: ["termination", "suspension"],
+        match: { en: ["license agreement", "software license", "licence agreement"], ar: ["اتفاقية الترخيص", "ترخيص البرمجيات"] },
         en: { term: "License agreement", def: "An agreement that gives you permission to use software, content, or another product under stated conditions. It usually does not mean you own it.", example: "“We grant you a limited, non-transferable license to use the app.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "اتفاقية الترخيص", def: "اتفاقية تمنحك الإذن باستخدام برنامج أو محتوى أو منتج آخر وفق شروط محددة. ولا تعني عادةً أنك تملكه.", example: "«نمنحك ترخيصاً محدوداً وغير قابل للنقل لاستخدام التطبيق.»" },
     },
     {
         id: "subprocessor",
-        arPending: true,
         related: ["data-processor", "data-controller", "third-party-sharing"],
-        match: { en: ["subprocessor", "sub-processors", "sub-processor"], ar: [] },
+        match: { en: ["subprocessor", "sub-processors", "sub-processor"], ar: ["المعالج من الباطن", "معالجو الباطن"] },
         en: { term: "Subprocessor", def: "A third party engaged by a data processor to help process personal data on behalf of the organization responsible for it.", example: "“Our hosting provider may use subprocessors to support the service.”" },
-        ar: { term: "", def: "" },
+        ar: { term: "المعالج من الباطن", def: "جهة خارجية تستعين بها جهة المعالجة للمساعدة في معالجة البيانات الشخصية نيابة عن الجهة المسؤولة عنها.", example: "«قد يستخدم مزود الاستضافة لدينا معالجين من الباطن لدعم الخدمة.»" },
     },
+
 
     {
         id: "arbitration-opt-out",
@@ -517,12 +485,14 @@ export const GLOSSARY = [
     },
 ];
 
+
 export const bySlug = (id) => GLOSSARY.find((x) => x.id === id);
 
+
 // The text to SHOW for an entry in language l.
-// Entries whose Arabic is still awaiting review fall back to the English text in the Arabic
-// view and are flagged (pending: true) so the UI can add the "AR pending" tag.
+// All entries now have approved Arabic translations.
 export const AR_PENDING_TAG = "AR pending";
+
 
 export const localized = (x, l) => {
     if (l === "ar" && x.arPending) return { ...x.en, pending: true, lang: "en" };
