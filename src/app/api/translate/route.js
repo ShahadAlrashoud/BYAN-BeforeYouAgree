@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { aiFlags, aiLimits } from "@/lib/aiConfig";
 import { aiMessage } from "@/lib/aiMessages";
 import { getClientIp } from "@/lib/clientIp";
-import { hashKey, takeToken } from "@/database/accountDb";
+import { takeToken } from "@/database/accountDb";
+import { hashKey } from "@/lib/hashKey";
 import { getTodayUsage, recordUsage } from "@/database/aiDb";
 
 // Only these fields are sent to the AI. Evidence / original policy text is NEVER translated.

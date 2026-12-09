@@ -26,7 +26,7 @@ export async function findCachedRecord(urlKey, version, ttlDays) {
 // Stores a user-less copy of a successful result as the cache entry for this key + version.
 // The copy has userId null, so deleting someone's account can never delete a shared cached result.
 export async function storeCachedRecord({ urlKey, version, record }) {
-    // `url` is replaced by the normalized key (no query string): this shared copy can be opened from /popular,
+    // `url` is replaced by the normalized key (no query string): this shared copy is reused by the cache,
     // and the URL a visitor typed may carry a query string. People served from the cache get their own typed URL.
     const copy = { ...record, id: crypto.randomUUID(), userId: null, fromCache: false, url: urlKey };
     const previous = await sql`

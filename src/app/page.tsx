@@ -45,7 +45,7 @@ export default async function HomePage() {
             <JsonLd data={website} />
             <JsonLd data={organization} />
             {flags.newHome ? (
-                <WelcomeClient showPopular={flags.popularPage} showAllowance={flags.dailyAllowance} />
+                <WelcomeClient showAllowance={flags.dailyAllowance} />
             ) : (
                 <HomeClient />
             )}

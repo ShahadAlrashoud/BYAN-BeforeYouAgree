@@ -255,17 +255,14 @@ const css = `
 
 export default function WelcomeClient({
   showAllowance,
-  showPopular,
 }: {
   showAllowance: boolean; // DAILY_ALLOWANCE is on: the sentence is only true while the limit exists
-  showPopular: boolean; // POPULAR_PAGE is on: the link only appears while /popular exists
 }) {
   const { theme, lang, colors: c } = useTheme();
   const isDark = theme === "dark";
   const L = lang === "ar" ? "ar" : "en";
   const isAr = L === "ar";
   const t = welcomeStrings[L];
-  const arrow = isAr ? "←" : "→"; // the arrow must point forward in each direction
   const firstFinding = t.demoFindings[0];
 
   const [tourOpen, setTourOpen] = useState(false);
@@ -491,20 +488,6 @@ export default function WelcomeClient({
       <section className="wl-band wl-closing">
         <h2>{t.ctaTitle}</h2>
       </section>
-
-      {/* Where to go next: only the popular page link */}
-      {showPopular && (
-        <nav className="wl-links-wrap" aria-label={t.linksLabel}>
-          <div className="wl-links">
-            <Link href="/popular" className="wl-link">
-              <span className="wl-link-title">{t.cardsTitle}</span>
-              <span className="wl-link-cta">
-                {t.viewAll} {arrow}
-              </span>
-            </Link>
-          </div>
-        </nav>
-      )}
 
       <GuidedTour open={tourOpen} onClose={closeTour} />
     </div>

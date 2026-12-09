@@ -4,7 +4,7 @@ import { aiFlags, aiLimits, ALLOWANCE_PER_DAY, ALLOWANCE_WINDOW_SECONDS, customT
 import { aiMessage } from "@/lib/aiMessages";
 import { AiError } from "@/lib/aiClient";
 import { getClientIp } from "@/lib/clientIp";
-import { hashKey } from "@/database/accountDb";
+import { hashKey } from "@/lib/hashKey";
 import { takeAnalysisSlot, noteCacheServe, takeDailyAllowance } from "@/database/aiDb";
 import { providerFor, PROVIDER_COOKIE } from "@/lib/providerAccess";
 

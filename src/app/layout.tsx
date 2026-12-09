@@ -88,11 +88,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               findingFeedback: aiFlags().findingFeedback, // ← NEW LINE
             }}
           >
-            {/* NEW_HOME: one menu button at every width. POPULAR_PAGE adds "Analyzed websites". Both read per request. */}
-            <Header newHome={aiFlags().newHome} showPopular={aiFlags().popularPage} />
+            {/* NEW_HOME: one menu button at every width. Read per request. */}
+            <Header newHome={aiFlags().newHome} />
             <main id="main">{children}</main>
-            {/* The /popular link exists only while POPULAR_PAGE is on (read per request) */}
-            <Footer showPopular={aiFlags().popularPage} />
+            <Footer />
             <HelpButton />
           </FlagsProvider>
         </Providers>

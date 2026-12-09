@@ -1,18 +1,15 @@
 // Phase 2 checks. NOT run automatically. DEVELOPMENT BRANCH ONLY.
 //
 // WRITES to the dev branch (test rows only) and DELETES them again at the end. It refuses to run unless
-// CONFIRM_DEV_WRITES=yes is set. Test rows use url_key starting "https://phase2-test-" (list mode) or
-// "http://localhost:4011/" (reuse / rerun modes). It uses a local MOCK model (no real Groq call, no tokens).
+// CONFIRM_DEV_WRITES=yes is set. Test rows use url_key starting "http://localhost:4011/" (reuse / rerun modes). It uses a local MOCK model (no real Groq call, no tokens).
 //
 // Start a dev server yourself, with DATABASE_URL set to the value of CLINE_DATABASE_URL for that process only:
 //   GROQ_API_URL=http://localhost:4011/v1/chat/completions
-//   FLAG_RESULT_CACHE=true POPULAR_PAGE=true REUSE_CACHED=true FLAG_AI_RELIABILITY=true
+//   FLAG_RESULT_CACHE=true REUSE_CACHED=true FLAG_AI_RELIABILITY=true
 //   (do NOT set ALLOW_KEYWORD_FALLBACK)
 //   next dev
 //
-// Usage: CONFIRM_DEV_WRITES=yes node scripts/test-phase2.mjs <list|reuse|rerun> [BASE_URL]
-//   list    5 events appear with the right count; 1 event does not; 5 events older than 30 days do not count;
-//           the /popular output contains no full URL, IP, user id or search text; the SQL file is scanned too
+// Usage: CONFIRM_DEV_WRITES=yes node scripts/test-phase2.mjs <reuse|rerun> [BASE_URL]
 //   reuse   a cached URL pasted again shows the cached result with its date, 0 model calls, 1 new cache event
 //   rerun   a re-run makes exactly 1 model call and replaces the cache entry; a re-run that fails (mock 429)
 //           leaves the cache entry unchanged
@@ -98,68 +95,6 @@ async function cleanup() {
     for (const r of ids) await sql`DELETE FROM analysis_results WHERE id::text = ${String(r.result_id)}`;
 }
 
-/* ---------- list mode ---------- */
-async function seed(urlKey, domain, events, daysAgo) {
-    await sql`INSERT INTO analysis_cache (url_key, analysis_version, result_id, domain, risk_score, risk_level, lang)
-        VALUES (${urlKey}, ${VERSION}, ${"phase2-test-" + domain}, ${domain}, 42, 'Moderate Risk', 'en')
-        ON CONFLICT (url_key, analysis_version) DO NOTHING`;
-    for (let i = 0; i < events; i++) {
-        await sql`INSERT INTO analysis_events (url_key, analysis_version, source, created_at)
-            VALUES (${urlKey}, ${VERSION}, ${i % 2 ? "cache" : "model"}, now() - (${daysAgo} * interval '1 day') - (${i} * interval '1 minute'))`;
-    }
-}
-
-async function runList() {
-    await seed("https://phase2-test-a.example/privacy", "phase2-test-a.example", 5, 1); // 5 recent  -> listed, count 5
-    await seed("https://phase2-test-b.example/privacy", "phase2-test-b.example", 1, 1); // 1 recent   -> not listed
-    await seed("https://phase2-test-c.example/privacy", "phase2-test-c.example", 5, 40); // 5 old     -> not counted
-    await seed("https://phase2-test-d.example/privacy", "phase2-test-d.example", 6, 1); // same domain, two keys
-    await seed("https://phase2-test-d.example/terms", "phase2-test-d.example", 5, 1); //  -> ONE row, count 6
-
-    const res = await fetch(`${base}/popular`);
-    const html = await res.text();
-    const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/);
-    const main = mainMatch ? mainMatch[1] : "";
-    check("/popular answers 200 (POPULAR_PAGE on)", res.status === 200, `status: ${res.status}`);
-
-    check("5 events in 30 days: listed with 'analyzed 5 times'",
-        main.includes("phase2-test-a.example") && /phase2-test-a\.example[\s\S]*?analyzed 5 times/.test(main));
-    check("1 event: not listed", !main.includes("phase2-test-b.example"));
-    check("5 events older than 30 days: not listed", !main.includes("phase2-test-c.example"));
-    // Count rendered list entries (<li>) whose heading is exactly the test domain. The domain text inside link
-    // targets (the result id in href) is removed first, so it cannot be counted as an entry.
-    const listItems = [...main.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/href="[^"]*"/g, ""));
-    const entriesFor = (domain) =>
-        listItems.filter((li) => {
-            const h = li.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/);
-            return Boolean(h) && h[1].replace(/<[^>]+>/g, "").trim() === domain;
-        });
-    const dEntries = entriesFor("phase2-test-d.example");
-    check("two URL keys on one domain: one row, count of the busiest key (6)",
-        dEntries.length === 1 && /analyzed 6 times/.test(dEntries[0]),
-        `list entries for that domain: ${dEntries.length}, list entries on page: ${listItems.length}`);
-
-    // Rendered output scan. Link targets are removed first (the result link has an id and from=popular).
-    const text = main.replace(/href="[^"]*"/g, "");
-    check("no full URL (no http/https, no path after a domain)",
-        !/https?:\/\//i.test(text) && !/phase2-test-[a-d]\.example\//.test(text));
-    check("no IP address", !/\b\d{1,3}(\.\d{1,3}){3}\b/.test(text) && !/\b[0-9a-f]{1,4}(:[0-9a-f]{1,4}){5,7}\b/i.test(text));
-    check("no user id or other uuid in the text",
-        !/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i.test(text));
-    check("no email address, search box or query text", !/@/.test(text) && !/<input/i.test(main) && !/[?&](q|query|search)=/i.test(text));
-    check("neutral wording: no 'popular', 'most trusted', 'best'", !/popular|most trusted|best/i.test(text));
-
-    // The only query behind the page
-    const src = fs.readFileSync(new URL("../src/database/popularDb.js", import.meta.url), "utf8");
-    const start = src.indexOf("await sql`");
-    const query = src.slice(start, src.indexOf("`;", start));
-    const finalSelect = query.slice(query.indexOf("SELECT d.domain"), query.indexOf("FROM (", query.indexOf("SELECT d.domain")));
-    check("SQL reads only analysis_events and analysis_cache",
-        /FROM analysis_events/.test(query) && /JOIN analysis_cache/.test(query) &&
-        !/\b(users|analyses|rate_events|ai_usage|password_reset_tokens|email_change_requests|user_settings)\b/i.test(query));
-    check("SQL has no user, ip, email, search or query-text field", !/user|ip_|_ip|email|search|\bq\b|query_text/i.test(query));
-    check("SQL never returns url_key", finalSelect.length > 0 && !/url_key/.test(finalSelect));
-}
 /* ---------- reuse / rerun modes ---------- */
 async function runReuse() {
     const path = `/reuse-${Date.now()}`;
@@ -223,11 +158,10 @@ async function runRerun() {
 await new Promise((r) => mock.listen(PORT, r));
 console.log(`mode=${mode}`);
 try {
-    if (mode === "list") await runList();
-    else if (mode === "reuse") await runReuse();
+    if (mode === "reuse") await runReuse();
     else if (mode === "rerun") await runRerun();
     else {
-        console.log("Unknown mode. Use: list | reuse | rerun");
+        console.log("Unknown mode. Use: reuse | rerun");
         process.exitCode = 2;
     }
 } finally {

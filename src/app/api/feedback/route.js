@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { aiFlags, aiLimits } from "@/lib/aiConfig";
 import { getClientIp } from "@/lib/clientIp";
-import { hashKey, takeToken } from "@/database/accountDb";
+import { takeToken } from "@/database/accountDb";
+import { hashKey } from "@/lib/hashKey";
 import { getAnalysisById } from "@/database/db";
 import { insertFeedback } from "@/lib/db/findingFeedback";
 import { FINDING_CATEGORY_KEYS } from "@/lib/findingCategories";

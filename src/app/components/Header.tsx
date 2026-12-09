@@ -91,7 +91,6 @@ const content = {
         glossary: "Glossary", // NEW
         about: "About",
         tryIt: "Try it", // new header (NEW_HOME)
-        analyzedSites: "Analyzed websites", // new header, shown only when POPULAR_PAGE is on
         toggleTheme: "Toggle theme",
         language: "Language",
         openMenu: "Open menu",
@@ -105,7 +104,6 @@ const content = {
         glossary: "المصطلحات",
         about: "من نحن",
         tryIt: "جرّب الآن", // new header (NEW_HOME)
-        analyzedSites: "المواقع المحللة", // new header, shown only when POPULAR_PAGE is on
         toggleTheme: "تبديل المظهر",
         language: "اللغة",
         openMenu: "فتح القائمة",
@@ -124,8 +122,8 @@ const navItems = [
     { href: "/about", key: "about" },
 ] as const;
 
-/* New header (NEW_HOME): one menu, in this order. "Analyzed websites" is added only when POPULAR_PAGE is on. */
-type MenuKey = "tryIt" | "home" | "howItWorks" | "compare" | "glossary" | "about" | "analyzedSites";
+/* New header (NEW_HOME): one menu, in this order. */
+type MenuKey = "tryIt" | "home" | "howItWorks" | "compare" | "glossary" | "about";
 const newMenuItems: { href: string; key: MenuKey }[] = [
     { href: "/analyze", key: "tryIt" },
     { href: "/", key: "home" },
@@ -155,9 +153,9 @@ function useIsMobile(breakpoint = 768) {
 
 /* ---------- Component ---------- */
 
-// newHome and showPopular come from the server layout (NEW_HOME and POPULAR_PAGE flags, read per request).
+// newHome comes from the server layout (NEW_HOME flag, read per request).
 // Both default to false: the header is then exactly the current one.
-export default function Header({ newHome = false, showPopular = false }: { newHome?: boolean; showPopular?: boolean }) {
+export default function Header({ newHome = false }: { newHome?: boolean }) {
     const { theme, toggleTheme, lang, setLang, colors: themeColors } = useTheme();
     const pathname = usePathname();
 
@@ -169,11 +167,7 @@ export default function Header({ newHome = false, showPopular = false }: { newHo
     const compact = newHome || isMobile;
     const toggleRef = useRef<HTMLButtonElement>(null);
     const menuRef = useRef<HTMLDivElement>(null);
-    const menuEntries: readonly { href: string; key: MenuKey }[] = newHome
-        ? showPopular
-            ? [...newMenuItems, { href: "/popular", key: "analyzedSites" }]
-            : newMenuItems
-        : navItems;
+    const menuEntries: readonly { href: string; key: MenuKey }[] = newHome ? newMenuItems : navItems;
 
     // Logo state (keyboard focus opens the badge phrase)
     const [logoFocused, setLogoFocused] = useState(false);
