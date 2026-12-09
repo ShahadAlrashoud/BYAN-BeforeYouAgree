@@ -23,16 +23,20 @@ const content = {
                     { label: "Access codes:", text: "some features need an access code that we provide. If you enter one, your browser stores a cookie that proves the code was accepted. The cookie does not contain the code itself." }
                 ]
             },
-            {
-                title: "How we use your information",
-                body: [
-                    `To analyze the websites or policy text you submit and to show you the results.`,
-                    `To keep the service secure, prevent abuse, and apply our daily and per-minute usage limits.`,
-                    `To answer your messages sent through the contact form.`,
-                    `To review votes on findings and improve the accuracy of our analysis.`,
-                    `We do not sell your personal data, and we do not use it for advertising.`
-                ]
-            },
+         {
+    title: "How we use your information",
+    body: [
+        {
+            list: [
+                `To analyze the websites or policy text you submit and to show you the results.`,
+                `To keep the service secure, prevent abuse, and apply our daily and per-minute usage limits.`,
+                `To answer your messages sent through the contact form.`,
+                `To review votes on findings and improve the accuracy of our analysis.`,
+                `We do not sell your personal data, and we do not use it for advertising.`
+            ]
+        }
+    ]
+},
             {
                 title: "Legal basis",
                 body: [
@@ -71,7 +75,7 @@ const content = {
                             { label: "Analysis results:", text: "remain available until you ask us to delete them. We do not delete them automatically." },
                             { label: "Votes on findings:", text: "kept for as long as needed to review and improve the analysis." },
                             { label: "Usage-limit records (hashed IP addresses):", text: "kept for 2 days. Analysis event logs, which contain no personal data, are kept for 60 days." },
-                            { label: "Contact messages:", text: "kept for as long as needed to answer them and keep a record of the request." },
+                            { label: "Contact messages:", text: "Contact messages: kept until we respond, then deleted." },
                             { label: "Access-code cookies:", text: "expire after 30 days. Reviewer cookies expire after 8 hours." }
                         ]
                     }
@@ -95,7 +99,7 @@ const content = {
                 title: "Your rights",
                 body: [
                     `Under the PDPL you have the right to be informed about how your data is processed, to access your data, to request its correction, completion or update, to request its destruction when it is no longer needed, and to withdraw your consent.`,
-                    `To exercise these rights, email [contact@byan.website](mailto:contact@byan.website) with "Data request" in the subject. If you want a specific analysis deleted, include its results link. Because BYAN has no accounts, we may ask you for information to confirm that a request relates to you.`,
+                    `To exercise these rights, email [contact@byan.website](mailto:contact@byan.website) with "Data request" in the subject. If you want a specific analysis deleted, include its results link.`,
                     `If you believe your data has not been handled properly, please contact us first. You may also complain to the competent authority, the Saudi Data and Artificial Intelligence Authority (SDAIA).`
                 ]
             },
@@ -147,16 +151,20 @@ const content = {
                     { label: "رموز الوصول:", text: "بعض الميزات تحتاج إلى رمز وصول نوفره نحن. إذا أدخلته، يحفظ متصفحك ملف تعريف (Cookie) يثبت قبول الرمز، ولا يحتوي على الرمز نفسه." }
                 ]
             },
-            {
-                title: "كيف نستخدم معلوماتك",
-                body: [
-                    `لتحليل المواقع أو نص السياسات الذي تقدمه، ولعرض النتائج لك.`,
-                    `للحفاظ على أمان الخدمة ومنع إساءة الاستخدام وتطبيق حدودنا اليومية والدقيقة للاستخدام.`,
-                    `للرد على رسائلك المرسلة عبر نموذج التواصل.`,
-                    `لمراجعة التصويت على البنود وتحسين دقة التحليل.`,
-                    `نحن لا نبيع بياناتك الشخصية، ولا نستخدمها للإعلان.`
-                ]
-            },
+     {
+    title: "كيف نستخدم معلوماتك",
+    body: [
+        {
+            list: [
+                `لتحليل المواقع أو نص السياسات الذي تقدمه، ولعرض النتائج لك.`,
+                `للحفاظ على أمان الخدمة ومنع إساءة الاستخدام وتطبيق حدودنا اليومية والدقيقة للاستخدام.`,
+                `للرد على رسائلك المرسلة عبر نموذج التواصل.`,
+                `لمراجعة التصويت على البنود وتحسين دقة التحليل.`,
+                `نحن لا نبيع بياناتك الشخصية، ولا نستخدمها للإعلان.`
+            ]
+        }
+    ]
+},
             {
                 title: "الأساس النظامي",
                 body: [
@@ -195,7 +203,7 @@ const content = {
                             { label: "نتائج التحليل:", text: "تبقى متاحة حتى تطلب حذفها. ولا نحذفها تلقائيًا." },
                             { label: "التصويتات على البنود:", text: "تُحفظ للمدة اللازمة لمراجعة التحليل وتحسينه." },
                             { label: "سجلات حدود الاستخدام (عناوين بروتوكول الإنترنت المُجزّأة):", text: "تُحفظ لمدة يومين. وتُحفظ سجلات أحداث التحليل، التي لا تحتوي على بيانات شخصية، لمدة 60 يومًا." },
-                            { label: "رسائل التواصل:", text: "تُحفظ للمدة اللازمة للرد عليها وللاحتفاظ بسجل للطلب." },
+                            { label: "رسائل التواصل:", text: "رسائل التواصل: تُحفظ حتى الرد عليها، ثم تُحذف." },
                             { label: "ملفات تعريف رموز الوصول:", text: "تنتهي صلاحيتها بعد 30 يومًا. وملفات تعريف المراجعين تنتهي بعد 8 ساعات." }
                         ]
                     }
@@ -219,7 +227,7 @@ const content = {
                 title: "حقوقك",
                 body: [
                     `بموجب نظام حماية البيانات الشخصية، يحق لك العلم بكيفية معالجة بياناتك، والاطلاع عليها، وطلب تصحيحها أو استكمالها أو تحديثها، وطلب إتلافها عندما تنتفي الحاجة إليها، وسحب موافقتك.`,
-                    `لممارسة هذه الحقوق، راسلنا على [contact@byan.website](mailto:contact@byan.website) بعنوان "طلب بيانات". وإذا أردت حذف تحليل محدد، فأرفق رابط نتيجته. ولأن "بيان" لا يتطلب حسابات، قد نطلب منك معلومات للتأكد من أن الطلب يخصك.`,
+                    `لممارسة هذه الحقوق، راسلنا على [contact@byan.website](mailto:contact@byan.website) بعنوان "طلب بيانات". وإذا أردت حذف تحليل محدد، فأرفق رابط نتيجته.`,
                     `إذا رأيت أن بياناتك لم تُعالج على الوجه الصحيح، فيرجى التواصل معنا أولًا. ويمكنك أيضًا تقديم شكوى إلى الجهة المختصة، وهي الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا).`
                 ]
             },

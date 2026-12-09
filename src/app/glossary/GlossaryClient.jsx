@@ -3,8 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "@/app/components/LocalizedLink";
 import { useTheme } from "../providers";
-import { GLOSSARY, AR_PENDING_TAG, localized } from "@/data/glossary";
-
+import { GLOSSARY, localized } from "@/data/glossary";
 const ui = {
   en: {
     title: "Fine Print Dictionary",
@@ -300,10 +299,7 @@ const css = `
   font-weight: 600;
   line-height: 1.6;
 }
-.gl-tag--pending {
-  background: transparent;
-  border: 1px dashed var(--gl-accent);
-}
+
 .gl-def { margin: 0; line-height: 1.65; }
 
 /* Meta panel */
@@ -376,7 +372,6 @@ export default function GlossaryClient() {
         return {
           id: x.id,
           pdpl: x.pdpl,
-          pending: x.pending,
           lang: l,
           ...localized(x, l),
         };
@@ -487,11 +482,7 @@ export default function GlossaryClient() {
                       <h3 className="gl-term">
                         <Link href={`/glossary/${x.id}`}>{x.term}</Link>
                       </h3>
-                      {x.pending && (
-                        <span className="gl-tag gl-tag--pending">
-                          {AR_PENDING_TAG}
-                        </span>
-                      )}
+                  
                       {x.pdpl && (
                         <span className="gl-tag" title={t.legend}>
                           {t.pdpl}

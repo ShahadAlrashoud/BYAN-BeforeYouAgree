@@ -491,10 +491,8 @@ export const bySlug = (id) => GLOSSARY.find((x) => x.id === id);
 
 // The text to SHOW for an entry in language l.
 // All entries now have approved Arabic translations.
-export const AR_PENDING_TAG = "AR pending";
 
 
 export const localized = (x, l) => {
-    if (l === "ar" && x.arPending) return { ...x.en, pending: true, lang: "en" };
-    return { ...x[l], pending: false, lang: l };
+    return { ...x[l], lang: l };
 };

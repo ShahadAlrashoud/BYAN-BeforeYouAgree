@@ -15,22 +15,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const term = bySlug(slug);
   if (!term) return {};
   const lang = await getRequestLang();
-
-  // Unreviewed Arabic is never published: a pending entry shows its English text in the
-  // Arabic view, so the Arabic URL of that entry is kept out of the index (noindex) and its
-  // canonical points at the English page. English <-> Arabic hreflang is only added for
-  // entries whose Arabic has been approved.
-  const arabicReady = !("arPending" in term && term.arPending);
   const view = localized(term, lang);
-  const title = lang === "ar" && arabicReady ? `${term.ar.term} | بيان` : `${term.en.term} | BYAN`;
+  const title = lang === "ar" ? `${term.ar.term} | بيان` : `${term.en.term} | BYAN`;
 
   return buildMetadata({
     title,
     description: view.def,
     path: `/glossary/${slug}`,
     lang,
-    hasArabic: arabicReady,
-    noindex: lang === "ar" && !arabicReady,
+    hasArabic: true,
+    noindex: false,
   });
 }
 

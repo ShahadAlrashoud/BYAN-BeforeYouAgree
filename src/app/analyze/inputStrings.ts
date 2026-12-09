@@ -1,5 +1,5 @@
 // Visible strings for the /analyze input page (NEW_HOME). English (en) and Arabic (ar).
-// [AR review pending] every Arabic string in this file must be approved by a native speaker.
+ every Arabic string in this file must be approved by a native speaker.
 export const inputStrings = {
     en: {
         title: "Analyze a policy",
@@ -23,7 +23,7 @@ export const inputStrings = {
         accessRequired: "The full analysis needs an access code. Choose Full analysis on the input page and enter the code.",
     },
     ar: {
-        // [AR review pending]
+        
         title: "حلّل سياسة",
         intro: "اختر طريقة تزويد بيان بالسياسة. يمكن لكل زائر إجراء تحليل جديد واحد في اليوم.",
         tabUrl: "رابط",

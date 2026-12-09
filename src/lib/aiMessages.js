@@ -25,7 +25,7 @@ const MESSAGES = {
     // Daily allowance (DAILY_ALLOWANCE): one real analysis per visitor per day
     daily_allowance: {
         en: "You have used today's analysis. You can still open results that were analyzed before, or try again tomorrow.",
-        ar: "لقد استخدمت تحليل اليوم. ما زال بإمكانك فتح النتائج التي حُللت سابقًا، أو المحاولة غدًا.", // [AR review pending]
+        ar: "لقد استخدمت تحليل اليوم. ما زال بإمكانك فتح النتائج التي حُللت سابقًا، أو المحاولة غدًا.",
     },
     // Translate: per-IP limit
     translate_ip: {
