@@ -252,7 +252,6 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                                 placeholder={t.urlPlaceholder}
                                 style={field}
                             />
-                            <span style={{ fontSize: "0.8rem", color: body }}>{t.urlHelp}</span>
                         </form>
                     )}
 
@@ -312,9 +311,6 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                         <StepTitle n={3} colors={colors}>
                             {steps.start}
                         </StepTitle>
-                        <p style={{ margin: "0 0 14px", fontSize: "0.9rem", color: body }}>
-                            {t.tierNames[tier]} · {tab === "url" ? t.tabUrl : t.tabText}
-                        </p>
                         <button
                             type="submit"
                             form={tab === "url" ? "analyze-url-form" : "analyze-text-form"}
