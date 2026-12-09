@@ -9,6 +9,7 @@ const ui = {
     title: "Fine Print Dictionary",
     intro: "The terms you'll meet in Terms of Service and Privacy Policies, explained in plain language.",
     legend: "PDPL: Saudi Personal Data Protection Law",
+    pdplUrl: "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf",
     filterLabel: "Filter terms",
     filterAll: "All",
     filterPdpl: "PDPL only",
@@ -23,6 +24,7 @@ const ui = {
     title: "قاموس الحروف الصغيرة",
     intro: "مصطلحات ستقابلها في شروط الخدمة وسياسات الخصوصية، مشروحة بلغة بسيطة.",
     legend: "نظام حماية البيانات الشخصية (PDPL)",
+    pdplUrl: "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf",
     filterLabel: "تصفية المصطلحات",
     filterAll: "الكل",
     filterPdpl: "نظام حماية البيانات فقط",
@@ -396,7 +398,11 @@ export default function GlossaryClient() {
       <header className="gl-header">
         <h1 className="gl-title">{t.title}</h1>
         <p className="gl-intro">{t.intro}</p>
-        <p className="gl-legend">{t.legend}</p>
+          <p className="gl-legend">
+          <a href={t.pdplUrl} target="_blank" rel="noopener noreferrer">
+            {t.legend} ↗
+          </a>
+        </p>
       </header>
 
       <div className="gl-toolbar">

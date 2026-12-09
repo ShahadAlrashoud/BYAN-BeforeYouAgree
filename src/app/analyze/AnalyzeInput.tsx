@@ -15,7 +15,7 @@ import { inputStrings } from "./inputStrings";
 
 type Tab = "url" | "files" | "text";
 
- step labels for this page.
+// Step labels for this page.
 const stepLabels = {
     en: { type: "Analysis type", source: "Policy source" },
     ar: { type: "نوع التحليل", source: "مصدر السياسة" },

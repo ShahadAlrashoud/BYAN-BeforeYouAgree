@@ -70,21 +70,34 @@ function AnalysisFailedBlock({
           ];
 
     return (
-        <div
+           <div
             style={{
                 marginBottom: 22,
                 padding: 20,
                 borderRadius: 12,
-                border: `1px solid ${colors.border}`,
-                background: colors.accentSoft,
+                border: "1px solid #f59e0b",
+                borderInlineStart: "4px solid #f59e0b",
+                background: "rgba(245, 158, 11, 0.14)",
                 color: colors.text,
                 lineHeight: 1.8,
                 textAlign: isAr ? "right" : "left"
             }}
         >
-            <h2 style={{ margin: "0 0 6px", fontSize: "1.2rem", fontWeight: 800, color: colors.heading }}>
+                     <h2
+                style={{
+                    margin: "0 0 6px",
+                    fontSize: "1.2rem",
+                    fontWeight: 800,
+                    color: colors.heading,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8
+                }}
+            >
+                <span aria-hidden="true" style={{ color: "#d97706", fontSize: "1.3rem" }}>⚠</span>
                 {isAr ? "تعذّر إكمال التحليل" : "Unable to Complete Analysis"}
             </h2>
+
             <p style={{ margin: "0 0 10px" }}>
                 {isAr ? "لم نتمكن من إكمال تحليل هذا الموقع." : "We couldn't complete the analysis of this website."}
             </p>

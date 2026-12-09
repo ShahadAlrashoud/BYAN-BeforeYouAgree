@@ -33,12 +33,25 @@ export default function LegalLayout({ content }: { content: Record<"en" | "ar", 
         line: isDark ? "#1e293b" : "#e2e8f0"
     };
 
+    // Turns [text](url) into a link; any other text is shown as it is
+    const renderText = (text: string) =>
+        text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+            const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+            return match ? (
+                <a key={i} href={match[2]} style={{ color: ACCENT, fontWeight: 600, textDecoration: "none" }}>
+                    {match[1]}
+                </a>
+            ) : (
+                <span key={i}>{part}</span>
+            );
+        });
+
     const renderItem = (item: LegalItem) =>
         typeof item === "string" ? (
-            item
+            renderText(item)
         ) : (
             <>
-                <strong style={{ color: colors.heading, fontWeight: 700 }}>{item.label}</strong> {item.text}
+                <strong style={{ color: colors.heading, fontWeight: 700 }}>{item.label}</strong> {renderText(item.text)}
             </>
         );
 

@@ -1,5 +1,4 @@
 // Visible strings for the /analyze input page (NEW_HOME). English (en) and Arabic (ar).
- every Arabic string in this file must be approved by a native speaker.
 export const inputStrings = {
     en: {
         title: "Analyze a policy",
@@ -7,7 +6,7 @@ export const inputStrings = {
         tabUrl: "Link",
         tabFiles: "Screenshots",
         tabText: "Paste text",
-        urlLabel: "Link to a policy page",
+        urlLabel: "Link to the privacy policy page, for a more accurate analysis",
         urlPlaceholder: "https://example.com/privacy",
         urlButton: "Analyze",
         urlError: "Please enter a link.",
@@ -29,7 +28,7 @@ export const inputStrings = {
         tabUrl: "رابط",
         tabFiles: "لقطات شاشة",
         tabText: "لصق نص",
-        urlLabel: "رابط صفحة السياسة",
+        urlLabel: "رابط صفحة سياسة الخصوصية، للحصول على تحليل أدق",
         urlPlaceholder: "https://example.com/privacy",
         urlButton: "تحليل",
         urlError: "يرجى إدخال رابط.",

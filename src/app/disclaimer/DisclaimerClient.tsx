@@ -352,8 +352,8 @@ export default function DisclaimerPage() {
 
                 <div className="disc-list">
                     {t.sections.map((s, i) => (
-                        <section key={s.title} className={s.link ? "disc-card disc-card--highlight" : "disc-card"}>
-                            <span className="disc-num" aria-hidden="true">
+<section key={s.title} className="disc-card">
+                                <span className="disc-num" aria-hidden="true">
                                 {num(i + 1)}
                             </span>
                             <div className="disc-body">
