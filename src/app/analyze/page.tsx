@@ -115,11 +115,7 @@ function AnalysisFailedBlock({
                     ? "تعذّر التحليل لا يعني أن الموقع آمن أو غير آمن، وإنما يعني أن النظام لم يتمكن من الحصول على معلومات كافية لإكمال الفحص."
                     : "A failed analysis does not mean the website is safe or unsafe. It means the system could not obtain enough information to complete the check."}
             </p>
-            <p style={{ margin: 0, fontWeight: 700, color: colors.heading }}>
-                {isAr
-                    ? "لم يكتمل التحليل. لا يتم تقديم أي تصنيف للمخاطر."
-                    : "Analysis could not be completed. No risk classification is provided."}
-            </p>
+        
         </div>
     );
 }
