@@ -104,8 +104,8 @@ const content = {
         compare: "مقارنة",
         glossary: "المصطلحات",
         about: "من نحن",
-        tryIt: "جرّب الآن",  new header (NEW_HOME)
-        analyzedSites: "المواقع المحللة",  new header, shown only when POPULAR_PAGE is on
+        tryIt: "جرّب الآن", // new header (NEW_HOME)
+        analyzedSites: "المواقع المحللة", // new header, shown only when POPULAR_PAGE is on
         toggleTheme: "تبديل المظهر",
         language: "اللغة",
         openMenu: "فتح القائمة",
