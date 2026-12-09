@@ -155,7 +155,7 @@ const content: Record<"en" | "ar", Content> = {
       "BYAN uses AI to summarize policy text and flag possible privacy-related findings. Use the output to decide where to look, not as a replacement for reading the terms or seeking qualified advice.",
     riskLevels: [
       {
-        label: "Low",
+        label: "Low Risk",
         text: "No significant concerns were flagged in the analyzed text. This does not mean the policy is free of privacy concerns or compliant with applicable law.",
       },
       { label: "Moderate Risk", text: "Some findings deserve closer examination." },

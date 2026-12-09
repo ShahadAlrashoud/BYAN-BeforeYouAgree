@@ -75,7 +75,7 @@ const content = {
                             { label: "Analysis results:", text: "remain available until you ask us to delete them. We do not delete them automatically." },
                             { label: "Votes on findings:", text: "kept for as long as needed to review and improve the analysis." },
                             { label: "Usage-limit records (hashed IP addresses):", text: "kept for 2 days. Analysis event logs, which contain no personal data, are kept for 60 days." },
-                            { label: "Contact messages:", text: "Contact messages: kept until we respond, then deleted." },
+                            { label: "Contact messages:", text: "Contact messages are kept until we respond, then deleted." },
                             { label: "Access-code cookies:", text: "expire after 30 days. Reviewer cookies expire after 8 hours." }
                         ]
                     }

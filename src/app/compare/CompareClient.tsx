@@ -42,7 +42,7 @@ const translations = {
     noSummary: "No summary is available.",
     noClauses: "No clause details were returned.",
     risk: "Risk",
-    low: "Low",
+    low: "Low Risk",
     medium: "Moderate Risk",
     high: "High Risk",
     enterBoth: "Please enter both website URLs.",
