@@ -10,17 +10,20 @@ type Lang = "en" | "ar";
 const TEXT = {
     en: {
         ariaLabel: "Choose an analysis type",
-        free: "Free analysis",
-        freeNote: "Reads the first 12,000 characters of the policy.",
+        free: "Quick scan",
+        freeNote: "The key points from the start of the policy, in about a minute.",
         freeBadge: "Open to everyone",
-        custom: "Custom model",
+        freeBenefits: ["Key points at a glance", "Covers up to 12,000 characters"],
+        custom: "Smart scan",
         customNote: "Our own trained model sorts each clause; OpenAI writes the summary and explanations.",
         customBadge: "Open to everyone",
         customLink: "How the custom model works",
-        full: "Full analysis",
-        fullNote: "Everything in the policy, checked clause by clause.",
+        customBenefits: ["Clause-by-clause sorting", "Plain-language explanations"],
+        full: "Complete review",
+        fullNote: "Every clause checked against the original text, nothing skipped.",
         premium: "Premium",
-        benefits: ["Reads the whole policy", "No 12,000-character limit"],
+        recommended: "Most thorough",
+        benefits: ["Reads the whole policy", "Every clause checked", "No 12,000-character limit"],
         codeHint: "Have a discount code? Select this option to enter it.",
         codeLabel: "Discount code",
         codePlaceholder: "Enter your code",
@@ -32,17 +35,20 @@ const TEXT = {
     },
     ar: {
         ariaLabel: "اختر نوع التحليل",
-        free: "تحليل مجاني",
-        freeNote: "يقرأ أول 12,000 حرف من السياسة.",
+        free: "مسح سريع",
+        freeNote: "أهم النقاط من بداية السياسة، خلال دقيقة تقريبًا.",
         freeBadge: "متاح للجميع",
-        custom: "النموذج المخصص",
+        freeBenefits: ["أهم النقاط في لمحة", "يغطي حتى 12,000 حرف"],
+        custom: "مسح ذكي",
         customNote: "نموذجنا المدرَّب يصنّف كل بند، ويكتب OpenAI الملخص والشرح.",
         customBadge: "متاح للجميع",
         customLink: "كيف يعمل النموذج المخصص",
-        full: "التحليل الكامل",
-        fullNote: "كل ما في السياسة، مع فحص كل بند.",
+        customBenefits: ["تصنيف كل بند على حدة", "شرح بلغة بسيطة"],
+        full: "المراجعة الكاملة",
+        fullNote: "كل بند مُراجَع مقابل النص الأصلي، دون أن يُفوَّت شيء.",
         premium: "مميز",
-        benefits: ["يقرأ السياسة كاملة", "بدون حد 12,000 حرف"],
+        recommended: "الأشمل",
+        benefits: ["يقرأ السياسة كاملة", "يفحص كل بند", "بدون حد 12,000 حرف"],
         codeHint: "لديك رمز خصم؟ اختر هذا الخيار لإدخاله.",
         codeLabel: "رمز الخصم",
         codePlaceholder: "أدخل الرمز",
@@ -226,6 +232,29 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
 
     const okBadge = badgeStyle(colors.low, "rgba(33,134,83,0.12)");
 
+    const iconStyle: CSSProperties = {
+        width: 36,
+        height: 36,
+        borderRadius: 10,
+        flexShrink: 0,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontSize: "1.1rem",
+        background: colors.accentSoft,
+    };
+
+    const benefitList = (items: readonly string[]) => (
+        <span style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: "0.85rem" }}>
+            {items.map((b) => (
+                <span key={b} style={{ color: colors.heading }}>
+                    <span style={{ color: colors.low, fontWeight: 700 }}>✓ </span>
+                    {b}
+                </span>
+            ))}
+        </span>
+    );
+
     return (
         <div
             role="radiogroup"
@@ -242,12 +271,14 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
                 {...pick(selectFree)}
             >
                 {dot(freeActive)}
+                <span aria-hidden="true" style={iconStyle}>⚡</span>
                 <span style={bodyStyle}>
                     <span style={titleRow}>
                         <span style={titleStyle}>{t.free}</span>
                         <span style={okBadge}>{t.freeBadge}</span>
                     </span>
                     <span style={noteStyle}>{t.freeNote}</span>
+                    {benefitList(t.freeBenefits)}
                 </span>
             </div>
 
@@ -260,12 +291,14 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
                 {...pick(selectCustom)}
             >
                 {dot(customActive)}
+                <span aria-hidden="true" style={iconStyle}>🧠</span>
                 <span style={bodyStyle}>
                     <span style={titleRow}>
                         <span style={titleStyle}>{t.custom}</span>
                         <span style={okBadge}>{t.customBadge}</span>
                     </span>
                     <span style={noteStyle}>{t.customNote}</span>
+                    {benefitList(t.customBenefits)}
                     <Link
                         href="/custom-model"
                         onClick={(e) => e.stopPropagation()}
@@ -285,6 +318,7 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
                 {...pick(selectFull)}
             >
                 {dot(fullActive)}
+                <span aria-hidden="true" style={iconStyle}>🛡️</span>
                 <span style={bodyStyle}>
                     <span style={titleRow}>
                         <span style={titleStyle}>{t.full}</span>
@@ -292,16 +326,12 @@ export default function AnalysisTierPicker({ lang: langProp, tier, onTierChange 
                             <span style={badgeStyle(colors.accentText, colors.accentSoft)}>{t.premium}</span>
                         )}
                         {unlocked && <span style={okBadge}>{t.unlockedBadge}</span>}
+                        {!unlocked && (
+                            <span style={badgeStyle("#ffffff", colors.accent)}>{t.recommended}</span>
+                        )}
                     </span>
                     <span style={noteStyle}>{t.fullNote}</span>
-                    <span style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: "0.85rem" }}>
-                        {t.benefits.map((b) => (
-                            <span key={b} style={{ color: colors.heading }}>
-                                <span style={{ color: colors.low, fontWeight: 700 }}>✓ </span>
-                                {b}
-                            </span>
-                        ))}
-                    </span>
+                    {benefitList(t.benefits)}
 
                     {!unlocked && !pending && (
                         <span style={{ fontSize: "0.8rem", color: colors.muted }}>{t.codeHint}</span>

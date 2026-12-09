@@ -17,8 +17,8 @@ type Tab = "url" | "files" | "text";
 
 // Step labels for this page.
 const stepLabels = {
-    en: { type: "Analysis type", source: "Policy source" },
-    ar: { type: "نوع التحليل", source: "مصدر السياسة" },
+    en: { type: "Analysis type", source: "Policy source", start: "Start the analysis" },
+    ar: { type: "نوع التحليل", source: "مصدر السياسة", start: "ابدأ التحليل" },
 } as const;
 
 type Colors = ReturnType<typeof useTheme>["colors"];
@@ -66,6 +66,9 @@ export default function AnalyzeInput() {
 
     const heading = isDark ? "#f1f1f1" : "#1e293b";
     const body = isDark ? "#94a3b8" : "#64748b";
+
+    // Step 3 is enabled once the active source has what it needs.
+    const ctaReady = tab === "url" ? url.trim().length > 0 : text.trim().length >= 50;
 
     function submitUrl(e: FormEvent) {
         e.preventDefault();
@@ -234,7 +237,7 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                     </div>
 
                     {tab === "url" && (
-                        <form onSubmit={submitUrl} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                        <form id="analyze-url-form" onSubmit={submitUrl} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                             <label htmlFor="analyze-url" style={{ fontWeight: 600, fontSize: "0.9rem" }}>
                                 {t.urlLabel}
                             </label>
@@ -249,16 +252,14 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                                 placeholder={t.urlPlaceholder}
                                 style={field}
                             />
-                            <button type="submit" disabled={!url.trim()} style={{ ...primary, opacity: url.trim() ? 1 : 0.5 }}>
-                                {t.urlButton}
-                            </button>
+                            <span style={{ fontSize: "0.8rem", color: body }}>{t.urlHelp}</span>
                         </form>
                     )}
 
                     {tab === "files" && <ImageAnalyzer showIntro={false} tier={tier} />}
 
                     {tab === "text" && (
-                        <form onSubmit={submitText} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                        <form id="analyze-text-form" onSubmit={submitText} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                             <label htmlFor="analyze-text" style={{ fontWeight: 600, fontSize: "0.9rem" }}>
                                 {t.textLabel}
                             </label>
@@ -279,9 +280,6 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                             >
                                 {text.trim().length} / 50
                             </span>
-                            <button type="submit" disabled={busy} style={primary}>
-                                {busy ? t.working : t.textButton}
-                            </button>
                         </form>
                     )}
 
@@ -307,6 +305,36 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                         </div>
                     )}
                 </section>
+
+                {/* Step 3: call to action. Submits the form for the active source via its id. */}
+                {tab !== "files" && (
+                    <section style={{ ...panel, marginTop: 20 }}>
+                        <StepTitle n={3} colors={colors}>
+                            {steps.start}
+                        </StepTitle>
+                        <p style={{ margin: "0 0 14px", fontSize: "0.9rem", color: body }}>
+                            {t.tierNames[tier]} · {tab === "url" ? t.tabUrl : t.tabText}
+                        </p>
+                        <button
+                            type="submit"
+                            form={tab === "url" ? "analyze-url-form" : "analyze-text-form"}
+                            disabled={!ctaReady || busy}
+                            style={{
+                                ...primary,
+                                padding: "16px 26px",
+                                fontSize: "1.05rem",
+                                cursor: !ctaReady ? "not-allowed" : busy ? "wait" : "pointer",
+                                opacity: ctaReady && !busy ? 1 : 0.5,
+                                boxShadow: ctaReady ? `0 0 0 6px ${colors.accentSoft}` : "none",
+                            }}
+                        >
+                            {busy ? t.working : t.ctaButton}
+                        </button>
+                        <p style={{ margin: "12px 0 0", textAlign: "center", fontSize: "0.8rem", color: body }}>
+                            {ctaReady ? t.ctaTrust : tab === "url" ? t.ctaNeedUrl : t.ctaNeedText}
+                        </p>
+                    </section>
+                )}
 
                 <p style={{ margin: "28px 0 0", textAlign: "center", fontSize: "0.9rem" }}>
                     <Link href="/privacy" style={{ color: colors.accentText, fontWeight: 700, textDecoration: "none" }}>
