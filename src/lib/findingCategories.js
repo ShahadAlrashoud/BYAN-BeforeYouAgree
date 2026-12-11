@@ -17,6 +17,10 @@ export const FINDING_CATEGORIES = [
     { key: "international_transfers", en: "International Data Transfers", ar: "نقل البيانات إلى دول أخرى" },
     { key: "user_rights_limitation", en: "User Rights Limitation", ar: "تقييد حقوق المستخدم" },
     { key: "policy_changes", en: "Changes Without Notice", ar: "تغيير الشروط دون إشعار" },
+    { key: "user_choice_control", en: "User Choice and Control", ar: "خيارات المستخدم والتحكم" },
+    { key: "data_access_deletion", en: "Data Access and Deletion", ar: "الوصول إلى البيانات وحذفها" },
+    { key: "data_security", en: "Data Security", ar: "أمان البيانات" },
+    { key: "breach_notification", en: "Breach Notification", ar: "إشعار بتسرب البيانات" },
     { key: "other", en: "Other", ar: "أخرى" },
 ];
 
