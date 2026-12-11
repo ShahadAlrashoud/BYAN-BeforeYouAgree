@@ -7,16 +7,16 @@ const content = {
     en: {
         eyebrow: "How It Works",
         title: "From a link to a clear answer",
-        subtitle: "Paste a website address. BYAN finds the fine print, reads it, and tells you what matters in plain language.",
+        subtitle: "Paste the link to a privacy policy or terms page. BYAN reads the fine print and tells you what matters in plain language.",
         stepsTitle: "The process",
         steps: [
             {
-                title: "Enter a URL",
-                text: "Paste any website's address. You don't need to find the policy page yourself. The homepage is enough."
+                title: "Enter the policy page URL",
+                text: "Paste the link to the site's Privacy Policy or Terms of Service page for a more accurate analysis."
             },
             {
                 title: "We find the policy",
-                text: "BYAN scans the site for links to its Terms of Service or Privacy Policy. If none are found, it checks common pages such as /privacy, /terms, and /legal."
+                text: "If you paste a homepage instead, BYAN scans the site for links to its Terms of Service or Privacy Policy. If none are found, it checks common pages such as /privacy, /terms, and /legal."
             },
             {
                 title: "We read the fine print",
@@ -57,16 +57,16 @@ const content = {
     ar: {
         eyebrow: "كيف يعمل",
         title: "من رابط إلى إجابة واضحة",
-        subtitle: "الصق عنوان أي موقع، وسيعثر بيان على التفاصيل الدقيقة، ويقرأها، ويخبرك بما يهمك بلغة بسيطة.",
+        subtitle: "الصق رابط صفحة سياسة الخصوصية أو شروط الخدمة، وسيقرأ بيان التفاصيل الدقيقة ويخبرك بما يهمك بلغة بسيطة.",
         stepsTitle: "الخطوات",
         steps: [
             {
-                title: "أدخل الرابط",
-                text: "الصق عنوان أي موقع. لا تحتاج إلى البحث عن صفحة السياسة بنفسك، فالصفحة الرئيسية تكفي."
+                title: "أدخل رابط صفحة السياسة",
+                text: "الصق رابط صفحة سياسة الخصوصية أو شروط الخدمة للحصول على تحليل أدق."
             },
             {
                 title: "نعثر على السياسة",
-                text: "يبحث بيان في الموقع عن روابط شروط الخدمة أو سياسة الخصوصية. وإذا لم يجدها، يتحقق من الصفحات الشائعة مثل ‎/privacy‎ و‎/terms‎ و‎/legal‎."
+                text: "إذا لصقت رابط الصفحة الرئيسية بدلًا من ذلك، يبحث بيان في الموقع عن روابط شروط الخدمة أو سياسة الخصوصية. وإذا لم يجدها، يتحقق من الصفحات الشائعة مثل ‎/privacy‎ و‎/terms‎ و‎/legal‎."
             },
             {
                 title: "نقرأ التفاصيل الدقيقة",

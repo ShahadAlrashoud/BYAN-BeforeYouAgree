@@ -127,7 +127,7 @@ const content: Record<"en" | "ar", Content> = {
 
         howTitle: "How It Works",
         steps: [
-            { title: "Enter a URL", text: "Paste any website's address." },
+            { title: "Enter a URL", text: "Paste the link to a Privacy Policy or Terms of Service page for a more accurate analysis." },
             { title: "We read the fine print", text: "BYAN finds and analyzes the Terms and Privacy Policy in Arabic or English." },
             { title: "Get your risk score", text: "A clear 0–100 score with a plain-language summary." },
         ],
@@ -180,7 +180,7 @@ const content: Record<"en" | "ar", Content> = {
 
         howTitle: "كيف يعمل",
         steps: [
-            { title: "أدخل الرابط", text: "الصق عنوان أي موقع." },
+            { title: "أدخل الرابط", text: "الصق رابط صفحة سياسة الخصوصية أو شروط الخدمة للحصول على تحليل أدق." },
             { title: "نقرأ التفاصيل الدقيقة", text: "يعثر بيان على شروط الخدمة وسياسة الخصوصية ويحللها بالعربية أو الإنجليزية." },
             { title: "احصل على درجة المخاطر", text: "درجة واضحة من 0 إلى 100 مع ملخص بلغة بسيطة." },
         ],
