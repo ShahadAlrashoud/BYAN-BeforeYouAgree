@@ -70,8 +70,8 @@ function usePalette() {
     const isDark = theme === "dark";
     return {
         isDark,
-        pageBg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "#f7f3ea",
-        altBg: isDark ? "#0f172a" : "#efe9dc",
+        pageBg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "#ffffff",
+        altBg: isDark ? "#0f172a" : "#f8fafc",
         heading: isDark ? "#f1f1f1" : "#1e293b",
         body: isDark ? "#94a3b8" : "#64748b",
         text: isDark ? "#cbd5e1" : "#334155",
@@ -79,7 +79,7 @@ function usePalette() {
         line: isDark ? "#1e293b" : "#e2e8f0",
         track: isDark ? "#1e293b" : "#e5e7eb",
         shadow: isDark ? "0 10px 30px rgba(0,0,0,0.35)" : "0 10px 30px rgba(15,23,42,0.08)",
-        card: isDark ? tc.card : "#fffdf8",
+        card: tc.card,
         border: tc.border,
         input: tc.input,
         inputText: tc.heading,
@@ -334,112 +334,9 @@ function FindingFeedback({ analysisId, clauseIndex, isArabic }) {
     );
 }
 
-/* ---------- Source text (jump-to + highlights) ---------- */
-
-const SERIF = 'Georgia, "Noto Naskh Arabic", serif';
-
-// Finds where each finding's quote sits in the source: exact match first, then ignoring case.
-// Overlapping matches are dropped so highlights never nest.
-function locateQuotes(text, clauses) {
-    const lower = text.toLowerCase();
-    const hits = [];
-    clauses.forEach((c, i) => {
-        const quote = (c.evidence || c.evidenceQuote || "").trim();
-        if (!quote) return;
-        let at = text.indexOf(quote);
-        if (at < 0) at = lower.indexOf(quote.toLowerCase());
-        if (at < 0) return;
-        hits.push({ index: i, start: at, end: at + quote.length });
-    });
-    hits.sort((a, b) => a.start - b.start);
-    const out = [];
-    let last = -1;
-    for (const h of hits) {
-        if (h.start >= last) {
-            out.push(h);
-            last = h.end;
-        }
-    }
-    return out;
-}
-
-function SourcePane({ text, clauses, activeIndex, onSelect, isArabic, p, reduced }) {
-    const hits = locateQuotes(text, clauses);
-    const parts = [];
-    let pos = 0;
-    for (const h of hits) {
-        if (h.start > pos) parts.push(<span key={`t${pos}`}>{text.slice(pos, h.start)}</span>);
-        const isActive = h.index === activeIndex;
-        parts.push(
-            <mark
-                key={`m${h.index}`}
-                id={`src-${h.index}`}
-                role="button"
-                tabIndex={0}
-                onClick={() => onSelect(h.index)}
-                onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        onSelect(h.index);
-                    }
-                }}
-                style={{
-                    background: isActive
-                        ? (p.isDark ? "rgba(234,179,8,0.6)" : "rgba(250,204,21,0.8)")
-                        : (p.isDark ? "rgba(234,179,8,0.25)" : "rgba(250,204,21,0.35)"),
-                    color: "inherit",
-                    borderRadius: 3,
-                    padding: "0 2px",
-                    cursor: "pointer",
-                    transition: "background 0.2s ease"
-                }}
-            >
-                {text.slice(h.start, h.end)}
-            </mark>
-        );
-        pos = h.end;
-    }
-    if (pos < text.length) parts.push(<span key="tail">{text.slice(pos)}</span>);
-
-    // Clicking a finding scrolls the source to its quote
-    useEffect(() => {
-        if (activeIndex == null) return;
-        const el = document.getElementById(`src-${activeIndex}`);
-        el?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-    }, [activeIndex, reduced]);
-
-    return (
-        <section
-            aria-label={isArabic ? "نص السياسة" : "Policy text"}
-            style={{
-                background: p.isDark ? "#0f1625" : "#f3ecdb",
-                ...borders(p.border),
-                borderRadius: 14,
-                padding: "18px 20px",
-                maxHeight: 620,
-                overflowY: "auto"
-            }}
-        >
-            <div
-                dir="auto"
-                style={{
-                    fontFamily: SERIF,
-                    color: p.text,
-                    lineHeight: 1.9,
-                    fontSize: "0.95rem",
-                    whiteSpace: "pre-wrap",
-                    textAlign: isArabic ? "right" : "left"
-                }}
-            >
-                {parts}
-            </div>
-        </section>
-    );
-}
-
 /* ---------- Finding card ---------- */
 
-function FindingCard({ finding, isArabic, index, analysisId, active = false, onActivate }) {
+function FindingCard({ finding, isArabic, index, analysisId }) {
     const p = usePalette();
     const { findingFeedback } = useFlags();
     const severity =
@@ -463,9 +360,7 @@ function FindingCard({ finding, isArabic, index, analysisId, active = false, onA
 
     return (
         <div
-            id={`finding-${index}`}
             className="byan-fade"
-            onClick={() => onActivate?.(index)}
             style={{
                 borderTop: `1px solid ${p.border}`,
                 borderBottom: `1px solid ${p.border}`,
@@ -475,7 +370,6 @@ function FindingCard({ finding, isArabic, index, analysisId, active = false, onA
                 padding: "16px 18px",
                 marginBottom: 16,
                 background: p.card,
-                boxShadow: active ? `0 0 0 2px ${p.accent}` : "none",
                 animationDelay: `${Math.min(index, 8) * 60}ms`
             }}
         >
@@ -1053,8 +947,6 @@ function ResultsContent() {
     const id = searchParams.get("id");
     const compareId = searchParams.get("compare");
     const [result, setResult] = useState(null);
-    const [activeClause, setActiveClause] = useState(null);
-    const reduced = usePrefersReducedMotion();
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
     const p = usePalette();
@@ -1528,8 +1420,6 @@ function ResultsContent() {
             <style>{`
                 @keyframes byanFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
                 .byan-fade { animation: byanFadeUp 0.45s ease-out both; }
-                .byan-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-                @media (max-width: 768px) { .byan-split { grid-template-columns: 1fr; } }
                 @media (prefers-reduced-motion: reduce) {
                     .byan-fade { animation: none !important; }
                 }
@@ -2011,11 +1901,6 @@ function ResultsContent() {
                                             </p>
                                         )}
 
-                                        <div className={result?.sourceText ? "byan-split" : undefined}>
-                                        {result?.sourceText && (
-                                            <SourcePane text={result.sourceText} clauses={activeClauses} activeIndex={activeClause} onSelect={(i) => { setActiveClause(i); document.getElementById(`finding-${i}`)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); }} isArabic={isArabic} p={p} reduced={reduced} />
-                                        )}
-                                        <div>
                                         {activeClauses.length === 0 ? (
                                             <p style={{ color: p.body }}>
                                                 {isArabic
@@ -2024,11 +1909,9 @@ function ResultsContent() {
                                             </p>
                                         ) : (
                                             activeClauses.map((c, idx) => (
-                                                <FindingCard key={idx} index={idx} finding={c} isArabic={isArabic} analysisId={result?.id} active={activeClause === idx} onActivate={setActiveClause} />
+                                                <FindingCard key={idx} index={idx} finding={c} isArabic={isArabic} analysisId={result?.id} />
                                             ))
                                         )}
-                                        </div>
-                                        </div>
                                     </div>
                                 </div>
 
