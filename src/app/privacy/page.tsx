@@ -15,7 +15,7 @@ const content = {
                     { label: "Website addresses you submit:", text: "the address of a website you ask us to analyze. We fetch the public pages of that site to find its Terms and Privacy Policy." },
                     { label: "Screenshots you upload:", text: "if you upload screenshots of a policy, text is read from them in your browser. Only the extracted text is sent to us for analysis, and we do not store the screenshots." },
                     { label: "Analysis results:", text: "each result is stored under a unique link so it can be opened again. A result includes the website address, the date, the Risk Score, a summary, and the clauses we flagged, with short quotes from the policy." },
-                    { label: "Public links:", text: "anyone who has a results link can open that result, so do not submit information you want to keep private." },
+                    { label: "Public links:", text: "only the browser that ran an analysis can open its result. Anyone else who has the link sees a \u201cnot found\u201d message." },
                     { label: "Feedback on findings:", text: "if you vote on a finding (helpful or not helpful, with an optional suggested category), we store your vote, the analysis it refers to, and a hash of your IP address made with a secret key that only our server holds, so each visitor can vote once per finding." },
                     { label: "Contact messages:", text: "if you use the contact form, we receive your name, email address, topic and message by email, and we send a confirmation email to the address you gave. These messages are not stored in BYAN's database." },
                     { label: "Technical data:", text: "your IP address, which we use only in hashed form to limit how often the service can be used, and the standard request logs kept by our hosting provider, which can contain IP addresses that are not hashed." },
@@ -86,7 +86,8 @@ const content = {
                 body: [
                     `BYAN does not use advertising cookies or third-party analytics.`,
                     `Your browser stores a few preferences on your device: the light or dark theme, the language, the text size, whether you have seen the tutorial, and your vote on a finding. This data stays on your device, and you can clear it in your browser settings.`,
-                    `Access-code and reviewer cookies are secure, HTTP-only cookies that keep that access active. They are used only for the features they support.`
+                    `Access-code and reviewer cookies are secure, HTTP-only cookies that keep that access active. They are used only for the features they support.`,
+                    `A results cookie is also set when you run an analysis. It is a random, secure, HTTP-only cookie. The server keeps only a hashed copy of it, so only your browser can open the results it made. It expires after 30 days.`
                 ]
             },
             {
@@ -143,7 +144,7 @@ const content = {
                     { label: "روابط المواقع التي تقدمها:", text: "عنوان الموقع الذي تطلب تحليله. نجلب الصفحات العامة من ذلك الموقع للعثور على شروط الخدمة وسياسة الخصوصية فيه." },
                     { label: "لقطات الشاشة التي ترفعها:", text: "إذا رفعت لقطات شاشة لسياسة ما، يُقرأ النص منها في متصفحك. ولا يُرسل إلينا سوى النص المستخرج لتحليله، ولا نحفظ لقطات الشاشة." },
                     { label: "نتائج التحليل:", text: "تُحفظ كل نتيجة برابط فريد حتى تتمكن من فتحها لاحقًا. وتتضمن النتيجة عنوان الموقع وتاريخ التحليل ودرجة المخاطر وملخصًا والبنود التي وضعناها عليها مع اقتباسات قصيرة من السياسة." },
-                    { label: "الروابط العامة:", text: "يمكن لأي شخص يملك رابط نتيجة أن يفتح تلك النتيجة، لذا لا ترسل معلومات تريد إبقاءها خاصة." },
+                    { label: "الروابط العامة:", text: "لا يمكن فتح النتيجة إلا من المتصفح الذي أجرى التحليل. ويرى أي شخص آخر يملك الرابط رسالة «لم يُعثر على النتيجة»." },
                     { label: "ملاحظاتك على البنود:", text: "إذا صوّتّ على بند (مفيد أو غير مفيد، مع فئة مقترحة اختيارية)، نحفظ تصويتك والتحليل الذي يتعلق به، وتجزئة لعنوان بروتوكول الإنترنت (IP) الخاص بك باستخدام مفتاح سري لا يملكه إلا خادمنا، حتى يصوّت كل زائر مرة واحدة على كل بند." },
                     { label: "رسائل التواصل:", text: "إذا استخدمت نموذج التواصل، نستلم اسمك وبريدك الإلكتروني وموضوع الرسالة ونصها عبر البريد الإلكتروني، ونرسل رسالة تأكيد إلى البريد الذي أدخلته. ولا تُحفظ هذه الرسائل في قاعدة بيانات بيان." },
                     { label: "البيانات التقنية:", text: "عنوان بروتوكول الإنترنت (IP) الخاص بك، ونستخدمه بصيغة مُجزّأة فقط للحد من عدد مرات استخدام الخدمة، وسجلات الطلبات المعتادة التي يحتفظ بها مزوّد الاستضافة، وقد تتضمن هذه السجلات عناوين IP غير مُجزّأة." },
@@ -214,7 +215,8 @@ const content = {
                 body: [
                     `لا يستخدم "بيان" ملفات تعريف إعلانية ولا أدوات تحليلات من أطراف ثالثة.`,
                     `يحفظ متصفحك بعض التفضيلات على جهازك: السمة الفاتحة أو الداكنة، واللغة، وحجم النص، وما إذا كنت قد شاهدت الدليل التعريفي، وتصويتك على أي بند. تبقى هذه البيانات على جهازك، ويمكنك مسحها من إعدادات متصفحك.`,
-                    `ملفات تعريف رموز الوصول وملفات تعريف المراجعين آمنة وغير متاحة للنصوص البرمجية في المتصفح، وتُستخدم فقط لإبقاء الوصول الذي تدعمه هذه الميزات فعّالًا.`
+                    `ملفات تعريف رموز الوصول وملفات تعريف المراجعين آمنة وغير متاحة للنصوص البرمجية في المتصفح، وتُستخدم فقط لإبقاء الوصول الذي تدعمه هذه الميزات فعّالًا.`,
+                    `ويُحفظ ملف تعريف للنتائج عند تشغيل تحليل: ملف عشوائي آمن وغير متاح للنصوص البرمجية، ولا يحتفظ الخادم منه إلا بنسخة مُجزّأة مرتبطة بنتائجك، لذلك لا يمكن فتح النتيجة إلا من متصفحك. تنتهي صلاحيته بعد 30 يومًا.`
                 ]
             },
             {

@@ -7,6 +7,7 @@ import { getClientIp } from "@/lib/clientIp";
 import { hashKey } from "@/lib/hashKey";
 import { takeAnalysisSlot, noteCacheServe, takeDailyAllowance } from "@/database/aiDb";
 import { providerFor, PROVIDER_COOKIE } from "@/lib/providerAccess";
+import { tokenFromRequest, newOwnerToken, claimResult } from "@/lib/resultOwner";
 
 // The "busy" answer: nothing was analyzed and no keyword result is returned.
 function busyResponse(code, lang, retryAfterSeconds) {
@@ -55,6 +56,8 @@ export async function POST(request) {
 
         // Accounts are removed, so every analysis is anonymous.
         const userId = null;
+        // The browser keeps one owner token; every result it makes is readable only from that browser
+        const ownerToken = tokenFromRequest(request) ?? newOwnerToken();
 
         // 1) Cache check FIRST: before any rate limit, fetch or model call. Cached results always load,
         //    even when the daily budget is used up. Screenshots (text) are never cached.
@@ -74,7 +77,7 @@ export async function POST(request) {
                         console.error("CACHE HIT COUNT FAILED");
                     }
                 }
-                return NextResponse.json({ id: cached.record.id, fromCache: true }, { status: 200 });
+                return await claimResult(cached.record.id, ownerToken, { fromCache: true });
             }
         }
 
@@ -117,7 +120,7 @@ export async function POST(request) {
             await runAnalysisForUrl(url, preferredLang, userId, tier);
 
 
-        return NextResponse.json({ id: result.id, fromCache: false }, { status: 200 });
+        return await claimResult(result.id, ownerToken, { fromCache: false });
     } catch (error) {
         // Busy / budget / AI unavailable: a clear message, no keyword result
         if (error instanceof AiError) {

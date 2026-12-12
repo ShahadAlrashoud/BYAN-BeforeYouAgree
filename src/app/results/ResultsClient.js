@@ -104,31 +104,6 @@ function usePrefersReducedMotion() {
     return reduced;
 }
 
-async function copyText(text) {
-    try {
-        if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(text);
-            return true;
-        }
-    } catch {
-        /* fall through to legacy path */
-    }
-    try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        const ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        return ok;
-    } catch {
-        return false;
-    }
-}
-
 // Returns a formatted date string, or "" if the record has no usable date
 function formatCheckedDate(raw, isArabic) {
     if (!raw) return "";
@@ -958,140 +933,6 @@ function ComparisonPanel({ current, other, isArabic, onClear }) {
                             ? "الأرقام تمثل مجموع أوزان المخاطر لكل فئة، وعدد البنود بين قوسين."
                             : "Numbers show the total risk weight per category; clause count in parentheses."}
                     </p>
-                </div>
-            )}
-        </div>
-    );
-}
-
-/* ---------- Share + badge ---------- */
-
-function ShareBar({ resultId, isArabic, onStatus }) {
-    const p = usePalette();
-    const [origin, setOrigin] = useState("");
-    const [showEmbed, setShowEmbed] = useState(false);
-    const [canShare, setCanShare] = useState(false);
-    const t = (en, ar) => (isArabic ? ar : en);
-
-    useEffect(() => {
-        setOrigin(window.location.origin);
-        setCanShare(typeof navigator !== "undefined" && typeof navigator.share === "function");
-    }, []);
-
-    const shareUrl = origin ? `${origin}/results?id=${encodeURIComponent(resultId)}` : "";
-    const badgeUrl = origin ? `${origin}/api/badge/${encodeURIComponent(resultId)}` : "";
-    const embedCode = origin
-        ? `<a href="${shareUrl}"><img src="${badgeUrl}" alt="BYAN risk score" width="150" height="22"></a>`
-        : "";
-
-    async function handleCopy(text, okMsg) {
-        const ok = await copyText(text);
-        onStatus(ok ? okMsg : t("Could not copy. Select the text and copy it manually.", "تعذّر النسخ. حدّد النص وانسخه يدويًا."));
-    }
-
-    async function handleNativeShare() {
-        try {
-            await navigator.share({
-                title: t("BYAN policy analysis", "تحليل سياسة عبر بيان"),
-                url: shareUrl
-            });
-        } catch {
-            /* user cancelled */
-        }
-    }
-
-    const smallButton = {
-        padding: "8px 16px",
-        borderRadius: 10,
-        ...borders(p.border),
-        background: "transparent",
-        color: p.accentText,
-        fontWeight: 700,
-        fontSize: "0.82rem",
-        cursor: "pointer"
-    };
-
-    return (
-        <div style={{ marginTop: 18, width: "100%", textAlign: "center" }}>
-            <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>
-                <button
-                    type="button"
-                    style={smallButton}
-                    onClick={() => handleCopy(shareUrl, t("Link copied.", "تم نسخ الرابط."))}
-                    disabled={!shareUrl}
-                >
-                    {t("Copy link", "نسخ الرابط")}
-                </button>
-                {canShare && (
-                    <button type="button" style={smallButton} onClick={handleNativeShare}>
-                        {t("Share", "مشاركة")}
-                    </button>
-                )}
-                <button
-                    type="button"
-                    style={smallButton}
-                    aria-expanded={showEmbed}
-                    aria-controls="byan-embed-panel"
-                    onClick={() => setShowEmbed((v) => !v)}
-                >
-                    {t("Embed badge", "تضمين الشارة")}
-                </button>
-            </div>
-
-            {showEmbed && (
-                <div
-                    id="byan-embed-panel"
-                    style={{
-                        marginTop: 14,
-                        padding: "14px 16px",
-                        background: p.altBg,
-                        ...borders(p.border),
-                        borderRadius: 12,
-                        textAlign: isArabic ? "right" : "left"
-                    }}
-                >
-                    <p style={{ margin: "0 0 10px", color: p.body, fontSize: "0.82rem", lineHeight: 1.6 }}>
-                        {t(
-                            "Paste this on a blog or website. The badge shows the current score and links back to this result.",
-                            "الصق هذا الكود في مدونة أو موقع. تعرض الشارة الدرجة الحالية وتربط بهذه النتيجة."
-                        )}
-                    </p>
-                    <div dir="ltr" style={{ marginBottom: 10 }}>
-                        {badgeUrl && (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={badgeUrl} alt={t("Badge preview: BYAN risk score", "معاينة الشارة: درجة المخاطر في بيان")} width="150" height="22" />
-                        )}
-                    </div>
-                    <label htmlFor="byan-embed-code" style={{ display: "block", fontSize: "0.72rem", fontWeight: 700, color: p.body, marginBottom: 4 }}>
-                        {t("Embed code", "كود التضمين")}
-                    </label>
-                    <textarea
-                        id="byan-embed-code"
-                        dir="ltr"
-                        readOnly
-                        value={embedCode}
-                        rows={3}
-                        onFocus={(e) => e.target.select()}
-                        style={{
-                            width: "100%",
-                            boxSizing: "border-box",
-                            padding: "10px 12px",
-                            borderRadius: 10,
-                            ...borders(p.border),
-                            background: p.input,
-                            color: p.inputText,
-                            fontSize: "0.78rem",
-                            fontFamily: "monospace",
-                            resize: "vertical"
-                        }}
-                    />
-                    <button
-                        type="button"
-                        style={{ ...smallButton, marginTop: 8 }}
-                        onClick={() => handleCopy(embedCode, t("Embed code copied.", "تم نسخ كود التضمين."))}
-                    >
-                        {t("Copy code", "نسخ الكود")}
-                    </button>
                 </div>
             )}
         </div>
@@ -1947,11 +1788,6 @@ function ResultsContent() {
                                         </div>
 
                                         <div data-print-hide>
-                                            <ShareBar
-                                                resultId={id}
-                                                isArabic={isArabic}
-                                                onStatus={setLiveStatus}
-                                            />
                                             <div style={{ display: "flex", justifyContent: "center", marginTop: 10 }}>
                                                 <button type="button" onClick={handleSavePdf} style={pdfButtonStyle}>
                                                     {t("Save as PDF", "حفظ كملف PDF")}
