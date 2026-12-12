@@ -450,6 +450,7 @@ async function buildAndSaveRecord({ policyText, url, resolvedUrl, preferredLang,
         summaryEn: summary,
         clauses,                      // verified only, counted in the score
         rejectedFindings: rejected,   // no textual evidence, NOT counted
+        sourceText: policyText,       // the text that was analyzed; shown beside the findings
         analysisSource,
         analysisTier: tier,
         ...(categorySource ? { categorySource } : {}),
