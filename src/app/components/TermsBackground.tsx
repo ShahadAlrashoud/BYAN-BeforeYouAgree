@@ -1,7 +1,7 @@
 "use client";
-
+ 
 import { useTheme } from "../providers";
-
+ 
 const sentences = {
     en: [
         "We may share your [data] with [third parties] for advertising purposes.",
@@ -40,50 +40,52 @@ const sentences = {
         "[المبالغ المستردة] غير مضمونة في أي حال.",
     ],
 };
-
+ 
 const agreeLabel = { en: "I Agree", ar: "أوافق" };
-
+ 
 const captionText = {
     en: "Background text: illustrative example clauses (01–16), not findings about real services.",
     ar: "نص الخلفية: بنود توضيحية (01–16) وليست نتائج عن خدمات حقيقية.",
 };
-
+ 
 // Slow-drifting checkboxes: vertical position, speed, start offset
 const CHECKBOXES = [
     { top: "10%", duration: 170, delay: -30 },
     { top: "47%", duration: 210, delay: -120 },
     { top: "84%", duration: 190, delay: -60 },
 ];
-
+ 
 const ROWS = 8;
-
+ 
 export default function TermsBackground() {
     const { theme, lang, colors: themeColors } = useTheme();
-
+ 
     // Safe fallback: anything other than "ar" renders English
     const currentLang: "en" | "ar" = lang === "ar" ? "ar" : "en";
     const list = sentences[currentLang];
     const label = agreeLabel[currentLang];
     const isDark = theme === "dark";
-
+ 
     const rows = Array.from({ length: ROWS }, (_, r) => {
         const offset = r % list.length;
         const rotated = [...list.slice(offset), ...list.slice(0, offset)];
         return [...rotated, ...rotated]; // duplicated for a seamless loop
     });
-
+ 
     const mask = "radial-gradient(ellipse at center, transparent 20%, black 80%)";
-
+ 
     // Shared by both layers so the "I Agree" boxes sit and fade exactly as before
     const layer = {
         position: "absolute",
         inset: 0,
         overflow: "hidden",
         pointerEvents: "none",
+        userSelect: "none",
+        WebkitUserSelect: "none",
         maskImage: mask,
         WebkitMaskImage: mask,
     } as const;
-
+ 
     return (
         <>
             {/* Decorative clause text: purely visual, skipped by screen readers */}
@@ -115,7 +117,7 @@ export default function TermsBackground() {
                         .byan-float { transform: translateX(10vw) !important; }
                     }
                 `}</style>
-
+ 
                 {/* Layer 1: scrolling terms with clause numbers */}
                 {rows.map((row, r) => (
                     <div key={r} style={{ whiteSpace: "nowrap", overflow: "hidden" }}>
@@ -132,7 +134,7 @@ export default function TermsBackground() {
                             {row.map((s, i) => {
                                 // real index of this sentence in the original list
                                 const n = ((r + (i % list.length)) % list.length) + 1;
-
+ 
                                 return (
                                     <span
                                         key={i}
@@ -151,7 +153,7 @@ export default function TermsBackground() {
                                         >
                                          
                                         </span>
-
+ 
                                         {s.split(/\[(.+?)\]/).map((part, k) =>
                                             k % 2 ? (
                                                 <span
@@ -182,7 +184,7 @@ export default function TermsBackground() {
                     </div>
                 ))}
             </div>
-
+ 
             {/* "I Agree" boxes: decoration only (not clickable), so screen readers skip them.
                 Same place and look, outside the decorative text container, painted on top as before. */}
             <div aria-hidden="true" dir="ltr" style={layer}>
@@ -246,7 +248,7 @@ export default function TermsBackground() {
                     </div>
                 ))}
             </div>
-
+ 
             {/* Visible, readable caption: clauses are examples, not findings */}
             <p
                 dir={currentLang === "ar" ? "rtl" : "ltr"}
