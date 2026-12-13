@@ -18,7 +18,9 @@ const ui = {
     indexLabel: "Jump to letter",
     none: "No matching terms.",
     pdpl: "PDPL",
-    more: "Missing a term? Tell us and we'll add it.",
+    moreLead: "Missing a term?",
+    moreLink: "Tell us",
+    moreTail: "and we'll add it.",
   },
   ar: {
     title: "قاموس الحروف الصغيرة",
@@ -33,7 +35,9 @@ const ui = {
     indexLabel: "الانتقال إلى حرف",
     none: "لا توجد مصطلحات مطابقة.",
     pdpl: "PDPL",
-    more: "لم تجد مصطلحًا؟ أخبرنا وسنضيفه.",
+    moreLead: "لم تجد مصطلحًا؟",
+    moreLink: "أخبرنا",
+    moreTail: "وسنضيفه.",
   },
 };
 
@@ -508,7 +512,11 @@ export default function GlossaryClient() {
 
       {total === 0 && <p className="gl-empty">{t.none}</p>}
 
-      <p className="gl-more">{t.more}</p>
+      <p className="gl-more">
+        {t.moreLead}{" "}
+        <Link href="/contact" style={{ fontWeight: 600, textDecoration: "underline" }}>{t.moreLink}</Link>{" "}
+        {t.moreTail}
+      </p>
     </div>
   );
 }

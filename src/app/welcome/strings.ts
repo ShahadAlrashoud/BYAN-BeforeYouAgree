@@ -46,8 +46,8 @@ export const welcomeStrings = {
 
         howHeading: "How It Works",
         howSteps: [
-            { title: "Enter a URL", text: "Paste the link to a Privacy Policy or Terms of Service page for a more accurate analysis." },
-            { title: "We find the policy", text: "BYAN looks for the site's Terms of Service and Privacy Policy links." },
+            { title: "Enter a URL", text: "Paste the link to the site's Privacy Policy for a more accurate analysis." },
+            { title: "We open the policy", text: "BYAN opens the page you pasted." },
             { title: "We read the fine print", text: "The text is analyzed in Arabic or English, and you get a 0–100 risk score with a summary and the clauses found." },
         ],
 
@@ -119,8 +119,8 @@ export const welcomeStrings = {
 
         howHeading: "كيف يعمل",
         howSteps: [
-            { title: "أدخل الرابط", text: "الصق رابط صفحة سياسة الخصوصية أو شروط الخدمة للحصول على تحليل أدق. لست بحاجة إلى البحث عن صفحة السياسة بنفسك." },
-            { title: "نجد السياسة", text: "يبحث بيان في الموقع عن روابط شروط الخدمة وسياسة الخصوصية." },
+            { title: "أدخل الرابط", text: "الصق رابط صفحة سياسة الخصوصية للموقع للحصول على تحليل أدق." },
+            { title: "نفتح السياسة", text: "يفتح بيان الصفحة التي لصقتها." },
             { title: "نقرأ التفاصيل الدقيقة", text: "يُحلَّل النص بالعربية أو الإنجليزية، وتحصل على درجة مخاطر من 0 إلى 100 مع ملخص وقائمة بالبنود المكتشفة." },
         ],
 

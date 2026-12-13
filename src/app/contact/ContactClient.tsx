@@ -4,7 +4,6 @@ import { useState, type CSSProperties, type FormEvent } from "react";
 import Link from "@/app/components/LocalizedLink";
 import { useTheme } from "../providers";
 
-const CONTACT_EMAIL = "contact@byan.website";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MESSAGE_MAX = 2000;
 const REQUEST_TIMEOUT_MS = 15_000;
@@ -33,9 +32,7 @@ const content = {
         },
         sentTitle: "Message sent",
         sentOk: "Thanks for reaching out. We'll get back to you by email.",
-        failed: "Something went wrong. Please try again, or email us directly at",
-        directTitle: "Prefer email?",
-        directText: "Write to us directly at",
+        failed: "Something went wrong. Please try again.",
         backLink: "← Back to homepage"
     },
     ar: {
@@ -61,9 +58,7 @@ const content = {
         },
         sentTitle: "تم إرسال الرسالة",
         sentOk: "شكرًا لتواصلك معنا. سنرد عليك عبر البريد الإلكتروني.",
-        failed: "حدث خطأ ما. يرجى المحاولة مرة أخرى، أو راسلنا مباشرة على",
-        directTitle: "تفضّل البريد الإلكتروني؟",
-        directText: "راسلنا مباشرة على",
+        failed: "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
         backLink: "→ العودة إلى الصفحة الرئيسية"
     }
 };
@@ -361,10 +356,7 @@ export default function ContactPage() {
                             {formError && <p style={{ ...errorStyle, margin: 0 }}>{formError}</p>}
                             {status === "error" && (
                                 <p style={{ ...errorStyle, margin: 0 }}>
-                                    {t.failed}{" "}
-                                    <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: themeColors.accentText, fontWeight: 600 }}>
-                                        {CONTACT_EMAIL}
-                                    </a>
+                                    {t.failed}
                                 </p>
                             )}
                         </div>
@@ -409,27 +401,6 @@ export default function ContactPage() {
                         </button>
                     </form>
                 </div>
-
-                <aside
-                    style={{
-                        marginTop: 28,
-                        padding: "18px 22px",
-                        borderRadius: 12,
-                        background: colors.soft,
-                        border: `1px solid ${colors.softBorder}`
-                    }}
-                >
-                    <h2 style={{ margin: "0 0 4px", fontSize: "1rem", fontWeight: 700 }}>{t.directTitle}</h2>
-                    <p style={{ margin: 0, color: colors.body, fontSize: "0.92rem", lineHeight: 1.6 }}>
-                        {t.directText}{" "}
-                        <a
-                            href={`mailto:${CONTACT_EMAIL}`}
-                            style={{ color: themeColors.accentText, fontWeight: 600, textDecoration: "none" }}
-                        >
-                            {CONTACT_EMAIL}
-                        </a>
-                    </p>
-                </aside>
 
                 <Link
                     href="/"

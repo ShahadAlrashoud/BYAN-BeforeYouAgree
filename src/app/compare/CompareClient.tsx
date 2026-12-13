@@ -64,7 +64,7 @@ const translations = {
       "Enter the address of a second website.",
       "Press “Compare these two sites” to compare their risk categories side by side.",
     ],
-    useSample: "Fill in the sample pair",
+    sameTypeTip: "Tip: For the most useful comparison, pick two websites of the same type, such as two online shops or two social media apps. Policies of very different kinds of services are harder to compare directly.",
 
     sampleLabel: "Format example only",
     sampleTitle: "Sample comparison",
@@ -134,7 +134,7 @@ const translations = {
       "أدخل عنوان موقع ثانٍ.",
       "اضغط «قارن بين هذين الموقعين» لعرض الدرجات والبنود المهمة جنبًا إلى جنب.",
     ],
-    useSample: "املأ الحقلين بالمثال",
+    sameTypeTip: "نصيحة: للحصول على أفضل مقارنة، اختر موقعين من النوع نفسه، مثل متجرين إلكترونيين أو تطبيقين للتواصل الاجتماعي. ومن الصعب مقارنة سياسات خدمات مختلفة في طبيعتها بشكل مباشر.",
 
     sampleLabel: "نموذج توضيحي فقط", 
     sampleTitle: "مقارنة نموذجية",
@@ -612,25 +612,9 @@ export default function ComparePage() {
               <li key={s}>{s}</li>
             ))}
           </ol>
-          <button
-            type="button"
-            onClick={() => {
-              setUrl1(t.sampleSites[0].name);
-              setUrl2(t.sampleSites[1].name);
-            }}
-            style={{
-              border: "none",
-              background: "transparent",
-              padding: "4px 0",
-              color: themeColors.accentText,
-              fontWeight: 700,
-              fontSize: 14,
-              textDecoration: "underline",
-              cursor: "pointer",
-            }}
-          >
-            {t.useSample}
-          </button>
+          <p style={{ margin: "14px 0 0", fontSize: 14, lineHeight: 1.7, color: colors.muted }}>
+            {t.sameTypeTip}
+          </p>
         </section>
 
         <form onSubmit={handleCompare} style={{ ...card, marginBottom: 30 }}>

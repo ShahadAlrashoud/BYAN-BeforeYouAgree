@@ -7,16 +7,16 @@ const content = {
     en: {
         eyebrow: "How It Works",
         title: "From a link to a clear answer",
-        subtitle: "Paste the link to a privacy policy or terms page. BYAN reads the fine print and tells you what matters in plain language.",
+        subtitle: "BYAN reads the fine print and tells you what matters in plain language.",
         stepsTitle: "The process",
         steps: [
             {
                 title: "Enter the policy page URL",
-                text: "Paste the link to the site's Privacy Policy or Terms of Service page for a more accurate analysis."
+                text: "Paste the link to the site's Privacy Policy for a more accurate analysis."
             },
             {
-                title: "We find the policy",
-                text: "If you paste a homepage instead, BYAN scans the site for links to its Terms of Service or Privacy Policy. If none are found, it checks common pages such as /privacy, /terms, and /legal."
+                title: "We open the policy",
+                text: "BYAN opens the page you pasted."
             },
             {
                 title: "We read the fine print",
@@ -57,16 +57,16 @@ const content = {
     ar: {
         eyebrow: "كيف يعمل",
         title: "من رابط إلى إجابة واضحة",
-        subtitle: "الصق رابط صفحة سياسة الخصوصية أو شروط الخدمة، وسيقرأ بيان التفاصيل الدقيقة ويخبرك بما يهمك بلغة بسيطة.",
+        subtitle: "يقرأ بيان التفاصيل الدقيقة ويخبرك بما يهمك بلغة بسيطة.",
         stepsTitle: "الخطوات",
         steps: [
             {
                 title: "أدخل رابط صفحة السياسة",
-                text: "الصق رابط صفحة سياسة الخصوصية أو شروط الخدمة للحصول على تحليل أدق."
+                text: "الصق رابط صفحة سياسة الخصوصية للحصول على تحليل أدق."
             },
             {
-                title: "نعثر على السياسة",
-                text: "إذا لصقت رابط الصفحة الرئيسية بدلًا من ذلك، يبحث بيان في الموقع عن روابط شروط الخدمة أو سياسة الخصوصية. وإذا لم يجدها، يتحقق من الصفحات الشائعة مثل ‎/privacy‎ و‎/terms‎ و‎/legal‎."
+                title: "نفتح السياسة",
+                text: "يفتح بيان الصفحة التي لصقتها."
             },
             {
                 title: "نقرأ التفاصيل الدقيقة",

@@ -39,7 +39,7 @@ const content = {
             {
                 title: "Legal basis",
                 body: [
-                    `We process personal data based on your consent. You give consent when you submit a website address, upload screenshots, vote on a finding, or send us a message. You can withdraw consent at any time by emailing us as described in section 8, and you can ask us to delete stored data there too. Withdrawal does not affect processing that happened before it.`,
+                    `We process personal data based on your consent. You give consent when you submit a website address, upload screenshots, vote on a finding, or send us a message. You can withdraw consent at any time by contacting us as described in section 8, and you can ask us to delete stored data there too. Withdrawal does not affect processing that happened before it.`,
                     `We also process limited technical data, such as hashed IP addresses, where this is needed to operate, secure and protect the service from abuse. We keep this processing to what that purpose requires.`,
                     `Where the law requires us to keep or disclose data, we do so on the basis of that legal obligation.`
                 ],
@@ -100,7 +100,7 @@ const content = {
                 title: "Your rights",
                 body: [
                     `Under the PDPL you have the right to be informed about how your data is processed, to access your data, to request its correction, completion or update, to request its destruction when it is no longer needed, and to withdraw your consent.`,
-                    `To exercise these rights, email [contact@byan.website](mailto:contact@byan.website) with "Data request" in the subject. If you want a specific analysis deleted, include its results link.`,
+                    `To exercise these rights, use [the contact page](/contact) and start your message with "Data request". If you want a specific analysis deleted, include its results link.`,
                     `If you believe your data has not been handled properly, please contact us first. You may also complain to the competent authority, the Saudi Data and Artificial Intelligence Authority (SDAIA).`
                 ]
             },
@@ -123,7 +123,7 @@ const content = {
             {
                 title: "Contact us",
                 body: [
-                    `The data controller is the BYAN team. For privacy questions or requests, email [contact@byan.website](mailto:contact@byan.website).`
+                    `The data controller is the BYAN team. For privacy questions or requests, use [the contact page](/contact).`
                 ],
                 link: {
                     url: "/contact",
@@ -229,7 +229,7 @@ const content = {
                 title: "حقوقك",
                 body: [
                     `بموجب نظام حماية البيانات الشخصية، يحق لك العلم بكيفية معالجة بياناتك، والاطلاع عليها، وطلب تصحيحها أو استكمالها أو تحديثها، وطلب إتلافها عندما تنتفي الحاجة إليها، وسحب موافقتك.`,
-                    `لممارسة هذه الحقوق، راسلنا على [contact@byan.website](mailto:contact@byan.website) بعنوان "طلب بيانات". وإذا أردت حذف تحليل محدد، فأرفق رابط نتيجته.`,
+                    `لممارسة هذه الحقوق، تواصل معنا عبر [صفحة التواصل](/ar/contact) وابدأ رسالتك بعبارة "طلب بيانات". وإذا أردت حذف تحليل محدد، فأرفق رابط نتيجته.`,
                     `إذا رأيت أن بياناتك لم تُعالج على الوجه الصحيح، فيرجى التواصل معنا أولًا. ويمكنك أيضًا تقديم شكوى إلى الجهة المختصة، وهي الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا).`
                 ]
             },
@@ -252,7 +252,7 @@ const content = {
             {
                 title: "تواصل معنا",
                 body: [
-                    `مسؤول معالجة البيانات هو فريق مشروع "بيان" للتخرج. للاستفسارات أو الطلبات المتعلقة بالخصوصية، راسلنا على [contact@byan.website](mailto:contact@byan.website).`
+                    `مسؤول معالجة البيانات هو فريق مشروع "بيان" للتخرج. للاستفسارات أو الطلبات المتعلقة بالخصوصية، تواصل معنا عبر [صفحة التواصل](/ar/contact).`
                 ],
                 link: {
                     url: "/contact",

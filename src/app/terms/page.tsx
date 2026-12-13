@@ -101,7 +101,7 @@ const content = {
             {
                 title: "Contact us",
                 body: [
-                    "For questions about these Terms, email [contact@byan.website](mailto:contact@byan.website).",
+                    "For questions about these Terms, use [the contact page](/contact).",
                 ],
                 link: {
                     url: "/contact",
@@ -199,7 +199,7 @@ const content = {
             },
             {
                 title: "تواصل معنا",
-                body: [`للاستفسار عن هذه الشروط، راسلنا على [contact@byan.website](mailto:contact@byan.website).`],
+                body: [`للاستفسار عن هذه الشروط، تواصل معنا عبر [صفحة التواصل](/ar/contact).`],
                 link: {
                     url: "/contact",
                     label: "تواصل معنا",
