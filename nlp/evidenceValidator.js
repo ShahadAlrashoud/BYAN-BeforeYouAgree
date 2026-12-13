@@ -4,6 +4,8 @@ const MIN_QUOTE_CHARS = 25;
 const MIN_QUOTE_TOKENS = 5;
 const FUZZY_THRESHOLD = 0.85; // 85% of the quote's words must appear in one window of the policy
 const MAX_FINDINGS = 30;
+// Only exact matches count as verified. Fuzzy (close) matches are rejected, so every quote shown is the policy's own text.
+const ALLOW_FUZZY = false;
 
 // Sentence extension limits
 const MAX_EXTEND_CHARS = 400;   // how far to look back/forward for a sentence boundary
@@ -11,6 +13,23 @@ const MAX_EVIDENCE_CHARS = 700; // if the full sentence is longer, keep the orig
 
 // The server decides the weights, not the AI
 export const SEVERITY_WEIGHTS = { high: 20, medium: 10, low: 4 };
+
+// HTML codes that can appear in scraped text or in AI quotes, e.g. "Owner&#39;s" -> "Owner's"
+const NAMED_ENTITIES = {
+    amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
+    lsquo: "\u2018", rsquo: "\u2019", ldquo: "\u201C", rdquo: "\u201D", ndash: "\u2013", mdash: "\u2014",
+};
+
+function codePointOrSelf(n, raw) {
+    return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : raw;
+}
+
+export function decodeEntities(input = "") {
+    return String(input)
+        .replace(/&#x([0-9a-f]+);/gi, (m, h) => codePointOrSelf(parseInt(h, 16), m))
+        .replace(/&#(\d+);/g, (m, d) => codePointOrSelf(parseInt(d, 10), m))
+        .replace(/&([a-z]+);/gi, (m, name) => NAMED_ENTITIES[name.toLowerCase()] ?? m);
+}
 
 const STRIP_CHARS = /[\p{M}\u0640\u200c-\u200f]/u; // diacritics, tatweel, zero-width chars
 const WORD_CHAR = /[\p{L}\p{N}]/u;
@@ -66,8 +85,9 @@ function tokenize(norm) {
 }
 
 function createPolicyIndex(text) {
-    const { norm, map } = normalizeWithMap(text);
-    return { original: text, norm, map, tokens: tokenize(norm) };
+    const original = decodeEntities(text);
+    const { norm, map } = normalizeWithMap(original);
+    return { original, norm, map, tokens: tokenize(norm) };
 }
 
 // Converts a normalized range to [start, end) offsets in the original policy text
@@ -173,7 +193,7 @@ function fuzzyFind(index, quoteTokens) {
 }
 
 function verifyEvidence(index, quote) {
-    const q = normalizeWithMap(String(quote || "")).norm;
+    const q = normalizeWithMap(decodeEntities(String(quote || ""))).norm;
     const qTokens = q ? q.split(" ") : [];
 
     if (q.length < MIN_QUOTE_CHARS || qTokens.length < MIN_QUOTE_TOKENS) {
@@ -186,7 +206,7 @@ function verifyEvidence(index, quote) {
         return { verified: true, matchType: "exact", matchScore: 1, evidence, expanded };
     }
 
-    const fuzzy = fuzzyFind(index, qTokens);
+    const fuzzy = ALLOW_FUZZY ? fuzzyFind(index, qTokens) : null;
     if (fuzzy) {
         const { evidence, expanded } = buildEvidence(index, fuzzy.startNorm, fuzzy.endNorm);
         return {
@@ -198,7 +218,7 @@ function verifyEvidence(index, quote) {
         };
     }
 
-    return { verified: false, reason: "not_found_in_policy" };
+    return { verified: false, reason: ALLOW_FUZZY ? "not_found_in_policy" : "not_exact_match" };
 }
 
 function severityFromWeight(w) {

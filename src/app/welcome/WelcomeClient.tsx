@@ -5,7 +5,6 @@
 import { useCallback, useState, type CSSProperties } from "react";
 import Link from "@/app/components/LocalizedLink";
 import { useTheme } from "../providers";
-import TermsBackground from "../components/TermsBackground";
 import GuidedTour from "../components/GuidedTour";
 import { welcomeStrings } from "./strings";
 
@@ -310,7 +309,6 @@ export default function WelcomeClient({
       {/* Hero: message and actions only */}
       <section className="wl-hero" aria-labelledby="welcome-title">
         <div className="wl-bg" aria-hidden="true">
-          <TermsBackground />
         </div>
         <div className="wl-hero-inner">
           <h1 id="welcome-title" className="wl-title">

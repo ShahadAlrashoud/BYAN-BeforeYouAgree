@@ -3,7 +3,6 @@ import { useTheme } from "../providers";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import TermsBackground from "../components/TermsBackground";
 import { useFlags } from "../components/FlagsProvider";
 import { isNearHighBoundary, resultAge, displayRiskLabel } from "@/lib/resultDisplay";
 import { FINDING_CATEGORIES } from "@/lib/findingCategories";
@@ -1431,7 +1430,6 @@ function ResultsContent() {
             </div>
 
             <div style={{ position: "relative", overflow: "hidden", width: "100%" }}>
-                <TermsBackground />
 
                 <div
                     style={{

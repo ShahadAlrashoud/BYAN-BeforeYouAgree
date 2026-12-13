@@ -5,7 +5,6 @@ import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "./providers";
 import ImageAnalyzer from "./components/ImageAnalyzer";
-import TermsBackground from "./components/TermsBackground";
 import GuidedTour from "./components/GuidedTour";
 
 /* ---------- Icons ---------- */
@@ -424,7 +423,6 @@ export default function HomePage() {
             {/* Hero */}
 
             <div style={{ position: "relative", overflow: "hidden", width: "100%" }}>
-                <TermsBackground />
 
                 <div
                     className="byan-hero"
