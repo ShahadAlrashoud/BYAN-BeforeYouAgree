@@ -153,9 +153,8 @@ function AnalyzeContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const url = searchParams.get("url");
-    // "full" only when the input page sent it. The server checks the access cookie either way.
-    const tierParam = searchParams.get("tier");
-    const tier = tierParam === "full" || tierParam === "custom" ? tierParam : "free";
+    // Only the custom model is offered; older links with tier=free or tier=full run it too.
+    const tier = "custom";
     const [error, setError] = useState("");
     const { theme, lang, colors: themeColors } = useTheme();
     const isDark = theme === "dark";

@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import Link from "@/app/components/LocalizedLink";
 import { useTheme } from "../providers";
 import ImageAnalyzer from "../components/ImageAnalyzer";
-import AnalysisTierPicker, { type Tier } from "../components/AnalysisTierPicker";
+import type { Tier } from "../components/AnalysisTierPicker";
 import { inputStrings } from "./inputStrings";
 
 type Tab = "url" | "files" | "text";
@@ -57,7 +57,8 @@ export default function AnalyzeInput() {
     const steps = stepLabels[isAr ? "ar" : "en"];
 
     const [tab, setTab] = useState<Tab>("url");
-    const [tier, setTier] = useState<Tier>("free");
+    // One analysis option for everyone: the custom model (see analyze/route.js).
+    const tier: Tier = "custom";
     const [url, setUrl] = useState("");
     const [text, setText] = useState("");
     const [error, setError] = useState("");
@@ -179,16 +180,9 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                 </header>
 
                 {/* Step 1: analysis type */}
-                <section style={{ ...panel, marginBottom: 20 }}>
-                    <StepTitle n={1} colors={colors}>
-                        {steps.type}
-                    </StepTitle>
-                    <AnalysisTierPicker lang={isAr ? "ar" : "en"} tier={tier} onTierChange={setTier} />
-                </section>
-
                 {/* Step 2: policy source */}
                 <section style={panel}>
-                    <StepTitle n={2} colors={colors}>
+                    <StepTitle n={1} colors={colors}>
                         {steps.source}
                     </StepTitle>
 
@@ -308,7 +302,7 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                 {/* Step 3: call to action. Submits the form for the active source via its id. */}
                 {tab !== "files" && (
                     <section style={{ ...panel, marginTop: 20 }}>
-                        <StepTitle n={3} colors={colors}>
+                        <StepTitle n={2} colors={colors}>
                             {steps.start}
                         </StepTitle>
                         <button

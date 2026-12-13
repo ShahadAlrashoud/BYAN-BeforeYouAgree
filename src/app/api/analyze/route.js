@@ -43,9 +43,9 @@ export async function POST(request) {
             );
         }
 
-        // "free" is the default. "full" needs the access cookie. "custom" is open unless CUSTOM_TIER_OPEN is "false".
-        // The page's picker only decides what is sent; this check is what enforces it.
-        const tier = body?.tier === "full" || body?.tier === "custom" ? body.tier : "free";
+        // "custom" is open unless CUSTOM_TIER_OPEN is "false".
+        // Only the custom model is offered. Any requested tier (including old links with free or full) runs it.
+        const tier = "custom";
         const needsPaidAccess = tier === "full" || (tier === "custom" && !customTierOpen());
         if (needsPaidAccess && providerFor(request.cookies.get(PROVIDER_COOKIE)?.value) !== "openai") {
             return NextResponse.json(

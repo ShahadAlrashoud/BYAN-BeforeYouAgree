@@ -3,6 +3,7 @@ import { scoreRisk } from "../../../nlp/riskScorer";
 import { saveResult } from "@/database/db"; 
 import { validateFindings, scoreFromFindings } from "../../../nlp/evidenceValidator";
 import { classifyClauses } from "@/lib/classifierClient";
+import { CLASSIFIER_THRESHOLD, isApprovedLabel } from "@/lib/classifierRules";
 import { ANALYSIS_VERSION, aiFlags, aiLimits, providerConfig, TIERS, tierVersion } from "@/lib/aiConfig";
 import { AiError, callAiChat } from "@/lib/aiClient";
 import { urlCacheKey, urlHash } from "@/lib/urlKey";
@@ -265,21 +266,30 @@ function detectLanguage(text) {
     return ratio > 0.08 ? "ar" : "en";
 }
 
-// Custom tier only: the classifier replaces each verified finding's category with its own label.
-// The LLM's category is kept as llmCategory. If the classifier fails, the LLM category stays and
-// the result says so (categorySource "llm"), so a classifier outage never breaks an analysis.
-async function applyCustomCategories(findings) {
+// Custom tier only: the classifier may replace a finding's category only when it is confident
+// (score >= CLASSIFIER_THRESHOLD) and the label is approved for this language (see classifierRules.js).
+// Everything else keeps the LLM's category. The LLM's category is kept as llmCategory, and each
+// finding records categorySource ("classifier" or "llm"). If the classifier fails, all findings keep
+// the LLM category, so a classifier outage never breaks an analysis.
+async function applyCustomCategories(findings, lang) {
     if (findings.length === 0) return "classifier";
     try {
         const results = await classifyClauses(findings.map((f) => f.evidence || ""));
         findings.forEach((f, i) => {
+            const { label, score } = results[i];
             f.llmCategory = f.category;
-            f.category = results[i].label;
-            f.categoryScore = Number(results[i].score.toFixed(4));
+            f.categoryScore = Number(score.toFixed(4));
+            if (score >= CLASSIFIER_THRESHOLD && isApprovedLabel(lang, label)) {
+                f.category = label;
+                f.categorySource = "classifier";
+            } else {
+                f.categorySource = "llm";
+            }
         });
         return "classifier";
     } catch (error) {
         console.error("CLASSIFIER FAILED:", error?.message || "unknown");
+        findings.forEach((f) => { f.categorySource = "llm"; });
         return "llm";
     }
 }
@@ -429,7 +439,7 @@ async function buildAndSaveRecord({ policyText, url, resolvedUrl, preferredLang,
     }
 
     const { verified, rejected } = validateFindings(policyText, rawFindings);
-    const categorySource = tier === "custom" ? await applyCustomCategories(verified) : null;
+    const categorySource = tier === "custom" ? await applyCustomCategories(verified, lang) : null;
     const { riskScore, riskLevel } = scoreFromFindings(verified);
 
     // "clauses" keeps its old shape (category/text/riskWeight) so the comparison and translation still work
