@@ -273,12 +273,6 @@ const css = `
   .wl-annotated .wl-report { order: 1; }
   .wl-annot-col { gap: 12px; }
 }
-  .wl-annotated .wl-card { zoom: 1; }
-  .wl-annot-col-start { order: 2; }
-  .wl-annot-col-end { order: 3; }
-  .wl-annotated .wl-report { order: 1; }
-  .wl-annot-col { gap: 16px; }
-}
 `;
 
 // Which feature sits next to which part of the sample card, top to bottom: risk scale, summary, quote, action.

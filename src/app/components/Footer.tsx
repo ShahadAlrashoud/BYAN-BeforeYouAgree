@@ -56,7 +56,7 @@ const sections: { title: FooterKey; links: { key: FooterKey; href: string }[] }[
     {
         title: "product",
         links: [
-            { key: "analyze", href: "/" },
+            { key: "analyze", href: "/analyze" },
             { key: "compare", href: "/compare" },
             { key: "howItWorks", href: "/how-it-works" },
             { key: "glossary", href: "/glossary" }, // NEW

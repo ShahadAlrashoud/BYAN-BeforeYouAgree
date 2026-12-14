@@ -5,6 +5,7 @@
 //   Screenshots  -> ImageAnalyzer (reads text in the browser, then posts it with the chosen tier)
 //   Paste text   -> posts the text to /api/analyze with the chosen tier
 // The daily allowance and the access check are enforced by /api/analyze for all three.
+import HeroLogo from "@/app/components/HeroLogo";
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/app/components/LocalizedLink";
@@ -166,6 +167,7 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
             <div style={{ maxWidth: 680, margin: "0 auto", padding: "56px 24px 72px" }}>
                 {/* Hero */}
                 <header style={{ textAlign: "center", marginBottom: 36 }}>
+                    <HeroLogo />
                     <h1
                         style={{
                             margin: "0 0 12px",
@@ -228,6 +230,8 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                             );
                         })}
                     </div>
+
+                    <p style={{ margin: "0 0 16px", fontSize: "0.88rem", lineHeight: 1.6, color: body }}>{t.tabHints[tab]}</p>
 
                     {tab === "url" && (
                         <form id="analyze-url-form" onSubmit={submitUrl} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -324,6 +328,13 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                         </p>
                     </section>
                 )}
+
+                <div style={{ margin: "20px 0 0", padding: "14px 16px", borderRadius: 14, background: colors.accentSoft, color: heading, fontSize: "0.88rem", lineHeight: 1.6 }}>
+                    <strong>{t.aiTitle}</strong> {t.aiText}{" "}
+                    <Link href="/custom-model" style={{ color: colors.accentText, fontWeight: 700, textDecoration: "none" }}>
+                        {t.aiLink}
+                    </Link>
+                </div>
 
                 <p style={{ margin: "28px 0 0", textAlign: "center", fontSize: "0.9rem" }}>
                     <Link href="/privacy" style={{ color: colors.accentText, fontWeight: 700, textDecoration: "none" }}>

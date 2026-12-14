@@ -17,10 +17,10 @@ export type LegalContent = {
     backLink: string;
 };
 
-const ACCENT = "#6366f1";
-
 export default function LegalLayout({ content }: { content: Record<"en" | "ar", LegalContent> }) {
-    const { theme, lang } = useTheme();
+    const { theme, lang, colors: themeColors } = useTheme();
+    // Site accent for text and links: navy in light mode, indigo-light in dark mode
+    const ACCENT = themeColors.accentText;
     const isDark = theme === "dark";
     const isAr = lang === "ar";
     const t = content[lang];

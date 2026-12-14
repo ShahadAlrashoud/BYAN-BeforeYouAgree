@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Link from "@/app/components/LocalizedLink";
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import { useTheme } from "../providers";
@@ -25,7 +25,6 @@ type Risk = { label: string; text: string };
 
 type Content = {
   tagline: string;
-  strategy: string;
   heroLead: string;
   heroPoints: string[];
   analyzeCta: string;
@@ -36,8 +35,6 @@ type Content = {
   problemIntro: string;
   problemItems: Item[];
 
-  aboutTitle: string;
-  about: string;
 
   howTitle: string;
   howSteps: Item[];
@@ -49,7 +46,6 @@ type Content = {
   vision: string;
 
   principlesTitle: string;
-  principlesIntro: string;
   principles: Item[];
 
   pdplTitle: string;
@@ -84,7 +80,6 @@ type Content = {
 const content: Record<"en" | "ar", Content> = {
   en: {
     tagline: "Before You Agree",
-    strategy: "Understand the finding. Verify the source. Decide for yourself.",
     heroLead:
       "Most people accept Terms of Service and Privacy Policies without understanding what they say. BYAN turns long, technical policies into clear findings you can check against the original text.",
     heroPoints: [
@@ -105,13 +100,10 @@ const content: Record<"en" | "ar", Content> = {
       { title: "Awareness", text: "Many people don't know how their data is collected, used, or shared." },
     ],
 
-    aboutTitle: "What BYAN does",
-    about:
-      "BYAN (Before You Agree) is a bilingual platform for reviewing digital agreements, especially Terms of Service and Privacy Policies. It uses AI to organize policy content into findings, and each finding points back to the original text so you can check it yourself.",
 
     howTitle: "How BYAN works",
     howSteps: [
-      { title: "Submit a policy", text: "Paste the text or use a supported input method." },
+      { title: "Submit a policy", text: "Paste a policy link, upload screenshots, or paste the text." },
       { title: "Analyze", text: "BYAN summarizes the text and flags privacy-related points." },
       { title: "Verify", text: "Review the clause each finding refers to in its original wording." },
       { title: "Decide", text: "Use the results as a starting point, then make your own judgment." },
@@ -126,8 +118,6 @@ const content: Record<"en" | "ar", Content> = {
       "A digital environment where people can make more informed decisions about their personal data and the services they use.",
 
     principlesTitle: "Principles behind BYAN",
-    principlesIntro:
-      "People should be able to understand the terms they are asked to accept, and check the reasoning behind any finding.",
     principles: [
       { title: "Clarity", text: "Explain what the policy means, not just what it says, in plain language." },
       { title: "Transparency", text: "Every finding references the relevant policy text, so you can examine the wording and the reasoning." },
@@ -163,7 +153,7 @@ const content: Record<"en" | "ar", Content> = {
     ],
     limitsTitle: "Limits of the analysis",
     limitations:
-      "No automated analysis can guarantee that every relevant clause was found or interpreted correctly. Risk levels help you prioritize; they are not a verdict on a company, service, or policy. BYAN does not provide legal advice or make decisions for you. Policies change, so check the original service policy for the latest wording.",
+      "No automated analysis can guarantee that every relevant clause was found or interpreted correctly. Risk levels help you prioritize; they are not a verdict on a company, service, or policy. Policies change, so check the original service policy for the latest wording.",
     partialNote:
       "Partial analysis: if BYAN analyzed only part of a document, the result is not a complete review.",
     dataNote:
@@ -187,7 +177,6 @@ const content: Record<"en" | "ar", Content> = {
 
   ar: {
     tagline: "قبل أن توافق",
-    strategy: "افهم النتيجة. تحقق من المصدر. قرّر بنفسك.",
     heroLead:
       "يوافق كثيرون يوميًا على شروط الخدمة وسياسات الخصوصية دون فهم كامل لما تتضمنه. يحوّل بيان هذه الوثائق الطويلة والتقنية إلى نتائج واضحة يمكنك التحقق منها بالرجوع إلى النص الأصلي.",
     heroPoints: [
@@ -208,13 +197,10 @@ const content: Record<"en" | "ar", Content> = {
       { title: "الوعي", text: "كثيرون لا يعرفون كيف تُجمع بياناتهم أو تُستخدم أو تُشارك." },
     ],
 
-    aboutTitle: "ماذا يفعل بيان؟",
-    about:
-      "بيان (قبل أن توافق) منصة ثنائية اللغة لمراجعة الاتفاقيات الرقمية، وعلى وجه الخصوص شروط الخدمة وسياسات الخصوصية. يستخدم الذكاء الاصطناعي لتنظيم محتوى السياسات في ملاحظات، وترتبط كل ملاحظة بالنص الأصلي لتتمكن من التحقق منها بنفسك.",
 
     howTitle: "كيف يعمل بيان؟",
     howSteps: [
-      { title: "أدخل السياسة", text: "الصق النص أو استخدم طريقة إدخال مدعومة." },
+      { title: "أدخل السياسة", text: "ألصق رابط السياسة، أو ارفع لقطات شاشتها، أو ألصق نصها." },
       { title: "التحليل", text: "يلخص بيان النص ويرصد النقاط المتعلقة بالخصوصية." },
       { title: "التحقق", text: "راجع البند الذي تشير إليه كل نتيجة في صياغته الأصلية." },
       { title: "القرار", text: "استخدم النتائج نقطة انطلاق، ثم اتخذ قرارك بنفسك." },
@@ -229,8 +215,6 @@ const content: Record<"en" | "ar", Content> = {
       "بيئة رقمية يتخذ فيها الأفراد قرارات أكثر وعيًا بشأن بياناتهم الشخصية والخدمات التي يستخدمونها.",
 
     principlesTitle: "المبادئ التي يقوم عليها بيان",
-    principlesIntro:
-      "من حق المستخدم أن يفهم الشروط التي يُطلب منه قبولها، وأن يتحقق من الأساس الذي تقوم عليه أي نتيجة.",
     principles: [
       { title: "الوضوح", text: "شرح ما تعنيه السياسة، لا مجرد ما تقوله، بلغة مبسطة." },
       { title: "الشفافية", text: "كل نتيجة ترتبط بنص السياسة ذي الصلة، لتتمكن من فحص الصياغة والاستدلال معًا." },
@@ -266,7 +250,7 @@ const content: Record<"en" | "ar", Content> = {
     ],
     limitsTitle: "حدود التحليل",
     limitations:
-      "لا يمكن لأي تحليل آلي ضمان العثور على كل بند ذي صلة أو تفسيره تفسيرًا صحيحًا. ومستويات المخاطر تساعدك على ترتيب أولويات المراجعة، ولا تمثل حكمًا على شركة أو خدمة أو سياسة. ولا يقدم بيان استشارات قانونية، ولا يتخذ القرارات نيابةً عنك. وقد تتغير السياسات، لذا راجع النص الأصلي لدى الخدمة للاطلاع على أحدث صياغة.",
+      "لا يمكن لأي تحليل آلي ضمان العثور على كل بند ذي صلة أو تفسيره تفسيرًا صحيحًا. ومستويات المخاطر تساعدك على ترتيب أولويات المراجعة، ولا تمثل حكمًا على شركة أو خدمة أو سياسة. وقد تتغير السياسات، لذا راجع النص الأصلي لدى الخدمة للاطلاع على أحدث صياغة.",
     partialNote:
       "تحليل جزئي: إذا حلّل بيان جزءًا فقط من الوثيقة، فلا تُعد النتيجة مراجعة كاملة لها.",
     dataNote:
@@ -305,6 +289,47 @@ function WarningIcon() {
       <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
       <line x1="12" y1="9" x2="12" y2="13" />
       <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
+  );
+}
+
+/* Icon tile used above the Mission and Vision text */
+function IconBadge({ bg, color, children }: { bg: string; color: string; children: ReactNode }) {
+  return (
+    <span
+      aria-hidden="true"
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: 44,
+        height: 44,
+        borderRadius: 12,
+        background: bg,
+        color,
+        marginBottom: 16,
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+function MissionIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1" />
+    </svg>
+  );
+}
+
+function VisionIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
     </svg>
   );
 }
@@ -569,10 +594,6 @@ export default function AboutPage() {
               {t.howLink} →
             </Link>
           </div>
-
-          <p style={{ margin: "40px auto 0", maxWidth: 600, color: c.heading, fontSize: "1rem", fontWeight: 700 }}>
-            {t.strategy}
-          </p>
         </div>
       </header>
 
@@ -603,14 +624,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
-        </section>
-
-        {/* What BYAN does */}
-        <section style={sectionStyle} aria-labelledby="about-byan">
-          {sectionTitle("about-byan", t.aboutTitle)}
-          <div style={{ ...card, padding: "26px 28px", borderInlineStart: `4px solid ${accent}` }}>
-            <p style={{ ...bodyText, color: c.lead, fontSize: "1.02rem" }}>{t.about}</p>
-          </div>
         </section>
 
         {/* How BYAN works */}
@@ -648,6 +661,7 @@ export default function AboutPage() {
                 textAlign: align,
               }}
             >
+              <IconBadge bg="rgba(255,255,255,0.18)" color="#ffffff"><MissionIcon /></IconBadge>
               <h2
                 id="mission-title"
                 style={{
@@ -665,6 +679,7 @@ export default function AboutPage() {
             </article>
 
             <article aria-labelledby="vision-title" style={{ ...card, padding: "34px 28px", textAlign: align }}>
+              <IconBadge bg={themeColors.accentSoft} color={themeColors.accentText}><VisionIcon /></IconBadge>
               <h2
                 id="vision-title"
                 style={{
@@ -688,7 +703,6 @@ export default function AboutPage() {
         {/* Principles */}
         <section style={sectionStyle} aria-labelledby="principles">
           {sectionTitle("principles", t.principlesTitle)}
-          <p style={{ ...bodyText, maxWidth: 720 }}>{t.principlesIntro}</p>
 
           <div style={{ ...grid(240), marginTop: 28 }}>
             {t.principles.map((p) => (

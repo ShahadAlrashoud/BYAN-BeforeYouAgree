@@ -1,5 +1,6 @@
 "use client";
  
+import HeroLogo from "@/app/components/HeroLogo";
 import Link from "@/app/components/LocalizedLink";
 import { useTheme } from "../providers";
  
@@ -36,9 +37,9 @@ const content = {
         ],
         moreTitle: "More you can do",
         more: [
-            { title: "Compare two sites", text: "From any result, enter a second URL to see both scores, clause counts, and categories side by side." },
-            { title: "Switch languages", text: "View any result in Arabic or English with one click, regardless of the policy's original language." },
-            { title: "Save your results", text: "Signed-in users can save analyses and come back to them later." }
+            { title: "Compare two sites", text: "From any result, enter a second URL to see both scores, clause counts, and categories side by side.", icon: "compare", href: "/compare", linkText: "Open Compare →" },
+            { title: "Switch languages", text: "View any result in Arabic or English with one click, regardless of the policy's original language.", icon: "lang" },
+            { title: "Save your results", text: "Signed-in users can save analyses and come back to them later.", icon: "save" }
         ],
         relatedTitle: "Related",
         related: [
@@ -82,9 +83,9 @@ const content = {
         ],
         moreTitle: "ميزات إضافية",
         more: [
-            { title: "قارن بين موقعين", text: "من أي نتيجة، أدخل رابطًا ثانيًا لعرض الدرجات وعدد البنود والفئات جنبًا إلى جنب." },
-            { title: "بدّل اللغة", text: "اعرض أي نتيجة بالعربية أو الإنجليزية بنقرة واحدة، بغض النظر عن لغة السياسة الأصلية." },
-            { title: "احفظ نتائجك", text: "يمكن للمستخدمين المسجلين حفظ التحليلات والرجوع إليها لاحقًا." }
+            { title: "قارن بين موقعين", text: "من أي نتيجة، أدخل رابطًا ثانيًا لعرض الدرجات وعدد البنود والفئات جنبًا إلى جنب.", icon: "compare", href: "/compare", linkText: "افتح المقارنة ←" },
+            { title: "بدّل اللغة", text: "اعرض أي نتيجة بالعربية أو الإنجليزية بنقرة واحدة، بغض النظر عن لغة السياسة الأصلية.", icon: "lang" },
+            { title: "احفظ نتائجك", text: "يمكن للمستخدمين المسجلين حفظ التحليلات والرجوع إليها لاحقًا.", icon: "save" }
         ],
         relatedTitle: "صفحات ذات صلة",
         related: [
@@ -106,8 +107,107 @@ const RISK_COLORS = [
 const WEIGHT_COLORS = ["#c06a6a", "#a17f2d", "#4a8f68"];
 const TIER_SHARE = [30, 30, 40]; // visual width of each risk band on the 0–100 scale
  
+/* Icons for the "More you can do" cards */
+function MoreIcon({ name }: { name: string }) {
+    const common = {
+        width: 20,
+        height: 20,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.8,
+        strokeLinecap: "round" as const,
+        strokeLinejoin: "round" as const,
+        "aria-hidden": true
+    };
+    if (name === "compare")
+        return (
+            <svg {...common}>
+                <path d="M4 8h14" />
+                <path d="M14 4l4 4-4 4" />
+                <path d="M20 16H6" />
+                <path d="M10 12l-4 4 4 4" />
+            </svg>
+        );
+    if (name === "lang")
+        return (
+            <svg {...common}>
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18" />
+                <path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
+            </svg>
+        );
+    return (
+        <svg {...common}>
+            <path d="M6 3h12v18l-6-4-6 4z" />
+        </svg>
+    );
+}
+
+/* Interactive EN / AR switch shown inside the "Switch languages" card */
+function LangSwitch({
+    lang,
+    setLang,
+    isDark,
+    accent,
+    onAccent
+}: {
+    lang: "en" | "ar";
+    setLang: (l: "en" | "ar") => void;
+    isDark: boolean;
+    accent: string;
+    onAccent: string;
+}) {
+    const border = isDark ? "#334155" : "#e2e8f0";
+    const muted = isDark ? "#94a3b8" : "#64748b";
+    return (
+        <div
+            role="group"
+            aria-label={lang === "ar" ? "اللغة" : "Language"}
+            style={{
+                display: "inline-flex",
+                border: `1px solid ${border}`,
+                borderRadius: 999,
+                padding: 3,
+                marginTop: 14
+            }}
+        >
+            {(
+                [
+                    { code: "en", label: "English" },
+                    { code: "ar", label: "العربية" }
+                ] as const
+            ).map(({ code, label }) => {
+                const active = lang === code;
+                return (
+                    <button
+                        key={code}
+                        type="button"
+                        lang={code}
+                        onClick={() => setLang(code)}
+                        aria-pressed={active}
+                        style={{
+                            border: "none",
+                            borderRadius: 999,
+                            padding: "5px 14px",
+                            fontSize: "0.8rem",
+                            fontWeight: active ? 700 : 600,
+                            cursor: "pointer",
+                            background: active ? accent : "transparent",
+                            color: active ? onAccent : muted,
+                            textDecoration: active ? "none" : "underline"
+                        }}
+                    >
+                        {label}
+                    </button>
+                );
+            })}
+        </div>
+    );
+}
+
 export default function HowItWorksPage() {
-    const { theme, lang, colors: themeColors } = useTheme();
+    const { theme, lang, setLang, colors: themeColors } = useTheme();
     const isDark = theme === "dark";
     const isAr = lang === "ar";
     const t = content[lang];
@@ -155,6 +255,7 @@ export default function HowItWorksPage() {
         >
             {/* Hero */}
             <section style={{ maxWidth: 760, margin: "0 auto", padding: "72px 24px 48px", textAlign: align }}>
+                <HeroLogo align="start" />
                 <span
                     style={{
                         display: "inline-block",
@@ -333,9 +434,47 @@ export default function HowItWorksPage() {
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16 }}>
                     {t.more.map((m) => (
                         <div key={m.title} style={cardStyle}>
-                            <div style={{ width: 28, height: 3, borderRadius: 2, background: themeColors.accent, marginBottom: 14 }} />
+                            <div
+                                style={{
+                                    width: 40,
+                                    height: 40,
+                                    borderRadius: 12,
+                                    background: themeColors.accentSoft,
+                                    color: themeColors.accentText,
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    marginBottom: 14
+                                }}
+                            >
+                                <MoreIcon name={m.icon} />
+                            </div>
                             <h3 style={{ margin: "0 0 6px", fontSize: "1rem", fontWeight: 700 }}>{m.title}</h3>
                             <p style={{ margin: 0, color: colors.body, fontSize: "0.9rem", lineHeight: 1.7 }}>{m.text}</p>
+                            {m.icon === "lang" && (
+                                <LangSwitch
+                                    lang={lang}
+                                    setLang={setLang}
+                                    isDark={isDark}
+                                    accent={themeColors.accent}
+                                    onAccent={themeColors.onAccent}
+                                />
+                            )}
+                            {m.href && (
+                                <Link
+                                    href={m.href}
+                                    style={{
+                                        display: "inline-block",
+                                        marginTop: 12,
+                                        color: themeColors.accentText,
+                                        fontWeight: 700,
+                                        fontSize: "0.9rem",
+                                        textDecoration: "none"
+                                    }}
+                                >
+                                    {m.linkText}
+                                </Link>
+                            )}
                         </div>
                     ))}
                 </div>

@@ -22,6 +22,14 @@ export const inputStrings = {
         limitTitle: "Daily limit reached",
         limitBody: "You have used today's analysis. You can still open results that were analyzed before, or try again tomorrow.",
         privacy: "Read the Privacy Policy",
+        tabHints: {
+            url: "Paste the link to a website's Terms of Service or Privacy Policy page. BYAN reads the text and analyzes it. Some sites block automated reading; if that happens, use Paste text instead.",
+            files: "Upload screenshots of the policy. The text is read in your browser, and the images are not sent to the server.",
+            text: "Copy the policy text from the page and paste it here. Use at least 50 characters.",
+        },
+        aiTitle: "About the AI model",
+        aiText: "BYAN uses a custom classifier, trained on labelled privacy-policy sentences, to sort each clause into a category. OpenAI writes the summary and the explanations.",
+        aiLink: "Read how the custom model works →",
         accessRequired: "The full analysis needs an access code. Choose Full analysis on the input page and enter the code.",
     },
     ar: {
@@ -47,6 +55,14 @@ export const inputStrings = {
         limitTitle: "تم بلوغ الحد اليومي",
         limitBody: "لقد استخدمت تحليل اليوم. ما زال بإمكانك فتح النتائج التي حُللت سابقًا، أو المحاولة غدًا.",
         privacy: "اقرأ سياسة الخصوصية",
+        tabHints: {
+            url: "الصق رابط صفحة شروط الخدمة أو سياسة الخصوصية لأي موقع. يقرأ بيان النص ويحلله. بعض المواقع تمنع القراءة الآلية، وفي هذه الحالة استخدم لصق النص بدلًا من ذلك.",
+            files: "ارفع لقطات شاشة لصفحة السياسة. يُقرأ النص داخل متصفحك، ولا تُرسل الصور إلى الخادم.",
+            text: "انسخ نص السياسة من الصفحة والصقه هنا. يلزم 50 حرفًا على الأقل.",
+        },
+        aiTitle: "عن نموذج الذكاء الاصطناعي",
+        aiText: "يستخدم بيان مصنِّفًا مخصصًا، دُرِّب على جمل من سياسات الخصوصية الموسومة، لتصنيف كل بند في فئة. ويكتب OpenAI الملخص والشروح.",
+        aiLink: "اقرأ كيف يعمل النموذج المخصص ←",
         accessRequired: "التحليل الكامل يحتاج رمز وصول. اختر التحليل الكامل من صفحة الإدخال وأدخل الرمز.",
     },
 } as const;

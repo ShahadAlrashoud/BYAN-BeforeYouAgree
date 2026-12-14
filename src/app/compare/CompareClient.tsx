@@ -1,5 +1,6 @@
 "use client";
 
+import HeroLogo from "@/app/components/HeroLogo";
 import type { FormEvent, CSSProperties } from "react";
 import { useState } from "react";
 import { useTheme } from "../providers";
@@ -22,7 +23,14 @@ type WebsiteResult = {
 type SampleSite = {
   name: string;
   score: number;
-  clauses: { category: string; text: string; level: "high" | "medium" | "low" }[];
+  summary: string;
+  clauses: {
+    category: string;
+    text: string;
+    quote: string;
+    action: string;
+    level: "high" | "medium" | "low";
+  }[];
 };
 
 const translations = {
@@ -68,25 +76,31 @@ const translations = {
 
     sampleLabel: "Format example only",
     sampleTitle: "Sample comparison",
+    sampleSummary: "Summary",
+    sampleQuote: "Original text (example)",
+    sampleMeans: "What it means",
+    sampleAction: "What you can do",
     sampleNote:
       "Format example only unless its weights are shown. Key differences are generated from detected clauses and may not capture the full policy. Illustrative example with fictional services.",
     sampleSites: [
       {
         name: "example-shop.com",
         score: 28,
+        summary: "This example service shares data only with the providers it needs to complete a purchase, and nothing renews automatically.",
         clauses: [
-          { category: "Data sharing", text: "Shares data only with payment and delivery providers.", level: "low" },
-          { category: "Renewal", text: "No automatic renewal.", level: "low" },
-          { category: "Disputes", text: "Disputes handled in local courts.", level: "medium" },
+          { category: "Data sharing", text: "Your data goes only to payment and delivery providers.", quote: "We share your details only with payment and delivery providers.", action: "Nothing urgent. Check again if you change your payment or delivery provider.", level: "low" },
+          { category: "Renewal", text: "Nothing renews automatically.", quote: "Purchases are one-time and do not renew automatically.", action: "No action needed. Keep the order confirmation in case you need it.", level: "low" },
+          { category: "Disputes", text: "Disagreements go to the local courts.", quote: "Any dispute is decided by the courts in the local area.", action: "Keep receipts and messages in case you need to take a dispute to court.", level: "medium" },
         ],
       },
       {
         name: "sample-app.com",
         score: 74,
+        summary: "This example service shares data with advertising partners, renews subscriptions automatically and sends disputes to private arbitration.",
         clauses: [
-          { category: "Data sharing", text: "May share data with advertising partners.", level: "high" },
-          { category: "Renewal", text: "Subscription renews automatically each period.", level: "medium" },
-          { category: "Disputes", text: "Mandatory private arbitration.", level: "high" },
+          { category: "Data sharing", text: "Your data may reach companies that advertise to you.", quote: "We may share your data with advertising partners.", action: "Look for an opt-out from advertising sharing in the account settings.", level: "high" },
+          { category: "Renewal", text: "The subscription renews on its own each period.", quote: "Your subscription renews automatically at the end of each period.", action: "Set a reminder before the renewal date and cancel if you no longer need it.", level: "medium" },
+          { category: "Disputes", text: "Disputes are settled privately, not in court.", quote: "All disputes must go to private arbitration.", action: "Read the arbitration clause and check whether you can opt out within a set time.", level: "high" },
         ],
       },
     ] as SampleSite[],
@@ -138,25 +152,31 @@ const translations = {
 
     sampleLabel: "نموذج توضيحي فقط", 
     sampleTitle: "مقارنة نموذجية",
+    sampleSummary: "الملخص",
+    sampleQuote: "النص الأصلي (مثال)",
+    sampleMeans: "ماذا يعني",
+    sampleAction: "الإجراء المقترح",
     sampleNote:
       "نموذج توضيحي فقط ما دُونت أوزانه. تُنشأ الفروق الجوهرية من البنود المكتشفة وقد لا تشمل السياسة بأكملها. مثال توضيحي لخدمات وهمية، وليست نتائج عن مواقع حقيقية.", 
     sampleSites: [
       {
         name: "example-shop.com",
         score: 28,
+        summary: "تشارك هذه الخدمة التوضيحية البيانات فقط مع المزودين اللازمين لإتمام الشراء، ولا يتجدد أي شيء تلقائيًا.",
         clauses: [
-          { category: "مشاركة البيانات", text: "تُشارك البيانات فقط مع مزوّدي الدفع والتوصيل.", level: "low" },
-          { category: "التجديد", text: "لا يوجد تجديد تلقائي.", level: "low" },
-          { category: "النزاعات", text: "تُنظر النزاعات أمام المحاكم المحلية.", level: "medium" },
+          { category: "مشاركة البيانات", text: "تصل بياناتك فقط إلى مزودي الدفع والتوصيل.", quote: "نشارك بياناتك فقط مع مزودي الدفع والتوصيل.", action: "لا يلزم إجراء عاجل. راجع الأمر إن غيّرت مزود الدفع أو التوصيل.", level: "low" },
+          { category: "التجديد", text: "لا يتجدد أي شيء تلقائيًا.", quote: "المشتريات لمرة واحدة ولا تتجدد تلقائيًا.", action: "لا يلزم إجراء. احتفظ بتأكيد الطلب في حال احتجته.", level: "low" },
+          { category: "النزاعات", text: "تُحال الخلافات إلى المحاكم المحلية.", quote: "تُفصل أي نزاع أمام المحاكم في المنطقة المحلية.", action: "احتفظ بالإيصالات والرسائل في حال احتجت إلى رفع نزاع أمام المحكمة.", level: "medium" },
         ],
       },
       {
         name: "sample-app.com",
         score: 74,
+        summary: "تشارك هذه الخدمة التوضيحية البيانات مع شركاء إعلانيين، وتجدد الاشتراكات تلقائيًا، وتحيل النزاعات إلى تحكيم خاص.",
         clauses: [
-          { category: "مشاركة البيانات", text: "قد تُشارك البيانات مع شركاء إعلانيين.", level: "high" },
-          { category: "التجديد", text: "يتجدد الاشتراك تلقائيًا كل فترة.", level: "medium" },
-          { category: "النزاعات", text: "تحكيم خاص إلزامي.", level: "high" },
+          { category: "مشاركة البيانات", text: "قد تصل بياناتك إلى شركات تعلن لك.", quote: "قد نشارك بياناتك مع شركاء إعلانيين.", action: "ابحث في إعدادات الحساب عن خيار إيقاف مشاركة البيانات للإعلانات.", level: "high" },
+          { category: "التجديد", text: "يتجدد الاشتراك تلقائيًا في كل فترة.", quote: "يتجدد اشتراكك تلقائيًا في نهاية كل فترة.", action: "ضع تذكيرًا قبل موعد التجديد، وألغِ الاشتراك إن لم تعد بحاجة إليه.", level: "medium" },
+          { category: "النزاعات", text: "تُحسم النزاعات بشكل خاص لا أمام المحاكم.", quote: "يجب إحالة جميع النزاعات إلى تحكيم خاص.", action: "اقرأ بند التحكيم وتحقق من إمكانية الانسحاب منه خلال مدة محددة.", level: "high" },
         ],
       },
     ] as SampleSite[],
@@ -570,6 +590,7 @@ export default function ComparePage() {
     <div style={page}>
       <div style={container}>
         <header style={{ textAlign: "center", marginBottom: 36 }}>
+          <HeroLogo />
           <h1
             style={{
               fontSize: "clamp(28px, 5vw, 40px)",
@@ -793,7 +814,7 @@ export default function ComparePage() {
                 {t.sampleSites.map((site, i) => {
                   const lv = getRiskLevel(site.score, t, isDark);
                   return (
-                    <article key={site.name} style={{ ...card, borderStyle: "dashed" }}>
+                    <article key={site.name} style={card}>
                       <h3
                         dir="ltr"
                         style={{
@@ -821,27 +842,58 @@ export default function ComparePage() {
                           {lv.label}
                         </span>
                       </div>
-                      <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
+                      <div style={{ position: "relative", height: 8, borderRadius: 999, marginBottom: 16, background: "linear-gradient(to right, #22c55e, #f59e0b, #ef4444)" }}>
+                        <span
+                          aria-hidden="true"
+                          style={{ position: "absolute", top: "50%", insetInlineStart: `${site.score}%`, marginInlineStart: -9, marginTop: -9, width: 18, height: 18, borderRadius: "50%", background: "#ffffff", border: `3px solid ${lv.color}` }}
+                        />
+                      </div>
+                      <div style={{ borderRadius: 12, border: `1px solid ${colors.border}`, borderInlineStart: `4px solid ${lv.color}`, background: themeColors.accentSoft, padding: "12px 14px", marginBottom: 16 }}>
+                        <span style={{ display: "block", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: themeColors.accentText, marginBottom: 4 }}>{t.sampleSummary}</span>
+                        <p style={{ margin: 0, fontSize: 13, lineHeight: 1.7, color: colors.heading }}>{site.summary}</p>
+                      </div>
+                      <div style={{ display: "grid", gap: 16 }}>
                         {site.clauses.map((c) => (
-                          <li
+                          <div
                             key={c.category}
                             style={{
-                              border: `1px solid ${colors.border}`,
-                              borderRadius: 12,
-                              padding: "10px 14px",
+                              borderTop: `1px solid ${colors.border}`,
+                              borderBottom: `1px solid ${colors.border}`,
+                              borderInlineStart: `4px solid ${lvl[c.level]}`,
+                              borderRadius: 14,
+                              padding: "14px 16px",
+                              background: themeColors.card,
                             }}
                           >
-                            <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", marginBottom: 4 }}>
-                              <strong style={{ fontSize: 13, color: colors.heading }}>{c.category}</strong>
+                            <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
+                              <strong style={{ fontSize: 14, color: colors.heading }}>{c.category}</strong>
                               <span style={{ fontSize: 12, fontWeight: 700, color: lvl[c.level] }}>
                                 <span aria-hidden="true">{levelSymbol[c.level]} </span>
                                 {t.risk}: {levelLabel[c.level]}
                               </span>
                             </div>
-                            <p style={{ margin: 0, fontSize: 13, lineHeight: 1.7 }}>{c.text}</p>
-                          </li>
+                            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
+                              <div>
+                                <span style={{ display: "block", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: colors.muted, marginBottom: 4 }}>{t.sampleQuote}</span>
+                                <blockquote
+                                  dir="auto"
+                                  style={{ margin: 0, padding: "10px 12px", borderRadius: 10, border: `1px solid ${colors.border}`, background: isDark ? "rgba(255,255,255,0.04)" : "#f8fafc", color: colors.heading, fontSize: 13, lineHeight: 1.6, fontStyle: "italic" }}
+                                >
+                                  “{c.quote}”
+                                </blockquote>
+                              </div>
+                              <div>
+                                <span style={{ display: "block", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: colors.muted, marginBottom: 4 }}>{t.sampleMeans}</span>
+                                <p style={{ margin: "0 0 12px", fontSize: 13, lineHeight: 1.7, color: colors.heading }}>{c.text}</p>
+                                <div style={{ background: themeColors.accentSoft, borderRadius: 10, padding: "10px 12px" }}>
+                                  <span style={{ display: "block", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: themeColors.accentText, marginBottom: 4 }}>{t.sampleAction}</span>
+                                  <p style={{ margin: 0, fontSize: 13, lineHeight: 1.6, color: colors.heading, fontWeight: 500 }}>{c.action}</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
                         ))}
-                      </ul>
+                      </div>
                     </article>
                   );
                 })}

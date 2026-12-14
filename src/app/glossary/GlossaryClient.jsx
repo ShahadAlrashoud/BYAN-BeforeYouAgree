@@ -1,5 +1,6 @@
 "use client";
 
+import HeroLogo from "@/app/components/HeroLogo";
 import { useMemo, useState } from "react";
 import Link from "@/app/components/LocalizedLink";
 import { useTheme } from "../providers";
@@ -154,7 +155,12 @@ const css = `
 .gl-controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .gl-search {
   flex: 1 1 280px;
+  height: 2.75rem;
+  box-sizing: border-box;
   padding: .6rem .9rem;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
   border: 1px solid var(--gl-line);
   border-radius: 10px;
   background: var(--gl-surface);
@@ -206,8 +212,8 @@ const css = `
   font-weight: 600;
   text-decoration: none;
   color: inherit;
-  border: 1px solid var(--gl-line);
-  background: var(--gl-surface);
+  border: 1px solid color-mix(in srgb, var(--gl-accent) 30%, var(--gl-line));
+  background: color-mix(in srgb, var(--gl-accent) 10%, var(--gl-surface));
 }
 .gl-index a:hover {
   border-color: var(--gl-accent);
@@ -400,6 +406,7 @@ export default function GlossaryClient() {
       <style dangerouslySetInnerHTML={{ __html: css }} />
 
       <header className="gl-header">
+        <HeroLogo align="start" />
         <h1 className="gl-title">{t.title}</h1>
         <p className="gl-intro">{t.intro}</p>
           <p className="gl-legend">

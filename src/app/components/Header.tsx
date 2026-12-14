@@ -373,7 +373,7 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
                     display: "grid",
                     gridTemplateColumns: "1fr auto 1fr",
                     alignItems: "center",
-                    padding: compact ? "12px 16px" : "12px 24px 8px",
+                    padding: compact ? "12px 16px" : "12px 24px",
                 }}
             >
                 {/* Start side: menu toggle (mobile) or site controls (desktop) */}
