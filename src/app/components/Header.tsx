@@ -1,14 +1,14 @@
 "use client";
-
+ 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "@/app/components/LocalizedLink";
 import { usePathname } from "next/navigation";
 import { useTheme } from "../providers";
 import BYANLogo from "./BYANLogo";
 import { stripArPrefix } from "@/lib/lang";
-
+ 
 /* ---------- Icons ---------- */
-
+ 
 function MoonIcon({ color }: { color: string }) {
     return (
         <svg
@@ -26,7 +26,7 @@ function MoonIcon({ color }: { color: string }) {
         </svg>
     );
 }
-
+ 
 function SunIcon({ color }: { color: string }) {
     return (
         <svg
@@ -52,7 +52,7 @@ function SunIcon({ color }: { color: string }) {
         </svg>
     );
 }
-
+ 
 function MenuIcon({ color, open }: { color: string; open: boolean }) {
     return (
         <svg
@@ -80,9 +80,9 @@ function MenuIcon({ color, open }: { color: string; open: boolean }) {
         </svg>
     );
 }
-
+ 
 /* ---------- Content ---------- */
-
+ 
 const content = {
     en: {
         home: "Home",
@@ -111,17 +111,17 @@ const content = {
         mainNav: "التنقل الرئيسي",
     },
 };
-
+ 
 /* ---------- Navigation ---------- */
 const navItems = [
     { href: "/", key: "home" },
-
+ 
     { href: "/how-it-works", key: "howItWorks" },
     { href: "/compare", key: "compare" },
     { href: "/glossary", key: "glossary" },
     { href: "/about", key: "about" },
 ] as const;
-
+ 
 /* New header (NEW_HOME): one menu, in this order. */
 type MenuKey = "tryIt" | "home" | "howItWorks" | "compare" | "glossary" | "about";
 const newMenuItems: { href: string; key: MenuKey }[] = [
@@ -132,50 +132,50 @@ const newMenuItems: { href: string; key: MenuKey }[] = [
     { href: "/glossary", key: "glossary" },
     { href: "/about", key: "about" },
 ];
-
+ 
 /* ---------- Hooks ---------- */
-
+ 
 function useIsMobile(breakpoint = 768) {
     const [isMobile, setIsMobile] = useState(false);
-
+ 
     useEffect(() => {
         const mq = window.matchMedia(`(max-width: ${breakpoint}px)`);
         const update = () => setIsMobile(mq.matches);
-
+ 
         update();
         mq.addEventListener("change", update);
-
+ 
         return () => mq.removeEventListener("change", update);
     }, [breakpoint]);
-
+ 
     return isMobile;
 }
-
+ 
 /* ---------- Component ---------- */
-
+ 
 // newHome comes from the server layout (NEW_HOME flag, read per request).
 // Both default to false: the header is then exactly the current one.
 export default function Header({ newHome = false }: { newHome?: boolean }) {
     const { theme, toggleTheme, lang, setLang, colors: themeColors } = useTheme();
     const pathname = usePathname();
-
+ 
     // 900px: the centered logo needs room beside the language / text-size / theme controls
     const isMobile = useIsMobile(900);
     const [menuOpen, setMenuOpen] = useState(false);
-
+ 
     // Narrow screens use the menu button and card; wider screens show the nav row under the logo.
     const compact = isMobile;
     const toggleRef = useRef<HTMLButtonElement>(null);
     const menuRef = useRef<HTMLDivElement>(null);
     const menuEntries: readonly { href: string; key: MenuKey }[] = newHome ? newMenuItems : navItems;
-
+ 
     // Logo state (keyboard focus opens the badge phrase)
     const [logoFocused, setLogoFocused] = useState(false);
-
+ 
     const isDark = theme === "dark";
     const isAr = lang === "ar";
     const t = content[isAr ? "ar" : "en"];
-
+ 
     // Header-specific tokens, driven by the shared theme colors
     const c = {
         accent: themeColors.accent,
@@ -188,23 +188,23 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
         langBorder: isDark ? "#334155" : "#e2e8f0",
         langText: isDark ? "#94a3b8" : "#64748b",
     };
-
+ 
     /* Close mobile menu on navigation */
     useEffect(() => {
         setMenuOpen(false);
     }, [pathname]);
-
+ 
     /* Close mobile menu when switching to desktop */
     useEffect(() => {
         if (!isMobile) {
             setMenuOpen(false);
         }
     }, [isMobile]);
-
+ 
     /* Close mobile menu with Escape */
     useEffect(() => {
         if (!menuOpen) return;
-
+ 
         const onKey = (e: KeyboardEvent) => {
             if (e.key === "Escape") {
                 setMenuOpen(false);
@@ -212,17 +212,17 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
                 if (newHome) toggleRef.current?.focus();
             }
         };
-
+ 
         window.addEventListener("keydown", onKey);
-
+ 
         return () => window.removeEventListener("keydown", onKey);
     }, [menuOpen, newHome]);
-
+ 
     /* New header: when the menu opens, move focus to its first item (the menu sits after the bar in the page order) */
     useEffect(() => {
         if (newHome && menuOpen) menuRef.current?.querySelector("a")?.focus();
     }, [newHome, menuOpen]);
-
+ 
     /* Active navigation item */
     // Ignore the /ar prefix so the active item is right on Arabic URLs too
     const currentPath = stripArPrefix(pathname || "/");
@@ -230,7 +230,7 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
         href === "/"
             ? currentPath === "/"
             : currentPath === href || currentPath.startsWith(href + "/");
-
+ 
     /* Desktop navigation link */
     const navLinkStyle = (href: string): CSSProperties => ({
         color: isActive(href) ? c.accentText : c.link,
@@ -243,7 +243,7 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
             : "2px solid transparent",
         transition: "border-color 0.2s ease, color 0.2s ease",
     });
-
+ 
     /* Mobile navigation link */
     const mobileLinkStyle = (href: string): CSSProperties => ({
         color: isActive(href) ? c.accentText : c.link,
@@ -253,7 +253,7 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
         padding: "12px 4px",
         borderBottom: `1px solid ${c.border}`,
     });
-
+ 
     /* Compact language switch, with readable text labels */
     const languageControl = (
         <div
@@ -277,7 +277,7 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
                 ] as const
             ).map(({ code, label }) => {
                 const active = lang === code;
-
+ 
                 return (
                     <button
                         key={code}
@@ -290,8 +290,8 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
                             background: active ? c.accent : "transparent",
                             color: active ? c.onAccent : c.langText,
                             borderRadius: 999,
-                            padding: "4px 10px",
-                            fontSize: "0.78rem",
+                            padding: "2px 8px",
+                            fontSize: "0.72rem",
                             fontWeight: active ? 700 : 600,
                             cursor: "pointer",
                             lineHeight: 1.3,
@@ -305,7 +305,7 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
             })}
         </div>
     );
-
+ 
     /* Theme toggle */
     const themeToggle = (
         <button
@@ -330,7 +330,7 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
             )}
         </button>
     );
-
+ 
     /* Mobile menu toggle (shown on the start side of the bar) */
     const menuToggle = (
         <button
@@ -353,7 +353,7 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
             <MenuIcon color={c.accent} open={menuOpen} />
         </button>
     );
-
+ 
     return (
         <header
             dir={isAr ? "rtl" : "ltr"}
@@ -385,16 +385,9 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
                         justifySelf: "start",
                     }}
                 >
-                    {compact ? (
-                        menuToggle
-                    ) : (
-                        <>
-                            {languageControl}
-                            {themeToggle}
-                        </>
-                    )}
+                    {compact ? menuToggle : languageControl}
                 </div>
-
+ 
                 {/* Logo: always centered, links to the main page */}
                 <div dir="ltr" style={{ justifySelf: "center" }}>
                     <Link
@@ -414,11 +407,11 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
                         />
                     </Link>
                 </div>
-
-                {/* End side: empty, kept so the logo stays centered */}
-                <div />
+ 
+                {/* End side: theme toggle on wide screens, so the logo stays centered between the two controls */}
+                <div style={{ justifySelf: "end" }}>{!compact && themeToggle}</div>
             </div>
-
+ 
             {/* Desktop navigation: its own row under the centered logo */}
             {!compact && (
                 <nav
@@ -443,7 +436,7 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
                     ))}
                 </nav>
             )}
-
+ 
             {/* Mobile menu */}
             {compact && menuOpen && (
                 <div
@@ -474,7 +467,7 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
                             </Link>
                         ))}
                     </nav>
-
+ 
                     {/* Mobile controls */}
                     <div
                         style={{

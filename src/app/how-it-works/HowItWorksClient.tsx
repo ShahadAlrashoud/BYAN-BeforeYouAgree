@@ -1,8 +1,8 @@
 "use client";
-
+ 
 import Link from "@/app/components/LocalizedLink";
 import { useTheme } from "../providers";
-
+ 
 const content = {
     en: {
         eyebrow: "How It Works",
@@ -97,7 +97,7 @@ const content = {
         backLink: "→ العودة إلى الصفحة الرئيسية"
     }
 };
-
+ 
 const RISK_COLORS = [
     { ring: "#86d9a4", bg: "#eafcf1", text: "#4a8f68" },
     { ring: "#f2c96b", bg: "#fdf6e3", text: "#a17f2d" },
@@ -105,14 +105,14 @@ const RISK_COLORS = [
 ];
 const WEIGHT_COLORS = ["#c06a6a", "#a17f2d", "#4a8f68"];
 const TIER_SHARE = [30, 30, 40]; // visual width of each risk band on the 0–100 scale
-
+ 
 export default function HowItWorksPage() {
     const { theme, lang, colors: themeColors } = useTheme();
     const isDark = theme === "dark";
     const isAr = lang === "ar";
     const t = content[lang];
     const align = isAr ? "right" : "left";
-
+ 
     const colors = {
         bg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "#ffffff",
         altBg: isDark ? "#0f172a" : "#f8fafc",
@@ -122,7 +122,7 @@ export default function HowItWorksPage() {
         card: isDark ? "#111827" : "#ffffff",
         track: isDark ? "#1e293b" : "#e2e8f0"
     };
-
+ 
     const sectionLabel = {
         margin: "0 0 24px",
         color: themeColors.accentText,
@@ -132,7 +132,7 @@ export default function HowItWorksPage() {
         textTransform: "uppercase" as const,
         textAlign: align as "left" | "right"
     };
-
+ 
     const cardStyle = {
         background: colors.card,
         border: `1px solid ${colors.line}`,
@@ -140,14 +140,14 @@ export default function HowItWorksPage() {
         padding: "20px 22px",
         textAlign: align as "left" | "right"
     };
-
+ 
     const num = (n: number) => (isAr ? n.toLocaleString("ar-SA") : n);
-
+ 
     // First step is the lightest, last step is the full accent color
     const MIN_STRENGTH = 35;
     const stepStrength = (i: number, total: number) =>
         total <= 1 ? 100 : Math.round(MIN_STRENGTH + (i / (total - 1)) * (100 - MIN_STRENGTH));
-
+ 
     return (
         <main
             dir={isAr ? "rtl" : "ltr"}
@@ -176,7 +176,7 @@ export default function HowItWorksPage() {
                 </h1>
                 <p style={{ margin: 0, color: colors.body, fontSize: "1.05rem", lineHeight: 1.7, maxWidth: 620 }}>{t.subtitle}</p>
             </section>
-
+ 
             {/* Steps (original design) */}
             <section style={{ maxWidth: 760, margin: "0 auto", padding: "16px 24px 56px" }}>
                 <h2 style={sectionLabel}>{t.stepsTitle}</h2>
@@ -185,7 +185,7 @@ export default function HowItWorksPage() {
                     const strength = stepStrength(i, t.steps.length);
                     const nextStrength = stepStrength(i + 1, t.steps.length);
                     const isStrong = strength >= 70;
-
+ 
                     return (
                         <div key={i} style={{ display: "flex", gap: 20 }}>
                             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0 }}>
@@ -230,23 +230,23 @@ export default function HowItWorksPage() {
                     </Link>
                 </p>
             </section>
-
+ 
             {/* Reading results */}
             <section style={{ background: colors.altBg, padding: "64px 24px", borderTop: `1px solid ${colors.line}`, borderBottom: `1px solid ${colors.line}` }}>
                 <div style={{ maxWidth: 760, margin: "0 auto", textAlign: align }}>
                     <h2 style={sectionLabel}>{t.readTitle}</h2>
-
+ 
                     {/* Risk score scale */}
                     <h3 style={{ margin: "0 0 8px", fontSize: "1.1rem" }}>{t.scoreTitle}</h3>
                     <p style={{ margin: "0 0 28px", color: colors.body, lineHeight: 1.7 }}>{t.scoreText}</p>
-
+ 
                     <div dir="ltr" style={{ position: "relative", marginBottom: 56 }}>
                         <div style={{ display: "flex", height: 12, borderRadius: 999, overflow: "hidden" }}>
                             {t.tiers.map((_, i) => (
                                 <div key={i} style={{ flex: TIER_SHARE[i], background: RISK_COLORS[i].ring }} />
                             ))}
                         </div>
-
+ 
                         <div style={{ position: "relative", height: 22, marginTop: 8 }}>
                             {[0, 30, 60, 100].map((tick) => (
                                 <span
@@ -264,7 +264,7 @@ export default function HowItWorksPage() {
                                 </span>
                             ))}
                         </div>
-
+ 
                         <div style={{ display: "flex", marginTop: 10 }}>
                             {t.tiers.map((label, i) => (
                                 <div
@@ -287,7 +287,7 @@ export default function HowItWorksPage() {
                             ))}
                         </div>
                     </div>
-
+ 
                     {/* Clause weights */}
                     <h3 style={{ margin: "0 0 8px", fontSize: "1.1rem" }}>{t.clauseTitle}</h3>
                     <p style={{ margin: "0 0 20px", color: colors.body, lineHeight: 1.7 }}>{t.clauseText}</p>
@@ -326,7 +326,7 @@ export default function HowItWorksPage() {
                     </div>
                 </div>
             </section>
-
+ 
             {/* More */}
             <section style={{ maxWidth: 760, margin: "0 auto", padding: "64px 24px 0" }}>
                 <h2 style={sectionLabel}>{t.moreTitle}</h2>
@@ -340,7 +340,7 @@ export default function HowItWorksPage() {
                     ))}
                 </div>
             </section>
-
+ 
             {/* Related */}
             <section style={{ maxWidth: 760, margin: "0 auto", padding: "56px 24px 0" }}>
                 <h2 style={sectionLabel}>{t.relatedTitle}</h2>
@@ -357,7 +357,7 @@ export default function HowItWorksPage() {
                     ))}
                 </div>
             </section>
-
+ 
             {/* Footer actions */}
             <section style={{ maxWidth: 760, margin: "0 auto", padding: "56px 24px 72px", textAlign: "center" }}>
                 <p style={{ margin: "0 0 32px", color: colors.body, fontSize: "0.88rem", textAlign: align }}>
@@ -366,7 +366,7 @@ export default function HowItWorksPage() {
                         {t.noteLink}
                     </Link>
                 </p>
-
+ 
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
                     <Link
                         href="/"
@@ -390,3 +390,4 @@ export default function HowItWorksPage() {
         </main>
     );
 }
+ 

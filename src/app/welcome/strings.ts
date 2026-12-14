@@ -1,5 +1,5 @@
 // Visible strings for the welcome page. English (en) and Arabic (ar).
-
+ 
 export const welcomeStrings = {
     en: {
         title: "Understand a privacy policy before you agree to it",
@@ -7,7 +7,7 @@ export const welcomeStrings = {
         allowance: "Each visitor can run one new analysis per day. Results BYAN has already analyzed recently open without using it. No sign-up is needed.",
         tryIt: "Try it",
         tourLink: "Take a quick tour",
-
+ 
         miniTitle: "Sample analysis",
         demoLabel: "Example, not a real analysis",
         scaleLow: "Low risk",
@@ -43,15 +43,15 @@ export const welcomeStrings = {
                 action: "Ask the service to delete your data, and check whether your account settings allow it.",
             },
         ],
-
+ 
         howHeading: "How It Works",
         howLearnMore: "Learn more",
         howSteps: [
-            { title: "Enter a URL", text: "Paste the link to the site's Privacy Policy for a more accurate analysis." },
-            { title: "We open the policy", text: "BYAN opens the page you pasted." },
-            { title: "We read the fine print", text: "The text is analyzed in Arabic or English, and you get a 0–100 risk score with a summary and the clauses found." },
+            { title: "Enter the policy page URL", text: "Paste the link to the site's Privacy Policy for a more accurate analysis." },
+            { title: "We read the fine print", text: "The document's language is detected automatically, and the text is analyzed in Arabic or English to identify clauses that may affect you." },
+            { title: "You get your results", text: "Your results are categorized as Low, Moderate, or High risk, with a plain-language summary and a list of detected clauses, each with its own risk weight." },
         ],
-
+ 
         featuresTitle: "What You Get",
         features: [
             { title: "Terms of Service", text: "Understand what you're agreeing to." },
@@ -59,29 +59,29 @@ export const welcomeStrings = {
             { title: "Potential Risks", text: "Spot clauses that may concern you." },
             { title: "Plain Language", text: "Complex legal language, simplified — in English or Arabic." },
         ],
-
+ 
         legendTitle: "Know the risk at a glance",
         legendText: "Every policy is summarized in a single risk score from 0 to 100, classified into one of three levels: 0–29 Low, 30–59 Moderate Risk, 60–100 High Risk. A higher score means higher risk.",
         legend: ["Low", "Moderate Risk", "High Risk"],
-
+ 
         disclaimerTitle: "Disclaimer",
         disclaimerText: "BYAN provides automated, informational analysis only. It is not legal advice, and results may be incomplete or inaccurate. Please read the original policies before agreeing.",
         disclaimerLink: "Read full disclaimer",
-
+ 
         ctaTitle: "Before you agree, know what you're agreeing to.",
-
+ 
         linksLabel: "More links",
         cardsTitle: "Recently analyzed websites",
         viewAll: "View all",
     },
-
+ 
     ar: {
         title: "افهم سياسة الخصوصية قبل أن توافق عليها",
         intro: "ألصق رابط سياسة الخصوصية أو شروط الخدمة لأي موقع. يعرض بيان البنود التي قد تؤثر عليك، ومع كل بند اقتباس حرفي من النص الأصلي.",
         allowance: "يمكن لكل زائر إجراء تحليل جديد واحد في اليوم. النتائج التي حللها بيان مؤخرًا تُفتح دون استهلاكه. لا حاجة إلى التسجيل.",
         tryIt: "جرّب الآن",
         tourLink: "خذ جولة سريعة",
-
+ 
         miniTitle: "تحليل نموذجي",
         demoLabel: "مثال، وليس تحليلًا حقيقيًا",
         scaleLow: "منخفض",
@@ -117,15 +117,15 @@ export const welcomeStrings = {
                 action: "اطلب حذف بياناتك، وتحقق مما إذا كانت إعدادات حسابك تتيح ذلك.",
             },
         ],
-
+ 
         howHeading: "كيف يعمل",
         howLearnMore: "اعرف المزيد",
         howSteps: [
-            { title: "أدخل الرابط", text: "الصق رابط صفحة سياسة الخصوصية للموقع للحصول على تحليل أدق." },
-            { title: "نفتح السياسة", text: "يفتح بيان الصفحة التي لصقتها." },
-            { title: "نقرأ التفاصيل الدقيقة", text: "يُحلَّل النص بالعربية أو الإنجليزية، وتحصل على درجة مخاطر من 0 إلى 100 مع ملخص وقائمة بالبنود المكتشفة." },
+            { title: "أدخل رابط صفحة السياسة", text: "الصق رابط صفحة سياسة الخصوصية للحصول على تحليل أدق." },
+            { title: "نقرأ التفاصيل الدقيقة", text: "يتم اكتشاف لغة المستند تلقائيًا، ويُحلَّل النص بالعربية أو الإنجليزية لتحديد البنود التي قد تؤثر عليك." },
+            { title: "احصل على النتائج", text: "تُصنَّف نتائجك إلى خطورة منخفضة أو متوسطة أو عالية، مع ملخص بلغة بسيطة وقائمة بالبنود المكتشفة، ولكل بند وزن خطورة خاص به." },
         ],
-
+ 
         featuresTitle: "ماذا ستحصل عليه",
         features: [
             { title: "شروط الخدمة", text: "افهم ما الذي توافق عليه." },
@@ -133,17 +133,17 @@ export const welcomeStrings = {
             { title: "المخاطر المحتملة", text: "اكتشف البنود التي قد تهمك." },
             { title: "لغة بسيطة", text: "لغة قانونية معقدة، مبسّطة — بالعربية أو الإنجليزية." },
         ],
-
+ 
         legendTitle: "اعرف مستوى الخطر بنظرة واحدة",
         legendText: "يتم تلخيص كل سياسة في درجة مخاطر واحدة من 0 إلى 100، وتُصنَّف ضمن واحد من ثلاثة مستويات: من 0 إلى 29 منخفض، ومن 30 إلى 59 متوسط الخطورة، ومن 60 إلى 100 عالي الخطورة، وكلما زادت الدرجة زاد الخطر.",
         legend: ["منخفض", "متوسط الخطورة", "عالي الخطورة"],
-
+ 
         disclaimerTitle: "تنبيه",
         disclaimerText: "يقدّم بيان تحليلاً آلياً للأغراض المعلوماتية فقط، وهو ليس استشارة قانونية، وقد تكون النتائج ناقصة أو غير دقيقة. يرجى قراءة السياسات الأصلية قبل الموافقة.",
         disclaimerLink: "اقرأ إخلاء المسؤولية كاملاً",
-
+ 
         ctaTitle: "قبل أن توافق، اعرف على ماذا توافق.",
-
+ 
         linksLabel: "روابط إضافية",
         cardsTitle: "مواقع حُللت مؤخرًا",
         viewAll: "عرض الكل",
