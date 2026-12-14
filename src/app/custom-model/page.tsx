@@ -1,9 +1,9 @@
 "use client";
-
+ 
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { useTheme } from "../providers";
-
+ 
 // Figures from the baseline write-up (189 held-out test sentences). "Any-match" counts a prediction as
 // correct if it matches any label on the sentence; "strict" needs an exact match.
 const content = {
@@ -65,7 +65,6 @@ const content = {
         back: "Back to analysis",
         tabV1: "version 1 ",
         tabV2: "version 2 ",
-        v2Pending: "The updated model description will go here. It has not been written yet.",
     },
     ar: {
         title: "النموذج المخصص لـ BYAN",
@@ -125,16 +124,143 @@ const content = {
         back: "العودة إلى التحليل",
         tabV1: "v1 (الحالي)",
         tabV2: "v2 (المحدّث)",
-        v2Pending: "سيظهر وصف النموذج المحدّث هنا. لم يُكتب بعد.",
     },
 } as const;
-
+ 
+// Version 2: the model described in the final report. Same keys as `content`, so both versions render the same way.
+const v2Content = {
+    en: {
+        title: "The BYAN custom model",
+        intro:
+            "The updated model is trained on about 7,100 labelled sentences in Arabic and English. It sets a category only for the categories that passed our accuracy test in every healthy training run. For every other clause, the AI's category is kept.",
+        howTitle: "How it works in an analysis",
+        how: [
+            "The AI finds the clauses in the policy. Each quote must match the policy text exactly, after HTML codes are decoded. Close matches are rejected.",
+            "The classifier reads each verified clause and gives it a category and a confidence score.",
+            "If the category is one of the approved ones for that language and the confidence is at least 70%, the classifier's category is used. Otherwise the AI's category is kept.",
+            "Each finding records which method chose its category, so you can see it on the result.",
+            "OpenAI writes the summary, the explanations and the suggested actions. Groq translates the text.",
+        ],
+        catsTitle: "Categories the classifier can set",
+        cats: [
+            ["Arabic", "Data collection; data security; user choice and control."],
+            ["English", "International data transfers; tracking and advertising."],
+        ],
+        trainTitle: "How it was trained",
+        train:
+            "The model is xlm-roberta-base, fine-tuned for 4 epochs with a learning rate of 2e-5, a batch size of 16, and a maximum length of 256 tokens. Arabic sentences come from the Saudi Privacy Policy Dataset (human-annotated, MIT license). English sentences come from the OPPT dataset, whose labels were produced by three AI models agreeing (CC BY-NC 4.0). Categories with fewer than 100 training examples were not trained. Sentences that appeared in both training and test sets were removed from the test set.",
+        resultsTitle: "How well it works",
+        resultsIntro:
+            "Each category had to reach at least 85% precision and 85% recall on a held-out test set of 1,140 sentences, with the threshold fixed at 70%. The bar was set before the results were read. Results differ between training runs, so a category is used only if it passed in every healthy run.",
+        tableHead: ["Category", "Arabic", "English"],
+        table: [
+            ["Data collection", "Used", "Not used"],
+            ["Data security", "Used", "Not used"],
+            ["User choice and control", "Used", "Not used"],
+            ["International data transfers", "Not used", "Used"],
+            ["Tracking and advertising", "Not used", "Used"],
+            ["Data retention", "Not used", "Not used"],
+            ["Third-party sharing", "Not used", "Not used"],
+            ["Data access and deletion", "Not used", "Not used"],
+            ["Other", "Not used", "Not used"],
+            ["Breach notification", "Not used", "Not applicable"],
+        ],
+        resultsNotes: [
+            "'Used' means the category passed in every healthy training run. 'Not used' means the AI's category is kept.",
+            "Some passing categories rest on small test sets of 15 to 40 sentences, so a few mistakes could change the result.",
+            "We have not yet compared the classifier with the AI on the same human-checked test set, so we make no claim that it is more accurate.",
+        ],
+        examplesTitle: "What the result shows",
+        examples: [
+            "On a live Mobily Pay analysis, the classifier scored each finding, but kept the AI's category, because none of its categories were in the approved list for English.",
+            "The scores are shown for transparency. A score below 70% always keeps the AI's category.",
+        ],
+        limitsTitle: "What it cannot do",
+        limits: [
+            "English labels were produced by AI models, so English results show agreement with those labels, not with human judgment.",
+            "Arabic test sentences were split by sentence, not by policy. Some company wording may appear in both training and test sets.",
+            "Only a few categories are trusted in each language. Most findings keep the AI's category.",
+            "Some categories, such as selling personal data and sensitive data, have too few examples to train yet.",
+            "It is not legal advice. Check the original policy before making decisions.",
+        ],
+        feedbackTitle: "Feedback",
+        feedback:
+            "Each finding has thumbs up and down buttons. A person reviews every vote before it can be used. The model is not trained on unchecked votes, and any retrained model must pass the same accuracy test before it is used.",
+        back: "Back to analysis",
+        tabV1: "version 1 ",
+        tabV2: "version 2 ",
+    },
+    ar: {
+        title: "النموذج المخصص لـ BYAN",
+        intro:
+            "النموذج المحدّث مدرَّب على نحو 7,100 جملة مصنَّفة بالعربية والإنجليزية. يحدد فئة فقط للفئات التي اجتازت اختبار الدقة في كل تشغيل تدريب سليم. ولكل بند آخر تُحتفظ فئة الذكاء الاصطناعي.",
+        howTitle: "كيف يعمل في التحليل",
+        how: [
+            "يجد الذكاء الاصطناعي البنود في السياسة. يجب أن يطابق كل اقتباس نص السياسة تمامًا بعد فك رموز HTML. المطابقات القريبة تُرفض.",
+            "يقرأ المصنِّف كل بند تم التحقق منه ويعطيه فئة ودرجة ثقة.",
+            "إذا كانت الفئة من الفئات المعتمدة لتلك اللغة وكانت الثقة 70% أو أكثر، تُستخدم فئة المصنِّف. وإلا تُحتفظ بفئة الذكاء الاصطناعي.",
+            "يسجل كل نتيجة الطريقة التي اختارت فئتها، فيمكنك رؤيتها في النتيجة.",
+            "يكتب OpenAI الملخص والشروحات والإجراءات المقترحة. ويترجم Groq النص.",
+        ],
+        catsTitle: "الفئات التي يمكن للمصنِّف تحديدها",
+        cats: [
+            ["العربية", "جمع البيانات؛ أمن البيانات؛ اختيار المستخدم والتحكم."],
+            ["الإنجليزية", "نقل البيانات الدولي؛ التتبع والإعلان."],
+        ],
+        trainTitle: "كيف تم تدريبه",
+        train:
+            "النموذج هو xlm-roberta-base، ضُبط لمدة 4 دورات بمعدل تعلّم 2e-5 وحجم دفعة 16 وطول أقصى 256 رمزًا. جمل العربية من مجموعة سياسات الخصوصية السعودية (مصنّفة يدويًا، ترخيص MIT). جمل الإنجليزية من مجموعة OPPT، وصُنِّفت بموافقة ثلاثة نماذج ذكاء اصطناعي (ترخيص CC BY-NC 4.0). لم تُدرَّب الفئات التي لديها أقل من 100 مثال. وأُزيلت من مجموعة الاختبار الجمل التي ظهرت في التدريب والاختبار معًا.",
+        resultsTitle: "مدى دقته",
+        resultsIntro:
+            "كان على كل فئة أن تحقق دقة 85% على الأقل واستدعاء 85% على الأقل في مجموعة اختبار من 1,140 جملة، مع عتبة ثابتة 70%. حُدد هذا المعيار قبل قراءة النتائج. تختلف النتائج بين تشغيلات التدريب، لذلك لا تُستخدم فئة إلا إذا اجتازت في كل تشغيل سليم.",
+        tableHead: ["الفئة", "العربية", "الإنجليزية"],
+        table: [
+            ["جمع البيانات", "مستخدمة", "غير مستخدمة"],
+            ["أمن البيانات", "مستخدمة", "غير مستخدمة"],
+            ["اختيار المستخدم والتحكم", "مستخدمة", "غير مستخدمة"],
+            ["نقل البيانات الدولي", "غير مستخدمة", "مستخدمة"],
+            ["التتبع والإعلان", "غير مستخدمة", "مستخدمة"],
+            ["الاحتفاظ بالبيانات", "غير مستخدمة", "غير مستخدمة"],
+            ["المشاركة مع أطراف ثالثة", "غير مستخدمة", "غير مستخدمة"],
+            ["الوصول إلى البيانات وحذفها", "غير مستخدمة", "غير مستخدمة"],
+            ["أخرى", "غير مستخدمة", "غير مستخدمة"],
+            ["إشعار بتسرب البيانات", "غير مستخدمة", "لا ينطبق"],
+        ],
+        resultsNotes: [
+            "«مستخدمة» تعني أن الفئة اجتازت في كل تشغيل تدريب سليم. «غير مستخدمة» تعني أن فئة الذكاء الاصطناعي تُحتفظ.",
+            "بعض الفئات الناجحة تستند إلى مجموعات اختبار صغيرة من 15 إلى 40 جملة، لذلك قد يغيّر خطأ قليل النتيجة.",
+            "لم نقارن المصنِّف بالذكاء الاصطناعي على مجموعة اختبار واحدة مراجَعة يدويًا، لذلك لا ندّعي أنه أدق.",
+        ],
+        examplesTitle: "ماذا تُظهر النتيجة",
+        examples: [
+            "في تحليل مباشر لـ Mobily Pay، سجّل المصنِّف درجة لكل نتيجة، لكنه أبقى فئة الذكاء الاصطناعي، لأن أيًّا من فئاته لم يكن ضمن القائمة المعتمدة للإنجليزية.",
+            "تُعرض الدرجات للشفافية. الدرجة أقل من 70% تُبقي فئة الذكاء الاصطناعي دائمًا.",
+        ],
+        limitsTitle: "ما الذي لا يستطيع فعله",
+        limits: [
+            "صُنِّفت الجمل الإنجليزية بواسطة نماذج ذكاء اصطناعي، لذلك تُظهر نتائج الإنجليزية التوافق مع تلك التصنيفات، لا مع حكم بشري.",
+            "قُسمت جمل الاختبار العربية حسب الجملة، لا حسب السياسة. وقد تظهر صياغة الشركة نفسها في التدريب والاختبار معًا.",
+            "لا تُعتمد إلا بضع فئات في كل لغة. ومعظم النتائج تُبقي فئة الذكاء الاصطناعي.",
+            "بعض الفئات، مثل بيع البيانات الشخصية والبيانات الحساسة، لديها أمثلة قليلة جدًا للتدريب حتى الآن.",
+            "هذا ليس استشارة قانونية. راجع السياسة الأصلية قبل اتخاذ القرارات.",
+        ],
+        feedbackTitle: "الملاحظات",
+        feedback:
+            "لكل نتيجة أزرار إعجاب وعدم إعجاب. يراجع شخص كل تصويت قبل استخدامه. لا يتدرب النموذج على تصويتات غير مراجعة، وأي نموذج يُعاد تدريبه يجب أن يجتاز الاختبار نفسه قبل استخدامه.",
+        back: "العودة إلى التحليل",
+        tabV1: "v1 (الحالي)",
+        tabV2: "v2 (المحدّث)",
+    },
+} as const;
+ 
 export default function CustomModelPage() {
     const { lang, colors } = useTheme();
     const isAr = lang === "ar";
     const c = content[lang === "ar" ? "ar" : "en"];
     const [version, setVersion] = useState<"v1" | "v2">("v1");
-
+    // The body below reads from d, which is the selected version's text
+    const d = version === "v2" ? v2Content[lang === "ar" ? "ar" : "en"] : c;
+ 
     const wrap: CSSProperties = {
         maxWidth: 760,
         margin: "0 auto",
@@ -146,7 +272,7 @@ export default function CustomModelPage() {
         textAlign: isAr ? "right" : "left",
         lineHeight: 1.7,
     };
-
+ 
     const card: CSSProperties = {
         padding: 20,
         borderRadius: 16,
@@ -156,20 +282,20 @@ export default function CustomModelPage() {
         flexDirection: "column",
         gap: 10,
     };
-
+ 
     const h2: CSSProperties = { margin: 0, fontSize: "1.15rem", fontWeight: 700 };
     const muted: CSSProperties = { margin: 0, color: colors.muted, fontSize: "0.9rem" };
     const listStyle: CSSProperties = { margin: 0, paddingInlineStart: 20, display: "flex", flexDirection: "column", gap: 6 };
     const plainList: CSSProperties = { ...listStyle, listStyle: "none", paddingInlineStart: 0 };
     const cell: CSSProperties = { padding: "8px 10px", borderBottom: `1px solid ${colors.border}`, textAlign: isAr ? "right" : "left" };
-
+ 
     return (
         <main dir={isAr ? "rtl" : "ltr"} style={wrap}>
             <header style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 <h1 style={{ margin: 0, fontSize: "1.8rem", fontWeight: 800 }}>{c.title}</h1>
-                <p style={{ margin: 0, color: colors.muted }}>{c.intro}</p>
+                <p style={{ margin: 0, color: colors.muted }}>{d.intro}</p>
             </header>
-
+ 
             <div role="tablist" style={{ display: "flex", gap: 8 }}>
                 {(["v1", "v2"] as const).map((v) => (
                     <button
@@ -192,47 +318,40 @@ export default function CustomModelPage() {
                     </button>
                 ))}
             </div>
-
-            {version === "v2" && (
-                <section style={card}>
-                    <p style={{ margin: 0 }}>{c.v2Pending}</p>
-                </section>
-            )}
-
-            {version === "v1" && (<>
+ 
             <section style={card}>
-                <h2 style={h2}>{c.howTitle}</h2>
+                <h2 style={h2}>{d.howTitle}</h2>
                 <ol style={listStyle}>
-                    {c.how.map((item) => (
+                    {d.how.map((item) => (
                         <li key={item}>{item}</li>
                     ))}
                 </ol>
             </section>
-
+ 
             <section style={card}>
-                <h2 style={h2}>{c.catsTitle}</h2>
+                <h2 style={h2}>{d.catsTitle}</h2>
                 <ul style={plainList}>
-                    {c.cats.map(([name, desc]) => (
+                    {d.cats.map(([name, desc]) => (
                         <li key={name}>
                             <strong>{name}</strong>: {desc}
                         </li>
                     ))}
                 </ul>
             </section>
-
+ 
             <section style={card}>
-                <h2 style={h2}>{c.trainTitle}</h2>
-                <p style={{ margin: 0 }}>{c.train}</p>
+                <h2 style={h2}>{d.trainTitle}</h2>
+                <p style={{ margin: 0 }}>{d.train}</p>
             </section>
-
+ 
             <section style={card}>
-                <h2 style={h2}>{c.resultsTitle}</h2>
-                <p style={{ margin: 0 }}>{c.resultsIntro}</p>
+                <h2 style={h2}>{d.resultsTitle}</h2>
+                <p style={{ margin: 0 }}>{d.resultsIntro}</p>
                 <div style={{ overflowX: "auto" }}>
                     <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem" }}>
                         <thead>
                             <tr>
-                                {c.tableHead.map((h) => (
+                                {d.tableHead.map((h) => (
                                     <th key={h} style={{ ...cell, fontWeight: 700 }}>
                                         {h}
                                     </th>
@@ -240,7 +359,7 @@ export default function CustomModelPage() {
                             </tr>
                         </thead>
                         <tbody>
-                            {c.table.map(([model, any, strict]) => (
+                            {d.table.map(([model, any, strict]) => (
                                 <tr key={model}>
                                     <td style={cell}>{model}</td>
                                     <td style={cell}>{any}</td>
@@ -251,39 +370,37 @@ export default function CustomModelPage() {
                     </table>
                 </div>
                 <ul style={listStyle}>
-                    {c.resultsNotes.map((item) => (
+                    {d.resultsNotes.map((item) => (
                         <li key={item} style={muted}>
                             {item}
                         </li>
                     ))}
                 </ul>
             </section>
-
+ 
             <section style={card}>
-                <h2 style={h2}>{c.examplesTitle}</h2>
+                <h2 style={h2}>{d.examplesTitle}</h2>
                 <ul style={listStyle}>
-                    {c.examples.map((item) => (
+                    {d.examples.map((item) => (
                         <li key={item}>{item}</li>
                     ))}
                 </ul>
             </section>
-
+ 
             <section style={card}>
-                <h2 style={h2}>{c.limitsTitle}</h2>
+                <h2 style={h2}>{d.limitsTitle}</h2>
                 <ul style={listStyle}>
-                    {c.limits.map((item) => (
+                    {d.limits.map((item) => (
                         <li key={item}>{item}</li>
                     ))}
                 </ul>
             </section>
-
+ 
             <section style={card}>
-                <h2 style={h2}>{c.feedbackTitle}</h2>
-                <p style={{ margin: 0 }}>{c.feedback}</p>
+                <h2 style={h2}>{d.feedbackTitle}</h2>
+                <p style={{ margin: 0 }}>{d.feedback}</p>
             </section>
-
-            </>)}
-
+ 
             <Link
                 href="/analyze"
                 style={{
@@ -296,8 +413,9 @@ export default function CustomModelPage() {
                     textDecoration: "none",
                 }}
             >
-                {c.back}
+                {d.back}
             </Link>
         </main>
     );
 }
+ 
