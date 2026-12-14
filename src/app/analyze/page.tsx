@@ -7,6 +7,7 @@ import { useTheme } from "../providers";
 import TermsBackground from "../components/TermsBackground";
 import AnalyzeInput from "./AnalyzeInput";
 import { useFlags } from "../components/FlagsProvider";
+import { ResultsContent } from "../results/ResultsClient";
 
 const content = {
     en: {
@@ -153,6 +154,8 @@ function AnalyzeContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const url = searchParams.get("url");
+    // Once the analysis is saved, the same page shows its results (?id=...)
+    const id = searchParams.get("id");
     // Only the custom model is offered; older links with tier=free or tier=full run it too.
     const tier = "custom";
     const [error, setError] = useState("");
@@ -208,7 +211,7 @@ function AnalyzeContent() {
                     return;
                 }
 
-                router.replace(`/results?id=${data.id}`);
+                router.replace(`/analyze?id=${data.id}`);
             } catch (err) {
                 console.error("Analysis error:", err);
                 setError(err instanceof Error ? err.message : t.connectError);
@@ -220,7 +223,8 @@ function AnalyzeContent() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [url]);
 
-    // All hooks above run on every render, so this early return is safe
+    // All hooks above run on every render, so these early returns are safe
+    if (id) return <ResultsContent />;
     if (newHome && !url) return <AnalyzeInput />;
 
     const accentButton = {

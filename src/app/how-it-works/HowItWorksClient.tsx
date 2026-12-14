@@ -224,6 +224,11 @@ export default function HowItWorksPage() {
                         </div>
                     );
                 })}
+                <p style={{ margin: "32px 0 0", textAlign: "center" }}>
+                    <Link href="/custom-model" style={{ color: themeColors.accentText, fontWeight: 700, textDecoration: "underline" }}>
+                        {lang === "ar" ? "كيف يتم التحليل ←" : "How the analysis works →"}
+                    </Link>
+                </p>
             </section>
 
             {/* Reading results */}

@@ -104,7 +104,7 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                 else setError(String(data?.error || t.failed));
                 return;
             }
-            router.push(`/results?id=${data.id}`);
+            router.push(`/analyze?id=${data.id}`);
         } catch {
             setError(t.failed);
         } finally {

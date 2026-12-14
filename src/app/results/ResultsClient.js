@@ -940,7 +940,7 @@ function ComparisonPanel({ current, other, isArabic, onClear }) {
 
 /* ---------- Page ---------- */
 
-function ResultsContent() {
+export function ResultsContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
     const id = searchParams.get("id");
@@ -1998,6 +1998,9 @@ function ResultsContent() {
                                 {isArabic ? "تحليل رابط آخر" : "Analyze another URL"}
                             </Link>
                         )}
+                        <Link href="/custom-model" style={{ color: p.accentText, textDecoration: "underline", fontWeight: 700, fontSize: "0.9rem" }}>
+                            {isArabic ? "كيف يتم التحليل ←" : "How the analysis works →"}
+                        </Link>
                         <Link href="/" style={{ color: p.accentText, textDecoration: "none", fontWeight: 700, fontSize: "0.9rem" }}>
                             {isArabic ? "→ العودة إلى الصفحة الرئيسية" : "← Back to Homepage"}
                         </Link>
