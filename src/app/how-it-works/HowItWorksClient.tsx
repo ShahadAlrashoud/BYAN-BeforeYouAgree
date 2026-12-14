@@ -15,16 +15,12 @@ const content = {
                 text: "Paste the link to the site's Privacy Policy for a more accurate analysis."
             },
             {
-                title: "We open the policy",
-                text: "BYAN opens the page you pasted."
-            },
-            {
                 title: "We read the fine print",
                 text: "The document's language is detected automatically, and the text is analyzed in Arabic or English to identify clauses that may affect you."
             },
             {
                 title: "You get your results",
-                text: "A Risk Score from 0 to 100, a plain-language summary, and a list of detected clauses, each with its own risk weight."
+                text: "Your results are categorized as Low, Moderate, or High risk, with a plain-language summary and a list of detected clauses, each with its own risk weight."
             }
         ],
         readTitle: "Reading your results",
@@ -65,16 +61,12 @@ const content = {
                 text: "الصق رابط صفحة سياسة الخصوصية للحصول على تحليل أدق."
             },
             {
-                title: "نفتح السياسة",
-                text: "يفتح بيان الصفحة التي لصقتها."
-            },
-            {
                 title: "نقرأ التفاصيل الدقيقة",
                 text: "يتم اكتشاف لغة المستند تلقائيًا، ويُحلَّل النص بالعربية أو الإنجليزية لتحديد البنود التي قد تؤثر عليك."
             },
             {
                 title: "احصل على النتائج",
-                text: "درجة مخاطر من 0 إلى 100، وملخص بلغة بسيطة، وقائمة بالبنود المكتشفة مع وزن المخاطر لكل منها."
+                text: "تُصنَّف نتائجك إلى خطورة منخفضة أو متوسطة أو عالية، مع ملخص بلغة بسيطة وقائمة بالبنود المكتشفة، ولكل بند وزن خطورة خاص به."
             }
         ],
         readTitle: "قراءة النتائج",

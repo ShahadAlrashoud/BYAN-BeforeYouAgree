@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { useTheme } from "../providers";
 
 // Figures from the baseline write-up (189 held-out test sentences). "Any-match" counts a prediction as
@@ -63,6 +63,9 @@ const content = {
         feedback:
             "Each finding has thumbs up and down buttons. Votes are reviewed by a person before any change to the model, so the model is not trained on unchecked votes.",
         back: "Back to analysis",
+        tabV1: "v1 (current)",
+        tabV2: "v2 (updated)",
+        v2Pending: "The updated model description will go here. It has not been written yet.",
     },
     ar: {
         title: "النموذج المخصص لـ BYAN",
@@ -120,6 +123,9 @@ const content = {
         feedback:
             "لكل نتيجة أزرار إعجاب وعدم إعجاب. يراجع شخص الملاحظات قبل أي تغيير في النموذج، فلا يتدرب النموذج على تصويتات غير مراجعة.",
         back: "العودة إلى التحليل",
+        tabV1: "v1 (الحالي)",
+        tabV2: "v2 (المحدّث)",
+        v2Pending: "سيظهر وصف النموذج المحدّث هنا. لم يُكتب بعد.",
     },
 } as const;
 
@@ -127,6 +133,7 @@ export default function CustomModelPage() {
     const { lang, colors } = useTheme();
     const isAr = lang === "ar";
     const c = content[lang === "ar" ? "ar" : "en"];
+    const [version, setVersion] = useState<"v1" | "v2">("v1");
 
     const wrap: CSSProperties = {
         maxWidth: 760,
@@ -163,6 +170,36 @@ export default function CustomModelPage() {
                 <p style={{ margin: 0, color: colors.muted }}>{c.intro}</p>
             </header>
 
+            <div role="tablist" style={{ display: "flex", gap: 8 }}>
+                {(["v1", "v2"] as const).map((v) => (
+                    <button
+                        key={v}
+                        type="button"
+                        role="tab"
+                        aria-selected={version === v}
+                        onClick={() => setVersion(v)}
+                        style={{
+                            padding: "8px 16px",
+                            borderRadius: 10,
+                            cursor: "pointer",
+                            fontWeight: 700,
+                            border: `1px solid ${colors.border}`,
+                            background: version === v ? colors.accent : "transparent",
+                            color: version === v ? colors.onAccent : colors.heading,
+                        }}
+                    >
+                        {v === "v1" ? c.tabV1 : c.tabV2}
+                    </button>
+                ))}
+            </div>
+
+            {version === "v2" && (
+                <section style={card}>
+                    <p style={{ margin: 0 }}>{c.v2Pending}</p>
+                </section>
+            )}
+
+            {version === "v1" && (<>
             <section style={card}>
                 <h2 style={h2}>{c.howTitle}</h2>
                 <ol style={listStyle}>
@@ -244,6 +281,8 @@ export default function CustomModelPage() {
                 <h2 style={h2}>{c.feedbackTitle}</h2>
                 <p style={{ margin: 0 }}>{c.feedback}</p>
             </section>
+
+            </>)}
 
             <Link
                 href="/analyze"

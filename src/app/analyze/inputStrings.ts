@@ -2,7 +2,6 @@
 export const inputStrings = {
     en: {
         title: "Analyze a policy",
-        intro: "Choose how to give BYAN the policy. Each visitor can run one new analysis per day.",
         tabUrl: "Link",
         tabFiles: "Screenshots",
         tabText: "Paste text",
@@ -28,7 +27,6 @@ export const inputStrings = {
     ar: {
         
         title: "حلّل سياسة",
-        intro: "اختر طريقة تزويد بيان بالسياسة. يمكن لكل زائر إجراء تحليل جديد واحد في اليوم.",
         tabUrl: "رابط",
         tabFiles: "لقطات شاشة",
         tabText: "لصق نص",

@@ -176,7 +176,6 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                     >
                         {t.title}
                     </h1>
-                    <p style={{ margin: "0 auto", maxWidth: 520, color: body, lineHeight: 1.7 }}>{t.intro}</p>
                 </header>
 
                 {/* Step 1: analysis type */}
