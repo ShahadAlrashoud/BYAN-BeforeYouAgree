@@ -63,8 +63,8 @@ const content = {
         feedback:
             "Each finding has thumbs up and down buttons. Votes are reviewed by a person before any change to the model, so the model is not trained on unchecked votes.",
         back: "Back to analysis",
-        tabV1: "v1 (current)",
-        tabV2: "v2 (updated)",
+        tabV1: "version 1 ",
+        tabV2: "version 2 ",
         v2Pending: "The updated model description will go here. It has not been written yet.",
     },
     ar: {
