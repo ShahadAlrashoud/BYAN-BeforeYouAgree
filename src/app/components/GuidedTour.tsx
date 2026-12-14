@@ -30,8 +30,8 @@ const STEPS: Step[] = [
     },
     {
         target: "features",
-        en: { title: "What you get", body: "Findings on the Terms of Service and Privacy Policy, potential risks, and plain language in Arabic or English." },
-        ar: { title: "ماذا ستحصل عليه", body: "نتائج على شروط الخدمة وسياسة الخصوصية، والمخاطر المحتملة، ولغة بسيطة بالعربية أو الإنجليزية." },
+        en: { title: "What you get", body: "Each result has four numbered parts: the risk level, a summary, the original text, and what you can do." },
+        ar: { title: "ماذا ستحصل عليه", body: "لكل نتيجة أربعة أجزاء مرقمة: مستوى الخطر، والملخص، والنص الأصلي، وما يمكنك فعله." },
     },
     {
         target: "sample",

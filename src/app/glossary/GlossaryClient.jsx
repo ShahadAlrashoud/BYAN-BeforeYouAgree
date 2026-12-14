@@ -113,7 +113,9 @@ const css = `
   max-width: 1040px;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 4rem;
+  --gl-card: #ffffff;
 }
+html.dark .gl-root { --gl-card: #1b2540; }
 
 /* Header */
 .gl-header { display: grid; gap: .5rem; margin-bottom: 1.5rem; }
@@ -152,10 +154,12 @@ const css = `
   background: var(--background, Canvas);
   border-bottom: 1px solid var(--gl-line);
 }
-.gl-controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.gl-controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; padding: .2rem 0; }
 .gl-search {
   flex: 1 1 280px;
+  min-width: 0;
   height: 2.75rem;
+  margin: 0;
   box-sizing: border-box;
   padding: .6rem .9rem;
   line-height: 1.4;
@@ -271,7 +275,7 @@ const css = `
   flex-direction: column;
   gap: .65rem;
   padding: 1.15rem 1.2rem;
-  background: var(--gl-surface);
+  background: var(--gl-card);
   border: 1px solid var(--gl-line);
   border-inline-start: 3px solid var(--gl-accent);
   border-radius: 14px;
@@ -406,7 +410,7 @@ export default function GlossaryClient() {
       <style dangerouslySetInnerHTML={{ __html: css }} />
 
       <header className="gl-header">
-        <HeroLogo align="start" />
+        <HeroLogo />
         <h1 className="gl-title">{t.title}</h1>
         <p className="gl-intro">{t.intro}</p>
           <p className="gl-legend">

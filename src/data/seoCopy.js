@@ -52,12 +52,12 @@ export const SEO_COPY = {
     about: {
         en: {
             title: "About BYAN | Before You Agree",
-            description: "BYAN (Before You Agree) turns long Terms of Service and Privacy Policies into plain-language summaries and risk scores, in Arabic and English, using the PDPL.",
+            description: "BYAN (Before You Agree) turns long Terms of Service and Privacy Policies into plain-language findings and risk levels, in Arabic and English, with clauses checked against the original text and informed by selected principles of Saudi Arabia's PDPL.",
         },
         // 
         ar: {
             title: "عن بيان | قبل أن توافق",
-            description: "بيان (قبل أن توافق) يحوّل شروط الخدمة وسياسات الخصوصية الطويلة إلى ملخصات بلغة بسيطة ودرجات مخاطر، بالعربية والإنجليزية، ويستند إلى نظام حماية البيانات الشخصية.",
+            description: "بيان (قبل أن توافق) يحوّل شروط الخدمة وسياسات الخصوصية الطويلة إلى نتائج بلغة بسيطة ومستويات مخاطر، بالعربية والإنجليزية، مع التحقق من البنود مقابل النص الأصلي، ومتأثرًا بمبادئ مختارة من نظام حماية البيانات الشخصية السعودي.",
         },
     },
     faq: {

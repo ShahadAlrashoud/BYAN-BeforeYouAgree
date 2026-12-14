@@ -255,7 +255,7 @@ export default function HowItWorksPage() {
         >
             {/* Hero */}
             <section style={{ maxWidth: 760, margin: "0 auto", padding: "72px 24px 48px", textAlign: align }}>
-                <HeroLogo align="start" />
+                <HeroLogo />
                 <span
                     style={{
                         display: "inline-block",
@@ -434,22 +434,24 @@ export default function HowItWorksPage() {
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16 }}>
                     {t.more.map((m) => (
                         <div key={m.title} style={cardStyle}>
-                            <div
-                                style={{
-                                    width: 40,
-                                    height: 40,
-                                    borderRadius: 12,
-                                    background: themeColors.accentSoft,
-                                    color: themeColors.accentText,
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    marginBottom: 14
-                                }}
-                            >
-                                <MoreIcon name={m.icon} />
+                            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10 }}>
+                                <div
+                                    style={{
+                                        flex: "0 0 auto",
+                                        width: 40,
+                                        height: 40,
+                                        borderRadius: 12,
+                                        background: themeColors.accentSoft,
+                                        color: themeColors.accentText,
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center"
+                                    }}
+                                >
+                                    <MoreIcon name={m.icon} />
+                                </div>
+                                <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: 700 }}>{m.title}</h3>
                             </div>
-                            <h3 style={{ margin: "0 0 6px", fontSize: "1rem", fontWeight: 700 }}>{m.title}</h3>
                             <p style={{ margin: 0, color: colors.body, fontSize: "0.9rem", lineHeight: 1.7 }}>{m.text}</p>
                             {m.icon === "lang" && (
                                 <LangSwitch

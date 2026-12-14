@@ -54,14 +54,13 @@ export const welcomeStrings = {
  
         featuresTitle: "What You Get",
         features: [
-            { title: "Terms of Service", text: "Understand what you're agreeing to." },
-            { title: "Privacy Policy", text: "See how your data is collected and used." },
-            { title: "Potential Risks", text: "Spot clauses that may concern you." },
-            { title: "Plain Language", text: "Complex legal language, simplified — in English or Arabic." },
+            { title: "Risk level", text: "Each policy gets one level, from Low to High risk, so you know where to start." },
+            { title: "Summary", text: "A short, plain-language summary of what the policy says." },
+            { title: "Original text", text: "The exact wording from the policy that each finding is based on." },
+            { title: "What you can do", text: "A suggested next step, so you know what to check or decide." },
         ],
  
-        legendTitle: "Know the risk at a glance",
-        legendText: "Every policy is summarized in a single risk score from 0 to 100, classified into one of three levels: 0–29 Low, 30–59 Moderate Risk, 60–100 High Risk. A higher score means higher risk.",
+        legendTitle: "Risk levels",
         legend: ["Low", "Moderate Risk", "High Risk"],
  
         disclaimerTitle: "Disclaimer",
@@ -128,14 +127,13 @@ export const welcomeStrings = {
  
         featuresTitle: "ماذا ستحصل عليه",
         features: [
-            { title: "شروط الخدمة", text: "افهم ما الذي توافق عليه." },
-            { title: "سياسة الخصوصية", text: "اطلع على كيفية جمع بياناتك واستخدامها." },
-            { title: "المخاطر المحتملة", text: "اكتشف البنود التي قد تهمك." },
-            { title: "لغة بسيطة", text: "لغة قانونية معقدة، مبسّطة — بالعربية أو الإنجليزية." },
+            { title: "مستوى الخطر", text: "تحصل كل سياسة على مستوى واحد، من منخفض إلى عالٍ، لتعرف من أين تبدأ." },
+            { title: "الملخص", text: "ملخص قصير بلغة بسيطة لما تقوله السياسة." },
+            { title: "النص الأصلي", text: "الصياغة الحرفية من السياسة التي يقوم عليها كل استنتاج." },
+            { title: "ما يمكنك فعله", text: "خطوة مقترحة تعرف بها ما الذي تراجعه أو تقرره." },
         ],
  
-        legendTitle: "اعرف مستوى الخطر بنظرة واحدة",
-        legendText: "يتم تلخيص كل سياسة في درجة مخاطر واحدة من 0 إلى 100، وتُصنَّف ضمن واحد من ثلاثة مستويات: من 0 إلى 29 منخفض، ومن 30 إلى 59 متوسط الخطورة، ومن 60 إلى 100 عالي الخطورة، وكلما زادت الدرجة زاد الخطر.",
+        legendTitle: "مستويات الخطر",
         legend: ["منخفض", "متوسط الخطورة", "عالي الخطورة"],
  
         disclaimerTitle: "تنبيه",

@@ -1943,6 +1943,11 @@ export function ResultsContent() {
                                                     ? "حلّل موقعًا آخر واعرض النتائج جنبًا إلى جنب."
                                                     : "Analyze another site and see the results side by side."}
                                             </p>
+                                            <p style={{ margin: "0 0 14px", color: p.body, fontSize: "0.85rem", lineHeight: 1.7 }}>
+                                                {isArabic
+                                                    ? "نصيحة: للحصول على أفضل مقارنة، اختر موقعين من النوع نفسه، مثل متجرين إلكترونيين أو تطبيقين للتواصل الاجتماعي. ومن الصعب مقارنة سياسات خدمات مختلفة في طبيعتها بشكل مباشر."
+                                                    : "Tip: For the most useful comparison, pick two websites of the same type, such as two online shops or two social media apps. Policies of very different kinds of services are harder to compare directly."}
+                                            </p>
                                             <form
                                                 onSubmit={handleCompare}
                                                 style={{ display: "flex", gap: 10, flexWrap: "wrap" }}

@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import Link from "@/app/components/LocalizedLink";
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import { useTheme } from "../providers";
@@ -18,321 +18,239 @@ const TEAM_GITHUB = [
   "https://github.com/Nourah20302030",
 ];
 
-const RISK_COLORS = ["#22c55e", "#f59e0b", "#ef4444"];
-
 type Item = { title: string; text: string };
-type Risk = { label: string; text: string };
 
 type Content = {
-  tagline: string;
-  heroLead: string;
+  eyebrow: string;
+  heroTitle: string;
+  heroIntro: string[];
   heroPoints: string[];
   analyzeCta: string;
-  howLink: string;
-  backLink: string;
+  howCta: string;
 
+  problemLabel: string;
   problemTitle: string;
-  problemIntro: string;
-  problemItems: Item[];
+  problems: Item[];
 
+  stepsLabel: string;
+  stepsTitle: string;
+  steps: string[];
+  stepsCta: string;
 
-  howTitle: string;
-  howSteps: Item[];
-  howFullLink: string;
-
-  missionTitle: string;
-  mission: string;
-  visionTitle: string;
-  vision: string;
-
+  principlesLabel: string;
   principlesTitle: string;
   principles: Item[];
 
+  pdplLabel: string;
   pdplTitle: string;
   pdplIntro: string;
-  pdplPrinciples: Item[];
+  areasTitle: string;
+  areas: Item[];
+  areasNote: string;
   pdplDisclaimer: string;
   pdplSourceLabel: string;
   pdplSourceUrl: string;
 
+  resultsLabel: string;
   resultsTitle: string;
-  resultsIntro: string;
-  riskLevels: Risk[];
+  levels: Item[];
   limitsTitle: string;
-  limitations: string;
-  partialNote: string;
-  dataNote: string;
-  feedbackText: string;
-  feedbackLink: string;
+  limits: string[];
+  partialTitle: string;
+  partialText: string;
+  dataTitle: string;
+  dataText: string;
+  privacyLink: string;
+  reportText: string;
+  reportLink: string;
 
+  teamLabel: string;
   teamTitle: string;
-  teamSub: string;
+  teamIntro: string;
   team: string[];
 
   closingTitle: string;
   closingText: string;
   closingCta: string;
-  privacyLink: string;
   contactLink: string;
-  linkedinLabel: string;
+  backLink: string;
 };
 
 const content: Record<"en" | "ar", Content> = {
   en: {
-    tagline: "Before You Agree",
-    heroLead:
-      "Most people accept Terms of Service and Privacy Policies without understanding what they say. BYAN turns long, technical policies into clear findings you can check against the original text.",
-    heroPoints: [
-      "AI-assisted policy analysis",
-      "Original clauses beside explanations",
-      "Arabic and English",
+    eyebrow: "About",
+    heroTitle: "Before You Agree, Understand.",
+    heroIntro: [
+      "Digital agreements shape what happens to your personal data. But understanding what you're agreeing to shouldn't require reading pages of legal language.",
+      "BYAN helps you examine Terms of Service and Privacy Policies through AI-assisted analysis, plain-language explanations, and references to the original clauses.",
     ],
+    heroPoints: ["AI-assisted policy analysis", "Original clauses alongside explanations", "Arabic and English support"],
     analyzeCta: "Analyze a policy",
-    howLink: "How BYAN works",
-    backLink: "← Back to homepage",
+    howCta: "How BYAN works",
 
-    problemTitle: "Why BYAN exists",
-    problemIntro:
-      "Privacy policies are not only long. The details that matter about your data are hard to find, compare, and understand, especially in legal or technical language.",
-    problemItems: [
-      { title: "Accessibility", text: "Policies are long and hard to navigate." },
-      { title: "Comprehension", text: "Legal terms make important conditions hard to follow." },
-      { title: "Awareness", text: "Many people don't know how their data is collected, used, or shared." },
+    problemLabel: "The problem",
+    problemTitle: "The problem isn't just the length.",
+    problems: [
+      { title: "Buried information", text: "Important details are scattered across lengthy documents, making them difficult to locate." },
+      { title: "Unfamiliar language", text: "Legal and technical terminology makes it difficult to understand the practical implications of an agreement." },
+      { title: "Uninformed decisions", text: "Users may agree without knowing how their information is collected, processed, or shared." },
     ],
 
+    stepsLabel: "The approach",
+    stepsTitle: "From policy text to informed decisions.",
+    steps: ["Submit a policy.", "Examine AI-generated findings.", "Verify findings against original clauses.", "Make an informed decision."],
+    stepsCta: "See the full How It Works page",
 
-    howTitle: "How BYAN works",
-    howSteps: [
-      { title: "Submit a policy", text: "Paste a policy link, upload screenshots, or paste the text." },
-      { title: "Analyze", text: "BYAN summarizes the text and flags privacy-related points." },
-      { title: "Verify", text: "Review the clause each finding refers to in its original wording." },
-      { title: "Decide", text: "Use the results as a starting point, then make your own judgment." },
-    ],
-    howFullLink: "See the full methodology",
-
-    missionTitle: "Our mission",
-    mission:
-      "Make complex digital agreements easier to understand through accessible, transparent, source-based privacy analysis.",
-    visionTitle: "Our vision",
-    vision:
-      "A digital environment where people can make more informed decisions about their personal data and the services they use.",
-
-    principlesTitle: "Principles behind BYAN",
+    principlesLabel: "Principles",
+    principlesTitle: "Built around understanding.",
     principles: [
-      { title: "Clarity", text: "Explain what the policy means, not just what it says, in plain language." },
-      { title: "Transparency", text: "Every finding references the relevant policy text, so you can examine the wording and the reasoning." },
-      { title: "User empowerment", text: "Help you ask better questions and decide for yourself, rather than deciding for you." },
+      { title: "Clarity", text: "Translate complex policy language into accessible explanations while preserving the meaning of the original text." },
+      { title: "Transparency", text: "Connect each finding to its source clause so users can examine the original wording." },
+      { title: "User empowerment", text: "Provide information that helps users ask better questions and make their own decisions." },
     ],
 
-    pdplTitle: "A Saudi privacy context",
+    pdplLabel: "Saudi context",
+    pdplTitle: "Understanding privacy in the Saudi context.",
     pdplIntro:
-      "When reviewing privacy disclosures, BYAN considers selected principles of Saudi Arabia's Personal Data Protection Law (PDPL) and highlights relevant statements for further review. It does not independently determine legal compliance.",
-    pdplPrinciples: [
-      { title: "Consent", text: "Does the policy explain what you are agreeing to?" },
-      { title: "Purpose limitation", text: "Is data used only for the purposes stated?" },
-      { title: "Data minimization", text: "Does the amount of data collected fit the service?" },
-      { title: "Retention", text: "How long is data kept, and when is it deleted?" },
-      { title: "Data subject rights", text: "Can you access, correct, or delete your data?" },
-      { title: "Cross-border transfers", text: "Is data shared or stored outside the Kingdom?" },
+      "BYAN's analysis is informed by selected requirements and principles of Saudi Arabia's Personal Data Protection Law (PDPL). It highlights relevant policy disclosures to help users examine how services describe their handling of personal data.",
+    areasTitle: "Privacy areas examined",
+    areas: [
+      { title: "Consent", text: "Whether the policy explains what you are agreeing to." },
+      { title: "Purpose limitation", text: "Whether data is used only for the purposes stated." },
+      { title: "Data minimization", text: "Whether the data collected fits what the service needs." },
+      { title: "Data retention", text: "How long data is kept, and when it is deleted." },
+      { title: "Data subject rights", text: "Whether you can access, correct, or delete your data." },
+      { title: "Cross-border transfers", text: "Whether data is shared or stored outside the Kingdom." },
     ],
+    areasNote: "These are areas BYAN looks for in policy wording. They are not six equal legal requirements.",
     pdplDisclaimer:
       "A highlighted practice is not automatically a violation. BYAN is an informational tool, not an official PDPL assessment, legal opinion, or certification of compliance.",
     pdplSourceLabel: "Read the PDPL on the official SDAIA website",
     pdplSourceUrl: "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf",
 
-    resultsTitle: "Understanding the results",
-    resultsIntro:
-      "BYAN uses AI to summarize policy text and flag possible privacy-related findings. Use the output to decide where to look, not as a replacement for reading the terms or seeking qualified advice.",
-    riskLevels: [
-      {
-        label: "Low Risk",
-        text: "No significant concerns were flagged in the analyzed text. This does not mean the policy is free of privacy concerns or compliant with applicable law.",
-      },
-      { label: "Moderate Risk", text: "Some findings deserve closer examination." },
-      { label: "High Risk", text: "Potentially significant privacy concerns were flagged for review." },
+    resultsLabel: "Results",
+    resultsTitle: "AI can highlight concerns. You make the decision.",
+    levels: [
+      { title: "Low Risk", text: "No significant concerns were flagged in the analyzed text. This does not establish that the policy is free of privacy concerns." },
+      { title: "Moderate Risk", text: "Findings indicate areas that deserve closer examination." },
+      { title: "High Risk", text: "Potentially significant privacy concerns were identified and should be reviewed." },
     ],
-    limitsTitle: "Limits of the analysis",
-    limitations:
-      "No automated analysis can guarantee that every relevant clause was found or interpreted correctly. Risk levels help you prioritize; they are not a verdict on a company, service, or policy. Policies change, so check the original service policy for the latest wording.",
-    partialNote:
-      "Partial analysis: if BYAN analyzed only part of a document, the result is not a complete review.",
-    dataNote:
+    limitsTitle: "The limits of automated analysis.",
+    limits: [
+      "AI analysis can miss or misinterpret relevant clauses.",
+      "Risk levels are prioritization indicators, not legal judgments.",
+      "A low-risk result does not establish legal compliance.",
+      "Policies can change, so consult the original service policy.",
+    ],
+    partialTitle: "Partial analysis",
+    partialText: "If BYAN analyzed only part of a document, the result is incomplete and is not a full review.",
+    dataTitle: "About the text you submit",
+    dataText:
       "Submitted policy text is used to produce your analysis. To learn how it is stored, retained, and shared, read our Privacy Policy.",
-    feedbackText: "Found a result that looks wrong?",
-    feedbackLink: "Report an incorrect result",
+    privacyLink: "Read the Privacy Policy",
+    reportText: "Found a result that looks wrong?",
+    reportLink: "Report an incorrect result",
 
-    teamTitle: "The BYAN team",
-    teamSub:
-      "BYAN is a university graduation project built by a student team with a shared interest in making digital privacy easier to understand.",
+    teamLabel: "The team",
+    teamTitle: "Built with a shared purpose.",
+    teamIntro:
+      "BYAN was developed as a university graduation project by a team of students exploring how artificial intelligence can make complex digital information more accessible. The project brings together software development, information systems, and privacy-focused analysis to address a problem people encounter every day.",
     team: ["Shahad Alrashoud", "Gadah Almutairi", "Nourah Almudbil"],
 
     closingTitle: "Before you agree, understand first.",
-    closingText:
-      "Start by reviewing a Privacy Policy or Terms of Service, and make your decision with a clearer understanding.",
+    closingText: "Start by reviewing a Privacy Policy or Terms of Service, and make your decision with a clearer understanding.",
     closingCta: "Start your analysis",
-    privacyLink: "Read BYAN's Privacy Policy",
     contactLink: "Contact us",
-    linkedinLabel: "LinkedIn",
+    backLink: "← Back to Homepage",
   },
 
   ar: {
-    tagline: "قبل أن توافق",
-    heroLead:
-      "يوافق كثيرون يوميًا على شروط الخدمة وسياسات الخصوصية دون فهم كامل لما تتضمنه. يحوّل بيان هذه الوثائق الطويلة والتقنية إلى نتائج واضحة يمكنك التحقق منها بالرجوع إلى النص الأصلي.",
-    heroPoints: [
-      "تحليل بمساعدة الذكاء الاصطناعي",
-      "نص البند الأصلي بجانب الشرح",
-      "دعم العربية والإنجليزية",
+    eyebrow: "عن بيان",
+    heroTitle: "قبل أن توافق، افهم.",
+    heroIntro: [
+      "تحدد الاتفاقيات الرقمية ما يحدث لبياناتك الشخصية. لكن فهم ما توافق عليه لا ينبغي أن يتطلب قراءة صفحات من اللغة القانونية.",
+      "يساعدك بيان على فحص شروط الخدمة وسياسات الخصوصية من خلال تحليل بمساعدة الذكاء الاصطناعي، وشروح بلغة بسيطة، وإحالات إلى البنود الأصلية.",
     ],
+    heroPoints: ["تحليل بمساعدة الذكاء الاصطناعي", "البند الأصلي بجانب الشرح", "دعم العربية والإنجليزية"],
     analyzeCta: "حلّل سياسة",
-    howLink: "كيف يعمل بيان",
-    backLink: "→ العودة إلى الصفحة الرئيسية",
+    howCta: "كيف يعمل بيان",
 
-    problemTitle: "لماذا وُجد بيان؟",
-    problemIntro:
-      "المشكلة لا تقتصر على طول سياسات الخصوصية؛ فتفاصيل البيانات المهمة يصعب العثور عليها ومقارنتها وفهمها، خاصة حين تُكتب بلغة قانونية أو تقنية.",
-    problemItems: [
-      { title: "الوصول", text: "السياسات طويلة ويصعب التنقل بين أجزائها." },
-      { title: "الفهم", text: "المصطلحات القانونية تجعل الشروط المهمة صعبة المتابعة." },
-      { title: "الوعي", text: "كثيرون لا يعرفون كيف تُجمع بياناتهم أو تُستخدم أو تُشارك." },
+    problemLabel: "المشكلة",
+    problemTitle: "المشكلة ليست الطول فقط.",
+    problems: [
+      { title: "معلومات مدفونة", text: "تتفرق التفاصيل المهمة في وثائق طويلة، فيصعب العثور عليها." },
+      { title: "لغة غير مألوفة", text: "تجعل المصطلحات القانونية والتقنية من الصعب فهم الأثر العملي للاتفاقية." },
+      { title: "قرارات دون علم", text: "قد يوافق المستخدمون دون أن يعرفوا كيف تُجمع معلوماتهم أو تُعالج أو تُشارك." },
     ],
 
+    stepsLabel: "المنهج",
+    stepsTitle: "من نص السياسة إلى قرار واعٍ.",
+    steps: ["أدخل السياسة.", "افحص النتائج التي أنشأها الذكاء الاصطناعي.", "تحقق من النتائج عبر البنود الأصلية.", "اتخذ قرارًا واعيًا."],
+    stepsCta: "تفاصيل كيف يعمل بيان",
 
-    howTitle: "كيف يعمل بيان؟",
-    howSteps: [
-      { title: "أدخل السياسة", text: "ألصق رابط السياسة، أو ارفع لقطات شاشتها، أو ألصق نصها." },
-      { title: "التحليل", text: "يلخص بيان النص ويرصد النقاط المتعلقة بالخصوصية." },
-      { title: "التحقق", text: "راجع البند الذي تشير إليه كل نتيجة في صياغته الأصلية." },
-      { title: "القرار", text: "استخدم النتائج نقطة انطلاق، ثم اتخذ قرارك بنفسك." },
-    ],
-    howFullLink: "اطلع على شرح المنهجية كاملًا",
-
-    missionTitle: "رسالتنا",
-    mission:
-      "تبسيط الاتفاقيات الرقمية المعقدة عبر تحليل خصوصية ميسّر وشفاف ومرتبط بالنص الأصلي.",
-    visionTitle: "رؤيتنا",
-    vision:
-      "بيئة رقمية يتخذ فيها الأفراد قرارات أكثر وعيًا بشأن بياناتهم الشخصية والخدمات التي يستخدمونها.",
-
-    principlesTitle: "المبادئ التي يقوم عليها بيان",
+    principlesLabel: "المبادئ",
+    principlesTitle: "مبني على الفهم.",
     principles: [
-      { title: "الوضوح", text: "شرح ما تعنيه السياسة، لا مجرد ما تقوله، بلغة مبسطة." },
-      { title: "الشفافية", text: "كل نتيجة ترتبط بنص السياسة ذي الصلة، لتتمكن من فحص الصياغة والاستدلال معًا." },
-      { title: "تمكين المستخدم", text: "مساعدتك على طرح أسئلة أفضل واتخاذ قرارك بنفسك، لا اتخاذه نيابةً عنك." },
+      { title: "الوضوح", text: "تحويل لغة السياسات المعقدة إلى شروح مفهومة مع الحفاظ على معنى النص الأصلي." },
+      { title: "الشفافية", text: "ربط كل نتيجة ببند مصدرها حتى يتمكن المستخدم من فحص الصياغة الأصلية." },
+      { title: "تمكين المستخدم", text: "تقديم معلومات تساعدك على طرح أسئلة أفضل واتخاذ قراراتك بنفسك." },
     ],
 
-    pdplTitle: "في سياق حماية البيانات السعودي",
+    pdplLabel: "السياق السعودي",
+    pdplTitle: "الخصوصية في السياق السعودي.",
     pdplIntro:
-      "يأخذ بيان في الاعتبار مبادئ مختارة من نظام حماية البيانات الشخصية السعودي (PDPL) عند مراجعة الإفصاحات المتعلقة بالخصوصية، ويبرز العبارات ذات الصلة لمزيد من الفحص. ولا يحدد بشكل مستقل مدى الامتثال القانوني.",
-    pdplPrinciples: [
-      { title: "الموافقة", text: "هل توضح السياسة ما توافق عليه؟" },
-      { title: "تحديد الغرض", text: "هل تُستخدم البيانات للأغراض المعلنة فقط؟" },
-      { title: "تقليل البيانات", text: "هل يتناسب حجم البيانات المجموعة مع الخدمة؟" },
-      { title: "مدة الاحتفاظ", text: "كم تُحفظ البيانات، ومتى تُحذف؟" },
-      { title: "حقوق صاحب البيانات", text: "هل يمكنك الاطلاع على بياناتك وتصحيحها وحذفها؟" },
-      { title: "نقل البيانات خارج المملكة", text: "هل تُشارك البيانات أو تُخزَّن خارج المملكة؟" },
+      "يستند تحليل بيان إلى متطلبات ومبادئ مختارة من نظام حماية البيانات الشخصية في المملكة العربية السعودية (PDPL)، ويُبرز الإفصاحات ذات الصلة لمساعدة المستخدمين على فحص طريقة وصف الخدمات لتعاملها مع بياناتهم الشخصية.",
+    areasTitle: "مجالات الخصوصية التي يتم فحصها",
+    areas: [
+      { title: "الموافقة", text: "ما إذا كانت السياسة توضح ما الذي توافق عليه." },
+      { title: "تحديد الغرض", text: "ما إذا كانت البيانات تُستخدم للأغراض المعلنة فقط." },
+      { title: "تقليل البيانات", text: "ما إذا كانت البيانات المجمّعة تتناسب مع ما تحتاجه الخدمة." },
+      { title: "مدة الاحتفاظ", text: "المدة التي تُحفظ فيها البيانات، ومتى تُحذف." },
+      { title: "حقوق صاحب البيانات", text: "ما إذا كان بإمكانك الاطلاع على بياناتك أو تصحيحها أو حذفها." },
+      { title: "النقل عبر الحدود", text: "ما إذا كانت البيانات تُشارك أو تُخزَّن خارج المملكة." },
     ],
+    areasNote: "هذه مجالات يبحث عنها بيان في صياغة السياسات، وليست ستة متطلبات قانونية متساوية.",
     pdplDisclaimer:
-      "الممارسة المُبرزة ليست مخالفة بالضرورة. بيان أداة معلوماتية، ولا تُعد نتائجه تقييمًا رسميًا للامتثال للنظام أو رأيًا قانونيًا أو شهادة امتثال.",
-    pdplSourceLabel: "اطلع على النظام في موقع الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
+      "الممارسة المُبرَزة ليست مخالفة تلقائيًا. بيان أداة معلوماتية، وليس تقييمًا رسميًا لنظام حماية البيانات الشخصية، ولا رأيًا قانونيًا، ولا شهادة بالامتثال.",
+    pdplSourceLabel: "اقرأ نظام حماية البيانات الشخصية على الموقع الرسمي للهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
     pdplSourceUrl: "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalData.pdf",
 
-    resultsTitle: "فهم النتائج",
-    resultsIntro:
-      "يستخدم بيان الذكاء الاصطناعي لتلخيص نصوص السياسات ورصد مؤشرات محتملة تتعلق بالخصوصية. استخدم النتائج لتحديد ما تراجعه، لا بديلًا عن قراءة الشروط أو طلب المشورة من مختص.",
-    riskLevels: [
-      {
-        label: "منخفض",
-        text: "لم تُرصد ملاحظات جوهرية في النص المحلَّل. ولا يعني ذلك أن السياسة خالية من مخاوف الخصوصية أو متوافقة مع الأنظمة المعمول بها.",
-      },
-      { label: "متوسط الخطورة", text: "بعض النتائج تستحق مراجعة أدق." },
-      { label: "عالي الخطورة", text: "رُصدت مخاوف قد تكون جوهرية على صعيد الخصوصية وتستحق المراجعة." },
+    resultsLabel: "النتائج",
+    resultsTitle: "يمكن للذكاء الاصطناعي أن يُبرز المخاوف. القرار لك.",
+    levels: [
+      { title: "خطر منخفض", text: "لم تُرصد مخاوف جوهرية في النص المحلَّل. هذا لا يثبت أن السياسة خالية من مخاوف الخصوصية." },
+      { title: "خطر متوسط", text: "تشير النتائج إلى مجالات تستحق فحصًا أدق." },
+      { title: "خطر مرتفع", text: "رُصدت مخاوف خصوصية قد تكون مهمة، وينبغي مراجعتها." },
     ],
-    limitsTitle: "حدود التحليل",
-    limitations:
-      "لا يمكن لأي تحليل آلي ضمان العثور على كل بند ذي صلة أو تفسيره تفسيرًا صحيحًا. ومستويات المخاطر تساعدك على ترتيب أولويات المراجعة، ولا تمثل حكمًا على شركة أو خدمة أو سياسة. وقد تتغير السياسات، لذا راجع النص الأصلي لدى الخدمة للاطلاع على أحدث صياغة.",
-    partialNote:
-      "تحليل جزئي: إذا حلّل بيان جزءًا فقط من الوثيقة، فلا تُعد النتيجة مراجعة كاملة لها.",
-    dataNote:
-      "يُستخدم نص السياسة الذي تقدمه لإنشاء التحليل. لمعرفة طريقة حفظه ومدة الاحتفاظ به ومشاركته، اطلع على سياسة الخصوصية.",
-    feedbackText: "لاحظت نتيجة تبدو غير صحيحة؟",
-    feedbackLink: "أبلغ عن نتيجة غير صحيحة",
+    limitsTitle: "حدود التحليل الآلي.",
+    limits: [
+      "قد يفوّت التحليل بالذكاء الاصطناعي بنودًا ذات صلة أو يسيء تفسيرها.",
+      "مستويات الخطر مؤشرات لترتيب الأولويات، وليست أحكامًا قانونية.",
+      "نتيجة الخطر المنخفض لا تثبت الامتثال القانوني.",
+      "قد تتغير السياسات، لذا راجع السياسة الأصلية للخدمة.",
+    ],
+    partialTitle: "تحليل جزئي",
+    partialText: "إذا حلّل بيان جزءًا فقط من الوثيقة، فالنتيجة غير مكتملة ولا تُعد مراجعة كاملة.",
+    dataTitle: "عن النص الذي تُرسله",
+    dataText:
+      "يُستخدم نص السياسة الذي تُرسله لإنتاج التحليل. لمعرفة طريقة تخزينه والاحتفاظ به ومشاركته، اقرأ سياسة الخصوصية لدينا.",
+    privacyLink: "اقرأ سياسة الخصوصية",
+    reportText: "وجدت نتيجة تبدو غير صحيحة؟",
+    reportLink: "أبلغ عن نتيجة غير صحيحة",
 
-    teamTitle: "فريق بيان",
-    teamSub:
-      "بيان مشروع تخرج جامعي طوّره فريق طلابي يجمعه اهتمام مشترك بجعل معلومات الخصوصية الرقمية أسهل فهمًا.",
-    team: ["شهد الرشود", "غادة المطيري", "نورة المدبل"],
+    teamLabel: "الفريق",
+    teamTitle: "بُني بهدف مشترك.",
+    teamIntro:
+      "طُوّر بيان مشروعًا لمرحلة التخرج الجامعية على يد فريق من طلبة نظم المعلومات، يستكشفون كيف يمكن للذكاء الاصطناعي أن يجعل المعلومات الرقمية المعقدة أكثر وضوحًا. ويجمع المشروع بين تطوير البرمجيات ونظم المعلومات والتحليل المعني بالخصوصية، لمعالجة مشكلة يواجهها الناس كل يوم.",
+    team: ["Shahad Alrashoud", "Gadah Almutairi", "Nourah Almudbil"],
 
     closingTitle: "قبل أن توافق، افهم أولًا.",
-    closingText:
-      "ابدأ بمراجعة سياسة الخصوصية أو شروط الخدمة، واتخذ قرارك بناءً على فهم أوضح.",
-    closingCta: "ابدأ التحليل",
-    privacyLink: "اقرأ سياسة خصوصية بيان",
+    closingText: "ابدأ بمراجعة سياسة خصوصية أو شروط خدمة، واتخذ قرارك بفهم أوضح.",
+    closingCta: "ابدأ تحليلك",
     contactLink: "تواصل معنا",
-    linkedinLabel: "LinkedIn",
+    backLink: "→ العودة إلى الصفحة الرئيسية",
   },
 };
-
-function CheckIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  );
-}
-
-function WarningIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-      <line x1="12" y1="9" x2="12" y2="13" />
-      <line x1="12" y1="17" x2="12.01" y2="17" />
-    </svg>
-  );
-}
-
-/* Icon tile used above the Mission and Vision text */
-function IconBadge({ bg, color, children }: { bg: string; color: string; children: ReactNode }) {
-  return (
-    <span
-      aria-hidden="true"
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        width: 44,
-        height: 44,
-        borderRadius: 12,
-        background: bg,
-        color,
-        marginBottom: 16,
-      }}
-    >
-      {children}
-    </span>
-  );
-}
-
-function MissionIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="5" />
-      <circle cx="12" cy="12" r="1" />
-    </svg>
-  );
-}
-
-function VisionIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  );
-}
 
 export default function AboutPage() {
   const { theme, lang, colors: themeColors } = useTheme();
@@ -341,64 +259,24 @@ export default function AboutPage() {
   const t = content[isAr ? "ar" : "en"];
   const align = isAr ? "right" : "left";
   const accent = themeColors.accent;
-  const num = (n: number) => (isAr ? n.toLocaleString("ar-SA") : String(n));
+  const num = (n: number) => (isAr ? n.toLocaleString("ar-SA") : String(n).padStart(2, "0"));
+  // Headings use the display serif in English; Arabic keeps the Plex face for its glyphs
+  const displayFont = isAr ? undefined : "var(--font-display), serif";
 
   const c = {
     heading: isDark ? "#f1f5f9" : "#0f172a",
-    body: isDark ? "#aab6c7" : "#5b6578",
-    lead: isDark ? "#e2e8f0" : "#334155",
-    soft: themeColors.accentSoft,
-    softBorder: `color-mix(in srgb, ${accent} ${isDark ? 40 : 25}%, transparent)`,
-    glow: `color-mix(in srgb, ${accent} ${isDark ? 22 : 14}%, transparent)`,
-    cardBg: isDark ? "rgba(255, 255, 255, 0.035)" : "#ffffff",
-    cardBorder: isDark ? "rgba(148, 163, 184, 0.16)" : "#e6eaf2",
-    pageBg: isDark
-      ? "linear-gradient(180deg, #0a0e1a 0%, #0f1628 100%)"
-      : "linear-gradient(180deg, #ffffff 0%, #f7f8fc 100%)",
+    body: isDark ? "#aab6c7" : "#4b5563",
+    line: isDark ? "rgba(148, 163, 184, 0.18)" : "#e5e7eb",
+    paper: isDark ? "rgba(255, 255, 255, 0.03)" : "#fcfbf7",
+    paperLine: isDark ? "rgba(148, 163, 184, 0.24)" : "#e4dfd2",
     warnBg: isDark ? "rgba(245, 158, 11, 0.08)" : "#fffbeb",
-    warnBorder: isDark ? "rgba(245, 158, 11, 0.28)" : "#fde68a",
+    warnBar: "#d97706",
     warnTitle: isDark ? "#fcd34d" : "#92400e",
-    warnText: isDark ? "#fde68a" : "#78350f",
   };
 
-  const gradient = `linear-gradient(135deg, ${accent}, color-mix(in srgb, ${accent} 60%, #000))`;
-
-  const card: CSSProperties = {
-    background: c.cardBg,
-    border: `1px solid ${c.cardBorder}`,
-    borderRadius: 18,
-    boxShadow: isDark
-      ? "0 8px 30px rgba(0, 0, 0, 0.35)"
-      : "0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06)",
-  };
-
-  const grid = (min: number): CSSProperties => ({
-    display: "grid",
-    gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}px), 1fr))`,
-    gap: 16,
-  });
-
-  const bodyText: CSSProperties = {
-    margin: 0,
-    color: c.body,
-    fontSize: "0.96rem",
-    lineHeight: 1.85,
-    textAlign: align,
-  };
-
-  const itemTitle: CSSProperties = {
-    margin: "0 0 8px",
-    color: c.heading,
-    fontSize: "1.02rem",
-    fontWeight: 700,
-  };
-
-  const linkStyle: CSSProperties = {
-    color: themeColors.accentText,
-    fontWeight: 600,
-    textDecoration: "none",
-  };
-
+  const bodyText: CSSProperties = { margin: 0, color: c.body, fontSize: "0.97rem", lineHeight: 1.85, textAlign: align };
+  const itemTitle: CSSProperties = { margin: "0 0 8px", color: c.heading, fontSize: "1.02rem", fontWeight: 700, textAlign: align };
+  const linkStyle: CSSProperties = { color: themeColors.accentText, fontWeight: 600, textDecoration: "none" };
   const pill: CSSProperties = {
     display: "inline-flex",
     alignItems: "center",
@@ -408,563 +286,410 @@ export default function AboutPage() {
     fontWeight: 700,
     textDecoration: "none",
   };
+  const kicker: CSSProperties = {
+    margin: "0 0 10px",
+    fontSize: "0.78rem",
+    fontWeight: 700,
+    letterSpacing: isAr ? 0 : "0.14em",
+    textTransform: isAr ? "none" : "uppercase",
+    color: themeColors.accentText,
+  };
+  // Thin divider between major sections
+  const section: CSSProperties = { borderTop: `1px solid ${c.line}`, padding: "64px 0 0", marginTop: 64 };
 
-  const sectionStyle: CSSProperties = { marginTop: 88 };
-
-  const sectionTitle = (id: string, title: string, center = false) => (
-    <>
-      <span
-        aria-hidden="true"
-        style={{
-          display: "block",
-          width: 40,
-          height: 4,
-          borderRadius: 4,
-          background: accent,
-          margin: center ? "0 auto 18px" : "0 0 18px",
-        }}
-      />
+  // Numbered section heading with editorial metadata
+  const sectionHead = (n: number, label: string, title: string, id: string) => (
+    <header style={{ marginBottom: 32 }}>
+      <p style={kicker}>
+        <span dir="ltr">{num(n)}</span>
+        {" · "}
+        {label}
+      </p>
       <h2
         id={id}
         style={{
-          margin: "0 0 18px",
+          margin: 0,
           color: c.heading,
-          fontSize: "clamp(1.4rem, 3vw, 1.9rem)",
+          fontFamily: displayFont,
+          fontSize: "clamp(1.6rem, 3.6vw, 2.25rem)",
           fontWeight: 700,
-          lineHeight: 1.35,
-          textAlign: center ? "center" : align,
+          lineHeight: 1.25,
+          textAlign: align,
         }}
       >
         {title}
       </h2>
-    </>
-  );
-
-  const badge = (n: number) => (
-    <div
-      aria-hidden="true"
-      style={{
-        width: 40,
-        height: 40,
-        borderRadius: 12,
-        background: gradient,
-        color: themeColors.onAccent,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontWeight: 700,
-        marginBottom: 14,
-      }}
-    >
-      {num(n)}
-    </div>
+    </header>
   );
 
   return (
     <main
       dir={isAr ? "rtl" : "ltr"}
       className={plex.className}
-      style={{ minHeight: "100vh", background: c.pageBg, overflowX: "hidden" }}
+      style={{ minHeight: "100vh", background: isDark ? "#0a0e1a" : "#ffffff", overflowX: "hidden" }}
     >
-      {/* Hero */}
-      <header style={{ position: "relative", overflow: "hidden", textAlign: "center", padding: "88px 24px 72px" }}>
-        <div
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            inset: 0,
-            background: `radial-gradient(ellipse 55% 60% at 50% 0%, ${c.glow}, transparent 70%)`,
-            pointerEvents: "none",
-          }}
-        />
-
-        <div style={{ position: "relative" }}>
-          <img
-            src="/BYAN-logo.png"
-            alt="BYAN"
-            width={96}
-            height={96}
-            style={{ width: 96, height: 96, objectFit: "contain", display: "block", margin: "0 auto 20px" }}
-          />
-
+      <div style={{ maxWidth: 920, margin: "0 auto", padding: "72px 24px 112px" }}>
+        {/* Hero: headline, introduction, attributes, primary and secondary actions */}
+        <header>
+          <p style={kicker}>{t.eyebrow}</p>
           <h1
             style={{
-              margin: "0 0 14px",
+              margin: "0 0 28px",
               color: c.heading,
-              fontSize: "clamp(2.6rem, 7vw, 3.8rem)",
-              fontWeight: 800,
-              letterSpacing: isAr ? 0 : "0.05em",
-              lineHeight: 1.1,
+              fontFamily: displayFont,
+              fontSize: "clamp(2.2rem, 6vw, 3.6rem)",
+              fontWeight: 700,
+              lineHeight: 1.12,
+              letterSpacing: isAr ? 0 : "-0.01em",
+              textAlign: align,
+              maxWidth: 760,
             }}
           >
-            BYAN
+            {t.heroTitle}
           </h1>
+          <div style={{ maxWidth: 660 }}>
+            {t.heroIntro.map((p) => (
+              <p key={p} style={{ ...bodyText, color: c.heading, fontSize: "1.08rem", lineHeight: 1.9, margin: "0 0 14px" }}>
+                {p}
+              </p>
+            ))}
+          </div>
 
-          <p
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              margin: 0,
-              padding: "7px 16px",
-              borderRadius: 999,
-              border: `1px solid ${c.softBorder}`,
-              background: c.soft,
-              color: themeColors.accentText,
-              fontSize: "0.92rem",
-              fontWeight: 600,
-            }}
-          >
-            <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", background: accent }} />
-            {t.tagline}
-          </p>
-
-          <p
-            style={{
-              maxWidth: 660,
-              margin: "28px auto 0",
-              color: c.lead,
-              fontSize: "clamp(1.08rem, 2.5vw, 1.25rem)",
-              lineHeight: 1.9,
-              fontWeight: 500,
-            }}
-          >
-            {t.heroLead}
-          </p>
-
-          <ul
-            style={{
-              listStyle: "none",
-              padding: 0,
-              margin: "24px 0 0",
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: 10,
-            }}
-          >
+          <ul style={{ listStyle: "none", padding: 0, margin: "28px 0 0", display: "flex", flexWrap: "wrap", gap: "10px 28px" }}>
             {t.heroPoints.map((point) => (
-              <li
-                key={point}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 8,
-                  padding: "8px 14px",
-                  borderRadius: 999,
-                  ...card,
-                  color: c.heading,
-                  fontSize: "0.9rem",
-                  fontWeight: 600,
-                }}
-              >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: 18,
-                    height: 18,
-                    borderRadius: "50%",
-                    background: c.soft,
-                    color: themeColors.accentText,
-                  }}
-                >
-                  <CheckIcon />
-                </span>
+              <li key={point} style={{ display: "flex", alignItems: "center", gap: 10, color: c.heading, fontSize: "0.92rem", fontWeight: 600 }}>
+                <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: "50%", background: accent, flex: "0 0 auto" }} />
                 {point}
               </li>
             ))}
           </ul>
 
-          <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 12, marginTop: 32 }}>
-            <Link
-              href="/analyze"
-              style={{
-                ...pill,
-                background: accent,
-                color: themeColors.onAccent,
-                boxShadow: `0 10px 24px color-mix(in srgb, ${accent} 35%, transparent)`,
-              }}
-            >
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 24px", marginTop: 36 }}>
+            <Link href="/analyze" style={{ ...pill, background: accent, color: themeColors.onAccent }}>
               {t.analyzeCta}
             </Link>
-            <Link href="/how-it-works" style={{ ...linkStyle, alignSelf: "center" }}>
-              {t.howLink} →
+            <Link href="/how-it-works" style={{ ...linkStyle, fontSize: "0.95rem" }}>
+              {t.howCta} →
             </Link>
           </div>
-        </div>
-      </header>
+        </header>
 
-      <div style={{ width: "100%", maxWidth: 960, margin: "0 auto", padding: "0 24px 96px", boxSizing: "border-box" }}>
-        {/* Why BYAN exists */}
-        <section aria-labelledby="why-byan">
-          {sectionTitle("why-byan", t.problemTitle)}
-          <p style={{ ...bodyText, maxWidth: 720 }}>{t.problemIntro}</p>
+        {/* 01 · The problem */}
+        <section aria-labelledby="problem" style={section}>
+          {sectionHead(1, t.problemLabel, t.problemTitle, "problem")}
+          <ol
+            style={{
+              listStyle: "none",
+              margin: 0,
+              padding: 0,
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+              gap: 32,
+            }}
+          >
+            {t.problems.map((item, i) => (
+              <li key={item.title} style={{ borderTop: `2px solid ${accent}`, paddingTop: 18 }}>
+                <span aria-hidden="true" style={{ display: "block", marginBottom: 10, color: themeColors.accentText, fontSize: "0.8rem", fontWeight: 700 }}>
+                  <span dir="ltr">{num(i + 1)}</span>
+                </span>
+                <h3 style={itemTitle}>{item.title}</h3>
+                <p style={bodyText}>{item.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          <ol style={{ ...grid(260), listStyle: "none", padding: 0, margin: "28px 0 0" }}>
-            {t.problemItems.map((item, i) => (
-              <li key={item.title} style={{ ...card, padding: "24px 22px", textAlign: align }}>
+        {/* 02 · From policy text to informed decisions (summary only; details live on How It Works) */}
+        <section aria-labelledby="approach" style={section}>
+          {sectionHead(2, t.stepsLabel, t.stepsTitle, "approach")}
+          <ol style={{ listStyle: "none", margin: 0, padding: 0, borderTop: `1px solid ${c.line}` }}>
+            {t.steps.map((step, i) => (
+              <li
+                key={step}
+                style={{ display: "flex", alignItems: "baseline", gap: 20, padding: "16px 0", borderBottom: `1px solid ${c.line}` }}
+              >
+                <span aria-hidden="true" style={{ minWidth: 28, color: accent, fontWeight: 800, fontSize: "0.95rem" }}>
+                  <span dir="ltr">{num(i + 1)}</span>
+                </span>
+                <span style={{ color: c.heading, fontSize: "1.02rem", fontWeight: 600, textAlign: align }}>{step}</span>
+              </li>
+            ))}
+          </ol>
+          <p style={{ margin: "20px 0 0" }}>
+            <Link href="/how-it-works" style={linkStyle}>
+              {t.stepsCta} →
+            </Link>
+          </p>
+        </section>
+
+        {/* 03 · Principles, as numbered editorial sections */}
+        <section aria-labelledby="principles" style={section}>
+          {sectionHead(3, t.principlesLabel, t.principlesTitle, "principles")}
+          <div style={{ display: "grid", gap: 36 }}>
+            {t.principles.map((p, i) => (
+              <div key={p.title} style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
                 <span
                   aria-hidden="true"
                   style={{
-                    display: "block",
+                    flex: "0 0 auto",
+                    minWidth: 56,
+                    color: accent,
+                    fontFamily: displayFont,
                     fontSize: "2.2rem",
-                    fontWeight: 800,
+                    fontWeight: 700,
                     lineHeight: 1,
-                    color: c.softBorder,
-                    marginBottom: 12,
                   }}
                 >
-                  {isAr ? num(i + 1) : String(i + 1).padStart(2, "0")}
+                  <span dir="ltr">{num(i + 1)}</span>
                 </span>
-                <h3 style={itemTitle}>{item.title}</h3>
-                <p style={{ ...bodyText, fontSize: "0.94rem" }}>{item.text}</p>
-              </li>
+                <div>
+                  <h3 style={{ ...itemTitle, fontSize: "1.1rem", margin: "0 0 6px" }}>{p.title}</h3>
+                  <p style={bodyText}>{p.text}</p>
+                </div>
+              </div>
             ))}
-          </ol>
-        </section>
-
-        {/* How BYAN works */}
-        <section style={sectionStyle} aria-labelledby="how-byan">
-          {sectionTitle("how-byan", t.howTitle)}
-
-          <ol style={{ ...grid(200), listStyle: "none", padding: 0, margin: 0 }}>
-            {t.howSteps.map((step, i) => (
-              <li key={step.title} style={{ ...card, padding: "24px 22px", textAlign: align }}>
-                {badge(i + 1)}
-                <h3 style={itemTitle}>{step.title}</h3>
-                <p style={{ ...bodyText, fontSize: "0.94rem" }}>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div style={{ marginTop: 20, textAlign: align }}>
-            <Link href="/how-it-works" style={linkStyle}>
-              {t.howFullLink} →
-            </Link>
           </div>
         </section>
 
-        {/* Mission and vision */}
-        <section style={sectionStyle} aria-label={t.missionTitle}>
-          <div style={grid(300)}>
-            <article
-              aria-labelledby="mission-title"
+        {/* 04 · Saudi privacy context, styled as a reference document */}
+        <section aria-labelledby="pdpl" style={section}>
+          {sectionHead(4, t.pdplLabel, t.pdplTitle, "pdpl")}
+          <p style={{ ...bodyText, maxWidth: 680, marginBottom: 28 }}>{t.pdplIntro}</p>
+
+          <div
+            style={{
+              background: c.paper,
+              border: `1px solid ${c.paperLine}`,
+              borderRadius: 6,
+              padding: "clamp(20px, 4vw, 34px)",
+              boxShadow: isDark ? "none" : "0 1px 2px rgba(15, 23, 42, 0.05)",
+            }}
+          >
+            <div
               style={{
-                padding: "34px 28px",
-                borderRadius: 18,
-                background: gradient,
-                color: themeColors.onAccent,
-                boxShadow: `0 16px 40px color-mix(in srgb, ${accent} 30%, transparent)`,
-                textAlign: align,
+                display: "flex",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: 8,
+                paddingBottom: 12,
+                borderBottom: `2px solid ${c.heading}`,
+                color: c.heading,
+                fontSize: "0.8rem",
+                fontWeight: 700,
+                letterSpacing: isAr ? 0 : "0.1em",
+                textTransform: isAr ? "none" : "uppercase",
               }}
             >
-              <IconBadge bg="rgba(255,255,255,0.18)" color="#ffffff"><MissionIcon /></IconBadge>
-              <h2
-                id="mission-title"
-                style={{
-                  margin: "0 0 14px",
-                  fontSize: "0.82rem",
-                  fontWeight: 700,
-                  letterSpacing: isAr ? 0 : "0.12em",
-                  textTransform: "uppercase",
-                  opacity: 0.85,
-                }}
-              >
-                {t.missionTitle}
-              </h2>
-              <p style={{ margin: 0, fontSize: "1.1rem", lineHeight: 1.85, fontWeight: 600 }}>{t.mission}</p>
-            </article>
-
-            <article aria-labelledby="vision-title" style={{ ...card, padding: "34px 28px", textAlign: align }}>
-              <IconBadge bg={themeColors.accentSoft} color={themeColors.accentText}><VisionIcon /></IconBadge>
-              <h2
-                id="vision-title"
-                style={{
-                  margin: "0 0 14px",
-                  color: themeColors.accentText,
-                  fontSize: "0.82rem",
-                  fontWeight: 700,
-                  letterSpacing: isAr ? 0 : "0.12em",
-                  textTransform: "uppercase",
-                }}
-              >
-                {t.visionTitle}
-              </h2>
-              <p style={{ margin: 0, color: c.heading, fontSize: "1.1rem", lineHeight: 1.85, fontWeight: 600 }}>
-                {t.vision}
-              </p>
-            </article>
-          </div>
-        </section>
-
-        {/* Principles */}
-        <section style={sectionStyle} aria-labelledby="principles">
-          {sectionTitle("principles", t.principlesTitle)}
-
-          <div style={{ ...grid(240), marginTop: 28 }}>
-            {t.principles.map((p) => (
-              <article key={p.title} style={{ ...card, padding: "24px 24px", textAlign: align }}>
-                <h3 style={{ ...itemTitle, fontSize: "1.08rem" }}>{p.title}</h3>
-                <p style={{ ...bodyText, fontSize: "0.94rem" }}>{p.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Saudi PDPL context */}
-        <section style={sectionStyle} aria-labelledby="pdpl-context">
-          {sectionTitle("pdpl-context", t.pdplTitle)}
-
-          <div
-            style={{
-              padding: "30px 26px",
-              borderRadius: 20,
-              background: c.soft,
-              border: `1px solid ${c.softBorder}`,
-            }}
-          >
-            <p style={{ ...bodyText, color: c.heading, maxWidth: 760 }}>{t.pdplIntro}</p>
-
-            <ul style={{ ...grid(250), listStyle: "none", padding: 0, margin: "24px 0 0", gap: 12 }}>
-              {t.pdplPrinciples.map((item) => (
-                <li
-                  key={item.title}
-                  style={{
-                    ...card,
-                    boxShadow: "none",
-                    padding: "16px 18px",
-                    display: "flex",
-                    gap: 12,
-                    alignItems: "flex-start",
-                    textAlign: align,
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      flexShrink: 0,
-                      width: 24,
-                      height: 24,
-                      marginTop: 2,
-                      borderRadius: "50%",
-                      background: accent,
-                      color: themeColors.onAccent,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <CheckIcon />
-                  </span>
-                  <span style={{ color: c.body, fontSize: "0.92rem", lineHeight: 1.7 }}>
-                    <strong style={{ display: "block", color: c.heading, marginBottom: 2 }}>{item.title}</strong>
-                    {item.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <p style={{ margin: "22px 0 0", color: c.body, fontSize: "0.92rem", lineHeight: 1.8, textAlign: align }}>
-              {t.pdplDisclaimer}
-            </p>
-
-            <a
-              href={t.pdplSourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ display: "inline-block", marginTop: 14, ...linkStyle, fontSize: "0.92rem" }}
-            >
-              {t.pdplSourceLabel} ↗
-            </a>
-          </div>
-        </section>
-
-        {/* Understanding the results */}
-        <section style={sectionStyle} aria-labelledby="reading-results">
-          {sectionTitle("reading-results", t.resultsTitle)}
-          <p style={{ ...bodyText, maxWidth: 720 }}>{t.resultsIntro}</p>
-
-          <div style={{ ...grid(260), marginTop: 28 }}>
-            {t.riskLevels.map((risk, i) => (
-              <article
-                key={risk.label}
-                style={{
-                  ...card,
-                  padding: "20px 22px",
-                  textAlign: align,
-                  borderInlineStart: `4px solid ${RISK_COLORS[i]}`,
-                }}
-              >
-                <h3 style={{ ...itemTitle, fontSize: "1rem", marginBottom: 6 }}>{risk.label}</h3>
-                <p style={{ ...bodyText, fontSize: "0.92rem" }}>{risk.text}</p>
-              </article>
-            ))}
-          </div>
-
-          <div
-            style={{
-              marginTop: 16,
-              padding: "26px 26px",
-              borderRadius: 18,
-              background: c.warnBg,
-              border: `1px solid ${c.warnBorder}`,
-              color: c.warnTitle,
-              display: "flex",
-              flexDirection: "column",
-              gap: 12,
-              textAlign: align,
-            }}
-          >
-            <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-              <WarningIcon />
-              <span style={{ fontWeight: 700 }}>{t.limitsTitle}</span>
+              <span>{t.areasTitle}</span>
+              <span dir="ltr">PDPL</span>
             </div>
 
-            <p style={{ margin: 0, color: c.warnText, fontSize: "0.95rem", lineHeight: 1.85 }}>
-              {t.limitations}
-            </p>
+            <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              {t.areas.map((area, i) => (
+                <li
+                  key={area.title}
+                  style={{
+                    display: "flex",
+                    gap: 18,
+                    alignItems: "baseline",
+                    padding: "16px 0",
+                    borderBottom: i === t.areas.length - 1 ? "none" : `1px solid ${c.paperLine}`,
+                  }}
+                >
+                  <span aria-hidden="true" style={{ minWidth: 28, color: c.body, fontSize: "0.82rem", fontWeight: 700 }}>
+                    <span dir="ltr">{num(i + 1)}</span>
+                  </span>
+                  <div>
+                    <p style={{ margin: "0 0 4px", color: c.heading, fontWeight: 700, fontSize: "0.98rem", textAlign: align }}>{area.title}</p>
+                    <p style={{ ...bodyText, fontSize: "0.92rem" }}>{area.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
 
-            <p
-              style={{
-                margin: 0,
-                padding: "12px 14px",
-                borderRadius: 12,
-                background: isDark ? "rgba(245, 158, 11, 0.12)" : "#fef3c7",
-                color: c.warnTitle,
-                fontSize: "0.92rem",
-                fontWeight: 700,
-                lineHeight: 1.7,
-              }}
-            >
-              {t.partialNote}
-            </p>
+            <p style={{ margin: "18px 0 0", color: c.body, fontSize: "0.85rem", lineHeight: 1.7, textAlign: align }}>{t.areasNote}</p>
           </div>
 
-          <div
+          {/* Required clarification, shown prominently */}
+          <p
             style={{
-              marginTop: 24,
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "8px 20px",
-              color: c.body,
-              fontSize: "0.92rem",
+              margin: "24px 0 0",
+              padding: "16px 18px",
+              borderInlineStart: `4px solid ${accent}`,
+              background: themeColors.accentSoft,
+              color: c.heading,
+              fontSize: "0.95rem",
               lineHeight: 1.8,
               textAlign: align,
             }}
           >
-            <span>{t.dataNote}</span>
-            <span>
-              {t.feedbackText}{" "}
-              <Link href="/contact" style={linkStyle}>
-                {t.feedbackLink}
-              </Link>
-            </span>
+            {t.pdplDisclaimer}
+          </p>
+
+          <p style={{ margin: "20px 0 0" }}>
+            <a href={t.pdplSourceUrl} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+              {t.pdplSourceLabel} ↗
+            </a>
+          </p>
+        </section>
+
+        {/* 05 · Results, limits and what to do about them */}
+        <section aria-labelledby="results" style={section}>
+          {sectionHead(5, t.resultsLabel, t.resultsTitle, "results")}
+
+          <ul style={{ listStyle: "none", margin: 0, padding: 0, borderTop: `1px solid ${c.line}` }}>
+            {t.levels.map((level, i) => {
+              const color = [themeColors.low, themeColors.medium, themeColors.high][i];
+              return (
+                <li
+                  key={level.title}
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "minmax(150px, 180px) 1fr",
+                    gap: 16,
+                    alignItems: "baseline",
+                    padding: "18px 0",
+                    borderBottom: `1px solid ${c.line}`,
+                  }}
+                >
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 10, color, fontWeight: 700, fontSize: "0.98rem" }}>
+                    <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: "50%", background: color, flex: "0 0 auto" }} />
+                    {level.title}
+                  </span>
+                  <p style={{ ...bodyText, fontSize: "0.94rem" }}>{level.text}</p>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Limits */}
+          <h3 style={{ margin: "48px 0 16px", color: c.heading, fontFamily: displayFont, fontSize: "1.3rem", fontWeight: 700, textAlign: align }}>
+            {t.limitsTitle}
+          </h3>
+          <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 12 }}>
+            {t.limits.map((limit) => (
+              <li key={limit} style={{ display: "flex", gap: 14, alignItems: "baseline", ...bodyText, fontSize: "0.95rem" }}>
+                <span aria-hidden="true" style={{ color: accent, fontWeight: 800 }}>
+                  —
+                </span>
+                <span>{limit}</span>
+              </li>
+            ))}
+          </ul>
+
+          {/* Partial analysis: deliberately noticeable */}
+          <div
+            role="note"
+            style={{
+              marginTop: 32,
+              padding: "18px 20px",
+              borderRadius: 10,
+              background: c.warnBg,
+              borderInlineStart: `5px solid ${c.warnBar}`,
+              textAlign: align,
+            }}
+          >
+            <p style={{ margin: "0 0 6px", color: c.warnTitle, fontWeight: 800, fontSize: "0.98rem" }}>
+              <span aria-hidden="true">⚠ </span>
+              {t.partialTitle}
+            </p>
+            <p style={{ margin: 0, color: c.heading, fontSize: "0.95rem", lineHeight: 1.8 }}>{t.partialText}</p>
+          </div>
+
+          {/* What happens to submitted text, and reporting */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 32, marginTop: 40 }}>
+            <div>
+              <h3 style={{ ...itemTitle, margin: "0 0 8px" }}>{t.dataTitle}</h3>
+              <p style={{ ...bodyText, fontSize: "0.94rem" }}>{t.dataText}</p>
+              <p style={{ margin: "10px 0 0" }}>
+                <Link href="/privacy" style={linkStyle}>
+                  {t.privacyLink} →
+                </Link>
+              </p>
+            </div>
+            <div>
+              <h3 style={{ ...itemTitle, margin: "0 0 8px" }}>{t.reportText}</h3>
+              <p style={{ margin: "10px 0 0" }}>
+                <Link href="/contact?topic=incorrect-result" style={linkStyle}>
+                  {t.reportLink} →
+                </Link>
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* Team */}
-        <section style={sectionStyle} aria-labelledby="team">
-          {sectionTitle("team", t.teamTitle, true)}
-          <p style={{ maxWidth: 640, margin: "0 auto 36px", textAlign: "center", color: c.body, fontSize: "1rem", lineHeight: 1.9 }}>
-            {t.teamSub}
-          </p>
-
-          <ul style={{ ...grid(220), listStyle: "none", padding: 0 }}>
+        {/* 06 · The people behind it: names and GitHub only, no responsibilities claimed */}
+        <section aria-labelledby="team" style={section}>
+          {sectionHead(6, t.teamLabel, t.teamTitle, "team")}
+          <p style={{ ...bodyText, maxWidth: 680, marginBottom: 32 }}>{t.teamIntro}</p>
+          <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 28 }}>
             {t.team.map((name, i) => (
-              <li
-                key={name}
-                style={{
-                  ...card,
-                  padding: "32px 20px 28px",
-                  textAlign: "center",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: 10,
-                }}
-              >
-                <div
+              <li key={TEAM_GITHUB[i]} style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                <span
                   aria-hidden="true"
                   style={{
-                    width: 72,
-                    height: 72,
+                    flex: "0 0 auto",
+                    width: 52,
+                    height: 52,
                     borderRadius: "50%",
-                    background: gradient,
-                    color: themeColors.onAccent,
+                    border: `1.5px solid ${accent}`,
+                    color: accent,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: "1.7rem",
+                    fontFamily: displayFont,
+                    fontSize: "1.25rem",
                     fontWeight: 700,
-                    boxShadow: `0 0 0 6px ${c.soft}`,
                   }}
                 >
                   {name.charAt(0)}
+                </span>
+                <div>
+                  <p style={{ margin: "0 0 2px", color: c.heading, fontWeight: 700, fontSize: "1rem" }}>{name}</p>
+                  <a
+                    href={TEAM_GITHUB[i]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ ...linkStyle, fontSize: "0.88rem" }}
+                  >
+                    GitHub ↗
+                  </a>
                 </div>
-                <h3 style={{ margin: 0, color: c.heading, fontSize: "1.05rem", fontWeight: 700 }}>{name}</h3>
-                <a
-                  href={TEAM_GITHUB[i]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: themeColors.accentText, fontWeight: 600, fontSize: "0.9rem", textDecoration: "none" }}
-                >
-                  GitHub ↗
-                </a>
               </li>
             ))}
           </ul>
         </section>
 
         {/* Closing */}
-        <section style={sectionStyle} aria-labelledby="closing">
-          <div
+        <section aria-labelledby="closing" style={{ ...section, paddingTop: 72 }}>
+          <h2
+            id="closing"
             style={{
-              textAlign: "center",
-              padding: "56px 28px",
-              borderRadius: 24,
-              background: gradient,
-              color: themeColors.onAccent,
-              boxShadow: `0 20px 50px color-mix(in srgb, ${accent} 30%, transparent)`,
+              margin: "0 0 14px",
+              color: c.heading,
+              fontFamily: displayFont,
+              fontSize: "clamp(1.8rem, 4.5vw, 2.6rem)",
+              fontWeight: 700,
+              lineHeight: 1.2,
+              textAlign: align,
             }}
           >
-            <h2
-              id="closing"
-              style={{ margin: "0 0 12px", fontSize: "clamp(1.45rem, 3.2vw, 2rem)", fontWeight: 800, lineHeight: 1.35 }}
-            >
-              {t.closingTitle}
-            </h2>
-            <p style={{ maxWidth: 560, margin: "0 auto", opacity: 0.9, lineHeight: 1.9 }}>{t.closingText}</p>
-            <Link
-              href="/analyze"
-              style={{ ...pill, marginTop: 26, background: themeColors.onAccent, color: accent }}
-            >
+            {t.closingTitle}
+          </h2>
+          <p style={{ ...bodyText, maxWidth: 560, fontSize: "1.02rem" }}>{t.closingText}</p>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 28px", marginTop: 28 }}>
+            <Link href="/analyze" style={{ ...pill, background: accent, color: themeColors.onAccent }}>
               {t.closingCta}
-            </Link>
-          </div>
-
-          <nav
-            aria-label={t.contactLink}
-            style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "12px 24px", marginTop: 32 }}
-          >
-            <Link href="/privacy" style={linkStyle}>
-              {t.privacyLink}
             </Link>
             <Link href="/contact" style={linkStyle}>
               {t.contactLink}
             </Link>
-          </nav>
-
-          <div style={{ textAlign: "center" }}>
-            <Link
-              href="/"
-              style={{ display: "inline-block", marginTop: 32, color: c.body, fontWeight: 600, textDecoration: "none" }}
-            >
+          </div>
+          <p style={{ margin: "48px 0 0" }}>
+            <Link href="/" style={{ color: c.body, fontWeight: 600, textDecoration: "none" }}>
               {t.backLink}
             </Link>
-          </div>
+          </p>
         </section>
       </div>
     </main>

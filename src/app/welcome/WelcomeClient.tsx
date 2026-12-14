@@ -28,6 +28,13 @@ function FeatureIcon({ i, color }: { i: number; color: string }) {
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
   };
+  if (i === 4)
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12l3 3 5-5" />
+      </svg>
+    );
   if (i === 0)
     return (
       <svg {...common}>
@@ -251,6 +258,8 @@ const css = `
   .wl-cta:hover { transform: none; }
 }
 
+.wl-legend-row { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 28px; }
+.wl-legend-label { margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--wl-body); }
 /* Features beside the sample card: a panel holding two cards on each side, numbered to match the sample */
 .wl-annotated { display: grid; grid-template-columns: 1fr minmax(0, 420px) 1fr; gap: 28px; align-items: center; max-width: 1040px; margin: 0 auto; padding: 28px; border-radius: 24px; background: var(--wl-soft); border: 1px solid var(--wl-line); }
 .wl-annotated .wl-report { min-width: 0; }
@@ -275,8 +284,9 @@ const css = `
 }
 `;
 
-// Which feature sits next to which part of the sample card, top to bottom: risk scale, summary, quote, action.
-const ANNOTATION_ORDER = [2, 3, 1, 0] as const;
+// Cards 1-4 explain the numbered parts of the sample: risk level, summary, original text, what you can do.
+const ANNOTATION_ORDER = [0, 1, 2, 3] as const;
+const ICON_FOR = [2, 0, 1, 4] as const;
 
 function AnnotationItem({ n, icon, title, text, color }: { n: string; icon: number; title: string; text: string; color: string }) {
   return (
@@ -421,7 +431,7 @@ export default function WelcomeClient({
         <div className="wl-annotated">
           <div className="wl-annot-col wl-annot-col-start">
             {ANNOTATION_ORDER.slice(0, 2).map((fi, k) => (
-              <AnnotationItem key={fi} n={fmt(k + 1)} icon={fi} color={c.accentText} title={t.features[fi].title} text={t.features[fi].text} />
+              <AnnotationItem key={fi} n={fmt(k + 1)} icon={ICON_FOR[fi]} color={c.accentText} title={t.features[fi].title} text={t.features[fi].text} />
             ))}
           </div>
 
@@ -497,17 +507,13 @@ export default function WelcomeClient({
 
           <div className="wl-annot-col wl-annot-col-end">
             {ANNOTATION_ORDER.slice(2).map((fi, k) => (
-              <AnnotationItem key={fi} n={fmt(k + 3)} icon={fi} color={c.accentText} title={t.features[fi].title} text={t.features[fi].text} />
+              <AnnotationItem key={fi} n={fmt(k + 3)} icon={ICON_FOR[fi]} color={c.accentText} title={t.features[fi].title} text={t.features[fi].text} />
             ))}
           </div>
         </div>
-      </section>
 
-      {/* Risk levels */}
-      <section className="wl-band wl-band-alt" data-tour="legend">
-        <div className="wl-legend">
-          <h2 className="wl-h2">{t.legendTitle}</h2>
-          <p className="wl-legend-text">{t.legendText}</p>
+        <div className="wl-legend-row" data-tour="legend">
+          <p className="wl-legend-label">{t.legendTitle}</p>
           <div className="wl-chips">
             {t.legend.map((label, i) => (
               <span

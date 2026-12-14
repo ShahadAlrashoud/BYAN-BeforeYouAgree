@@ -74,14 +74,12 @@ const translations = {
     ],
     sameTypeTip: "Tip: For the most useful comparison, pick two websites of the same type, such as two online shops or two social media apps. Policies of very different kinds of services are harder to compare directly.",
 
-    sampleLabel: "Format example only",
-    sampleTitle: "Sample comparison",
+    sampleTitle: "How a comparison looks",
     sampleSummary: "Summary",
     sampleQuote: "Original text (example)",
     sampleMeans: "What it means",
     sampleAction: "What you can do",
-    sampleNote:
-      "Format example only unless its weights are shown. Key differences are generated from detected clauses and may not capture the full policy. Illustrative example with fictional services.",
+    sampleNote: "Fictional services, for illustration only.",
     sampleSites: [
       {
         name: "example-shop.com",
@@ -150,14 +148,12 @@ const translations = {
     ],
     sameTypeTip: "نصيحة: للحصول على أفضل مقارنة، اختر موقعين من النوع نفسه، مثل متجرين إلكترونيين أو تطبيقين للتواصل الاجتماعي. ومن الصعب مقارنة سياسات خدمات مختلفة في طبيعتها بشكل مباشر.",
 
-    sampleLabel: "نموذج توضيحي فقط", 
-    sampleTitle: "مقارنة نموذجية",
+    sampleTitle: "شكل المقارنة",
     sampleSummary: "الملخص",
     sampleQuote: "النص الأصلي (مثال)",
     sampleMeans: "ماذا يعني",
     sampleAction: "الإجراء المقترح",
-    sampleNote:
-      "نموذج توضيحي فقط ما دُونت أوزانه. تُنشأ الفروق الجوهرية من البنود المكتشفة وقد لا تشمل السياسة بأكملها. مثال توضيحي لخدمات وهمية، وليست نتائج عن مواقع حقيقية.", 
+    sampleNote: "خدمات وهمية، للتوضيح فقط.",
     sampleSites: [
       {
         name: "example-shop.com",
@@ -783,19 +779,6 @@ export default function ComparePage() {
                 >
                   {t.sampleTitle}
                 </h2>
-                <span
-                  style={{
-                    padding: "3px 10px",
-                    borderRadius: 999,
-                    fontSize: 12,
-                    fontWeight: 800,
-                    background: themeColors.accentSoft,
-                    color: themeColors.accentText,
-                    border: `1px solid ${themeColors.accent}`,
-                  }}
-                >
-                  {t.sampleLabel}
-                </span>
               </div>
               <p style={{ margin: "0 0 16px", fontSize: 13, color: colors.muted }}>
                 {t.sampleNote}
