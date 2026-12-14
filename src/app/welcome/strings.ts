@@ -45,6 +45,7 @@ export const welcomeStrings = {
         ],
 
         howHeading: "How It Works",
+        howLearnMore: "Learn more",
         howSteps: [
             { title: "Enter a URL", text: "Paste the link to the site's Privacy Policy for a more accurate analysis." },
             { title: "We open the policy", text: "BYAN opens the page you pasted." },
@@ -118,6 +119,7 @@ export const welcomeStrings = {
         ],
 
         howHeading: "كيف يعمل",
+        howLearnMore: "اعرف المزيد",
         howSteps: [
             { title: "أدخل الرابط", text: "الصق رابط صفحة سياسة الخصوصية للموقع للحصول على تحليل أدق." },
             { title: "نفتح السياسة", text: "يفتح بيان الصفحة التي لصقتها." },

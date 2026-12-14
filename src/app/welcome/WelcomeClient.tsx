@@ -353,10 +353,14 @@ export default function WelcomeClient({
               <div key={s.title} className="wl-step">
                 <div className="wl-step-num">{isAr ? (i + 1).toLocaleString("ar-SA") : i + 1}</div>
                 <h3>{s.title}</h3>
-                <p>{s.text}</p>
               </div>
             ))}
           </div>
+          <p style={{ textAlign: "center", marginTop: 16 }}>
+            <Link href="/how-it-works" className="wl-link-cta">
+              {t.howLearnMore}
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -485,6 +489,11 @@ export default function WelcomeClient({
       {/* Closing line */}
       <section className="wl-band wl-closing">
         <h2>{t.ctaTitle}</h2>
+        <div style={{ marginTop: 18 }}>
+          <Link href="/analyze" className="wl-cta">
+            {t.tryIt}
+          </Link>
+        </div>
       </section>
 
       <GuidedTour open={tourOpen} onClose={closeTour} />

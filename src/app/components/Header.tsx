@@ -163,8 +163,8 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
     const isMobile = useIsMobile(900);
     const [menuOpen, setMenuOpen] = useState(false);
 
-    // New header: the menu button layout is used at every width. Off: only on narrow screens, as before.
-    const compact = newHome || isMobile;
+    // Narrow screens use the menu button and card; wider screens show the nav row under the logo.
+    const compact = isMobile;
     const toggleRef = useRef<HTMLButtonElement>(null);
     const menuRef = useRef<HTMLDivElement>(null);
     const menuEntries: readonly { href: string; key: MenuKey }[] = newHome ? newMenuItems : navItems;
@@ -196,11 +196,10 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
 
     /* Close mobile menu when switching to desktop */
     useEffect(() => {
-        // New header: the menu stays available on desktop, so it is not closed when the width changes
-        if (!isMobile && !newHome) {
+        if (!isMobile) {
             setMenuOpen(false);
         }
-    }, [isMobile, newHome]);
+    }, [isMobile]);
 
     /* Close mobile menu with Escape */
     useEffect(() => {
