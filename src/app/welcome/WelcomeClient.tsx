@@ -1,5 +1,5 @@
 "use client";
-
+ 
 // Welcome homepage (NEW_HOME). Same layout as the home page, but the input card is replaced by a "Try it" button.
 // The sample analysis is fixed text: no request, no model call, nothing saved.
 import { useCallback, useState, type CSSProperties } from "react";
@@ -7,15 +7,15 @@ import Link from "@/app/components/LocalizedLink";
 import { useTheme } from "../providers";
 import GuidedTour from "../components/GuidedTour";
 import { welcomeStrings } from "./strings";
-
+ 
 const DEMO_SCORE = 45; // Moderate band (30–59)
-
+ 
 const LEGEND_COLORS = [
   { ring: "#86d9a4", bg: "#eafcf1", text: "#4a8f68" },
   { ring: "#f2c96b", bg: "#fdf6e3", text: "#a17f2d" },
   { ring: "#f19a9a", bg: "#fdecec", text: "#c06a6a" },
 ];
-
+ 
 function FeatureIcon({ i, color }: { i: number; color: string }) {
   const common = {
     width: 22,
@@ -65,12 +65,12 @@ function FeatureIcon({ i, color }: { i: number; color: string }) {
     </svg>
   );
 }
-
+ 
 const css = `
 .wl-root { background: var(--wl-bg); color: var(--wl-heading); line-height: 1.6; }
 .wl-root[dir="rtl"] { line-height: 1.8; }
 .wl-root a:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--wl-accent-soft); border-radius: 8px; }
-
+ 
 /* Hero: one centered column */
 .wl-hero { position: relative; overflow: hidden; width: 100%; }
 .wl-bg { position: absolute; inset: 0; pointer-events: none; }
@@ -98,13 +98,13 @@ const css = `
   font-family: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer;
 }
 .wl-allowance { max-width: 520px; margin: 22px auto 0; color: var(--wl-body); font-size: 0.92rem; line-height: 1.7; }
-
+ 
 /* Bands */
 .wl-band { width: 100%; padding: 56px 24px; box-sizing: border-box; }
 .wl-band-alt { background: var(--wl-soft); }
 .wl-inner { max-width: 900px; margin-inline: auto; }
 .wl-h2 { margin: 0 0 28px; text-align: center; font-size: 1.4rem; font-weight: 800; color: var(--wl-heading); }
-
+ 
 /* How it works */
 .wl-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
 .wl-step { text-align: center; }
@@ -115,7 +115,7 @@ const css = `
 }
 .wl-step h3 { margin: 0 0 6px; font-size: 1rem; }
 .wl-step p { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--wl-body); }
-
+ 
 /* Features */
 .wl-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; text-align: center; }
 .wl-feature-icon {
@@ -124,7 +124,7 @@ const css = `
 }
 .wl-feature h3 { margin: 0 0 6px; font-size: 0.95rem; }
 .wl-feature p { margin: 0; font-size: 0.8rem; color: var(--wl-body); }
-
+ 
 /* Sample analysis, placed under the features */
 .wl-report { max-width: 720px; margin: 48px auto 0; }
 .wl-card { background: var(--wl-card); border: 1px solid var(--wl-border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); text-align: start; }
@@ -157,7 +157,7 @@ const css = `
   border: 6px solid transparent; border-top-color: var(--wl-medium);
 }
 .wl-scale-ends { display: flex; justify-content: space-between; margin-top: 12px; font-size: 0.78rem; color: var(--wl-body); }
-
+ 
 .wl-summary-box {
   margin: 20px 0 28px; padding: 20px 22px; border-radius: 16px;
   border: 1px solid var(--wl-medium); background: color-mix(in srgb, var(--wl-medium) 10%, transparent);
@@ -169,9 +169,9 @@ const css = `
   background: var(--wl-medium); color: #1f2937; font-size: 0.8rem; font-weight: 800;
 }
 .wl-summary { margin: 0; color: var(--wl-heading); font-size: 1.02rem; line-height: 1.8; }
-
+ 
 .wl-sub-label { margin: 0 0 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--wl-body); }
-
+ 
 .wl-findings-title { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; color: var(--wl-heading); }
 .wl-findings-intro { margin: 0 0 14px; font-size: 0.85rem; color: var(--wl-body); }
 .wl-findings { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
@@ -197,7 +197,7 @@ const css = `
 .wl-action { background: var(--wl-soft); border-radius: 10px; padding: 10px 12px; }
 .wl-action .wl-body-text { margin: 0; color: var(--wl-heading); }
 .wl-report-note { margin: 14px 0 0; font-size: 0.78rem; color: var(--wl-body); text-align: center; }
-
+ 
 /* Risk levels */
 .wl-legend { max-width: 700px; margin-inline: auto; text-align: center; }
 .wl-legend-text { margin: 0 0 28px; font-size: 0.95rem; line-height: 1.7; color: var(--wl-body); }
@@ -207,7 +207,7 @@ const css = `
   border-radius: 999px; border: 1.5px solid; font-weight: 600; font-size: 0.9rem;
 }
 .wl-level-dot { width: 10px; height: 10px; border-radius: 50%; }
-
+ 
 /* Disclaimer */
 .wl-disc {
   width: 100%; padding: 28px 24px; box-sizing: border-box;
@@ -218,11 +218,11 @@ const css = `
 .wl-disc-head h3 { margin: 0; font-size: 0.95rem; font-weight: 800; color: var(--wl-heading); }
 .wl-disc-text { max-width: 760px; margin: 0 auto 8px; font-size: 0.78rem; line-height: 1.7; color: var(--wl-body); }
 .wl-inline-link { color: var(--wl-accent-text); font-weight: 700; font-size: 0.78rem; text-decoration: underline; }
-
+ 
 /* Closing line */
 .wl-closing { padding: 56px 24px; text-align: center; }
 .wl-closing h2 { margin: 0 auto; max-width: 560px; font-size: 1.5rem; font-weight: 800; line-height: 1.4; }
-
+ 
 /* Link cards */
 .wl-links-wrap { max-width: 760px; margin-inline: auto; padding: 0 24px 72px; }
 .wl-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -235,7 +235,7 @@ const css = `
 .wl-link:hover { border-color: var(--wl-accent); }
 .wl-link-title { font-weight: 700; }
 .wl-link-cta { color: var(--wl-accent-text); font-weight: 700; white-space: nowrap; }
-
+ 
 /* Responsive */
 @media (max-width: 760px) {
   .wl-hero-inner { padding: 48px 20px 36px; }
@@ -245,13 +245,48 @@ const css = `
   .wl-finding-grid { grid-template-columns: 1fr; }
   .wl-links { grid-template-columns: 1fr; }
 }
-
+ 
 @media (prefers-reduced-motion: reduce) {
   .wl-cta, .wl-link { transition: none; }
   .wl-cta:hover { transform: none; }
 }
+ 
+/* Features beside the sample card: two points each side, numbered to match the card */
+.wl-annotated { display: grid; grid-template-columns: 1fr minmax(0, 420px) 1fr; gap: 28px; align-items: center; max-width: 1040px; margin: 0 auto; }
+.wl-annotated .wl-report { min-width: 0; }
+.wl-annotated .wl-card { zoom: 0.86; }
+.wl-annot-col { display: flex; flex-direction: column; gap: 30px; }
+.wl-annot { display: flex; gap: 12px; align-items: flex-start; text-align: start; }
+.wl-annot h3 { margin: 0 0 4px; font-size: 0.98rem; }
+.wl-annot p { margin: 0; font-size: 0.88rem; line-height: 1.6; opacity: 0.85; }
+.wl-annot-num, .wl-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--wl-accent-text); color: var(--wl-on-accent); font-size: 0.8rem; font-weight: 700; flex: 0 0 auto; }
+.wl-anchor { position: relative; }
+.wl-badge { position: absolute; top: -10px; inset-inline-start: -10px; box-shadow: 0 0 0 3px var(--wl-card-bg, #ffffff); }
+@media (max-width: 860px) {
+  .wl-annotated { grid-template-columns: 1fr; gap: 24px; }
+  .wl-annotated .wl-card { zoom: 1; }
+  .wl-annot-col-start { order: 2; }
+  .wl-annot-col-end { order: 3; }
+  .wl-annotated .wl-report { order: 1; }
+  .wl-annot-col { gap: 16px; }
+}
 `;
-
+ 
+// Which feature sits next to which part of the sample card, top to bottom: risk scale, summary, quote, action.
+const ANNOTATION_ORDER = [2, 3, 1, 0] as const;
+ 
+function AnnotationItem({ n, title, text }: { n: string; title: string; text: string }) {
+  return (
+    <div className="wl-annot">
+      <span className="wl-annot-num" aria-hidden="true">{n}</span>
+      <div>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </div>
+    </div>
+  );
+}
+ 
 export default function WelcomeClient({
   showAllowance,
 }: {
@@ -263,7 +298,7 @@ export default function WelcomeClient({
   const isAr = L === "ar";
   const t = welcomeStrings[L];
   const firstFinding = t.demoFindings[0];
-
+ 
   const [tourOpen, setTourOpen] = useState(false);
   // Stable reference so GuidedTour's effects don't restart the tour on re-renders.
   // When the tour ends (Finish or Skip), send the visitor back to the Try it button.
@@ -275,14 +310,14 @@ export default function WelcomeClient({
       link?.focus();
     }, 150);
   }, []);
-
+ 
   function startTour() {
     window.scrollTo({ top: 0 });
     setTimeout(() => setTourOpen(true), 50);
   }
-
+ 
   const scoreText = isAr ? DEMO_SCORE.toLocaleString("ar-SA") : String(DEMO_SCORE);
-
+ 
   // Theme values reach the stylesheet as custom properties.
   const vars = {
     "--wl-bg": isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "#ffffff",
@@ -301,11 +336,16 @@ export default function WelcomeClient({
     "--wl-on-accent": c.onAccent,
     "--wl-medium": c.medium,
   } as CSSProperties;
-
+ 
+  const fmt = (n: number) => (isAr ? n.toLocaleString("ar-SA") : String(n));
+  const badge = (n: number) => (
+    <span className="wl-badge" aria-hidden="true">{fmt(n)}</span>
+  );
+ 
   return (
     <div className="wl-root" style={vars} dir={isAr ? "rtl" : "ltr"} lang={L}>
       <style dangerouslySetInnerHTML={{ __html: css }} />
-
+ 
       {/* Hero: message and actions only */}
       <section className="wl-hero" aria-labelledby="welcome-title">
         <div className="wl-bg" aria-hidden="true">
@@ -315,7 +355,7 @@ export default function WelcomeClient({
             {t.title}
           </h1>
           <p className="wl-intro">{t.intro}</p>
-
+ 
           <div className="wl-actions" data-tour="cta">
             <Link href="/analyze" className="wl-cta">
               {t.tryIt}
@@ -339,11 +379,11 @@ export default function WelcomeClient({
               {t.tourLink}
             </button>
           </div>
-
+ 
           {showAllowance && <p className="wl-allowance">{t.allowance}</p>}
         </div>
       </section>
-
+ 
       {/* How it works */}
       <section className="wl-band wl-band-alt" data-tour="how">
         <div className="wl-inner">
@@ -363,30 +403,27 @@ export default function WelcomeClient({
           </p>
         </div>
       </section>
-
+ 
       {/* What you get: the four features, then the sample analysis */}
       <section className="wl-band" data-tour="features">
         <div className="wl-inner">
           <h2 className="wl-h2">{t.featuresTitle}</h2>
-          <div className="wl-features">
-            {t.features.map((f, i) => (
-              <div key={f.title} className="wl-feature">
-                <div className="wl-feature-icon">
-                  <FeatureIcon i={i} color={c.accentText} />
-                </div>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </div>
+        </div>
+ 
+        <div className="wl-annotated">
+          <div className="wl-annot-col wl-annot-col-start">
+            {ANNOTATION_ORDER.slice(0, 2).map((fi, k) => (
+              <AnnotationItem key={fi} n={fmt(k + 1)} title={t.features[fi].title} text={t.features[fi].text} />
             ))}
           </div>
-        </div>
-
-        {/* Sample analysis: fixed content, not a real result */}
-        <div className="wl-report" data-tour="sample">
+ 
+          {/* Sample analysis: fixed content, not a real result */}
+          <div className="wl-report" data-tour="sample">
           <article className="wl-card" aria-label={t.miniTitle}>
             <span className="wl-chip">{t.demoLabel}</span>
-
-            <div className="wl-scale" role="img" aria-label={t.demoLevel}>
+ 
+            <div className="wl-scale wl-anchor" role="img" aria-label={t.demoLevel}>
+              {badge(1)}
               <div className="wl-track">
                 <div className="wl-marker" style={{ insetInlineStart: `${DEMO_SCORE}%` }}>
                   <div className="wl-callout" aria-hidden="true">
@@ -400,18 +437,19 @@ export default function WelcomeClient({
                 <span>{t.scaleHigh}</span>
               </div>
             </div>
-
-            <div className="wl-summary-box">
+ 
+            <div className="wl-summary-box wl-anchor">
+              {badge(2)}
               <div className="wl-summary-head">
                 <span className="wl-summary-badge" aria-hidden="true">!</span>
                 <p className="wl-sub-label">{t.demoSummaryLabel}</p>
               </div>
               <p className="wl-summary">{t.demoSummary}</p>
             </div>
-
+ 
             <h3 className="wl-findings-title">{t.demoFindingsTitle}</h3>
             <p className="wl-findings-intro">{t.demoFindingsIntro}</p>
-
+ 
             <ul className="wl-findings">
               <li className="wl-finding">
                 <div className="wl-finding-head">
@@ -419,22 +457,24 @@ export default function WelcomeClient({
                   <span className="wl-finding-clause">{firstFinding.clause}</span>
                   <span className="wl-risk-pill">{t.levelMedium}</span>
                 </div>
-
+ 
                 <div className="wl-finding-grid">
-                  <div>
+                  <div className="wl-anchor">
+                    {badge(3)}
                     <p className="wl-sub-label">{t.demoOriginal}</p>
                     <blockquote className="wl-quote">
                       <p>“{firstFinding.quote}”</p>
                     </blockquote>
                     <p className="wl-quote-note">{t.demoExampleTag}</p>
                   </div>
-
+ 
                   <div>
                     <p className="wl-sub-label">{t.demoMeaning}</p>
                     <p className="wl-body-text">{firstFinding.meaning}</p>
                     <p className="wl-sub-label">{t.demoWhy}</p>
                     <p className="wl-body-text">{firstFinding.why}</p>
-                    <div className="wl-action">
+                    <div className="wl-action wl-anchor">
+                      {badge(4)}
                       <p className="wl-sub-label">{t.demoAction}</p>
                       <p className="wl-body-text">{firstFinding.action}</p>
                     </div>
@@ -442,12 +482,19 @@ export default function WelcomeClient({
                 </div>
               </li>
             </ul>
-
+ 
             <p className="wl-report-note">{t.demoNote}</p>
           </article>
         </div>
+ 
+          <div className="wl-annot-col wl-annot-col-end">
+            {ANNOTATION_ORDER.slice(2).map((fi, k) => (
+              <AnnotationItem key={fi} n={fmt(k + 3)} title={t.features[fi].title} text={t.features[fi].text} />
+            ))}
+          </div>
+        </div>
       </section>
-
+ 
       {/* Risk levels */}
       <section className="wl-band wl-band-alt" data-tour="legend">
         <div className="wl-legend">
@@ -471,7 +518,7 @@ export default function WelcomeClient({
           </div>
         </div>
       </section>
-
+ 
       {/* Disclaimer */}
       <section className="wl-disc" data-tour="disclaimer">
         <div className="wl-disc-inner">
@@ -485,7 +532,7 @@ export default function WelcomeClient({
           </Link>
         </div>
       </section>
-
+ 
       {/* Closing line */}
       <section className="wl-band wl-closing">
         <h2>{t.ctaTitle}</h2>
@@ -495,7 +542,7 @@ export default function WelcomeClient({
           </Link>
         </div>
       </section>
-
+ 
       <GuidedTour open={tourOpen} onClose={closeTour} />
     </div>
   );

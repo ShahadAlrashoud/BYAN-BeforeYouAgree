@@ -1333,6 +1333,18 @@ export function ResultsContent() {
 
     const sectionTitle = { margin: "0 0 6px", color: p.heading, fontSize: "1.05rem", fontWeight: 800 };
 
+    const outlineButton = {
+        display: "inline-block",
+        padding: "12px 22px",
+        borderRadius: 12,
+        border: `2px solid ${p.accentText}`,
+        background: "transparent",
+        color: p.accentText,
+        fontWeight: 700,
+        fontSize: "0.92rem",
+        textDecoration: "none",
+        cursor: "pointer",
+    };
     const accentButton = {
         display: "inline-block",
         border: "none",
@@ -1998,9 +2010,16 @@ export function ResultsContent() {
                                 {isArabic ? "تحليل رابط آخر" : "Analyze another URL"}
                             </Link>
                         )}
-                        <Link href="/custom-model" style={{ color: p.accentText, textDecoration: "underline", fontWeight: 700, fontSize: "0.9rem" }}>
-                            {isArabic ? "كيف يتم التحليل ←" : "How the analysis works →"}
-                        </Link>
+                        {result && (
+                            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12 }}>
+                                <button type="button" onClick={handleSavePdf} style={outlineButton}>
+                                    {t("Save as PDF", "حفظ كملف PDF")}
+                                </button>
+                                <Link href="/custom-model" style={outlineButton}>
+                                    {isArabic ? "كيف يتم التحليل ←" : "How the analysis works →"}
+                                </Link>
+                            </div>
+                        )}
                         <Link href="/" style={{ color: p.accentText, textDecoration: "none", fontWeight: 700, fontSize: "0.9rem" }}>
                             {isArabic ? "→ العودة إلى الصفحة الرئيسية" : "← Back to Homepage"}
                         </Link>
