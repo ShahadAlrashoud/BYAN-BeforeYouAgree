@@ -107,15 +107,13 @@ const translations = {
     secureNote: "Automated analysis. Not legal advice.",
     printResults: "Print out results",
     popupBlocked: "Allow pop-ups for this site to save the PDF.",
-    helpTitle: "How to read this page",
-    helpFooter: "Results are automated and may contain mistakes. Use “Report an incorrect result” in the footer if something looks wrong.",
-    replayTour: "Replay tour",
-    close: "Close",
     skipTour: "Skip tour",
     next: "Next",
     done: "Done",
     quickTour: "Quick tour",
     tourStep: (n: number, total: number) => `Step ${n} of ${total}`,
+    tourFormTitle: "Enter two websites",
+    tourFormText: "Type the addresses of two websites and press Compare. Until then, the example below shows what a comparison looks like.",
     tourScoreTitle: "Comparison overview",
     tourScoreText: "Side-by-side scores, the verdict and the category breakdown. Scores are automated estimates, not legal advice.",
     tourSummaryTitle: "Plain-language summary",
@@ -199,15 +197,13 @@ const translations = {
     secureNote: "تحليل آلي. ليس استشارة قانونية.",
     printResults: "طباعة النتائج",
     popupBlocked: "اسمح بالنوافذ المنبثقة لهذا الموقع لحفظ الملف.",
-    helpTitle: "كيف تقرأ هذه الصفحة",
-    helpFooter: "النتائج آلية وقد تحتوي على أخطاء. استخدم «الإبلاغ عن نتيجة غير صحيحة» في التذييل إذا بدا شيء غير صحيح.",
-    replayTour: "إعادة الجولة",
-    close: "إغلاق",
     skipTour: "تخطي الجولة",
     next: "التالي",
     done: "تم",
     quickTour: "جولة سريعة",
     tourStep: (n: number, total: number) => `الخطوة ${n} من ${total}`,
+    tourFormTitle: "أدخل موقعين",
+    tourFormText: "اكتب عنواني موقعين واضغط «قارن». إلى ذلك الحين، يوضح المثال أدناه شكل المقارنة.",
     tourScoreTitle: "نظرة عامة على المقارنة",
     tourScoreText: "درجات جنبًا إلى جنب، والحكم، وتفصيل المخاطر حسب الفئة. الدرجات تقديرات آلية وليست استشارة قانونية.",
     tourSummaryTitle: "ملخص مبسّط",
@@ -648,8 +644,7 @@ export default function ComparePage() {
   const [rerunning, setRerunning] = useState<0 | 1 | null>(null);
   const [rerunError, setRerunError] = useState<{ index: 0 | 1; message: string } | null>(null);
 
-  // Help panel and tour (same behaviour as the results page)
-  const [helpOpen, setHelpOpen] = useState(false);
+  // Guided tour for this page (started from the "?" menu, or after the first comparison)
   const [tourStep, setTourStep] = useState(-1); // -1 = not running
 
   const reportRef = useRef<HTMLElement>(null);
@@ -661,20 +656,19 @@ export default function ComparePage() {
   const t = translations[displayLang];
   const p = usePalette();
 
-  // The "?" button (HelpButton) toggles this page's help panel, as on the results page
+  // "Take the tour" in the "?" menu starts this page's tour
   useEffect(() => {
-    function onToggle() {
-      setHelpOpen((v) => !v);
+    function onStart() {
+      setTourStep(0);
     }
-    window.addEventListener("byan:toggle-results-help", onToggle);
-    return () => window.removeEventListener("byan:toggle-results-help", onToggle);
+    window.addEventListener("byan:start-compare-tour", onStart);
+    return () => window.removeEventListener("byan:start-compare-tour", onStart);
   }, []);
 
   // Esc closes the help panel and the tour
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key !== "Escape") return;
-      setHelpOpen(false);
       if (tourStep >= 0) endTour();
     }
     window.addEventListener("keydown", onKey);
@@ -684,7 +678,7 @@ export default function ComparePage() {
   // Scroll the section the tour is pointing at into view
   useEffect(() => {
     if (tourStep < 0) return;
-    const ids = ["tour-score", "tour-summary", "tour-findings"];
+    const ids = ["tour-form", "tour-score", "tour-summary", "tour-findings"];
     const el = document.getElementById(ids[tourStep]);
     if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [tourStep]);
@@ -711,11 +705,6 @@ export default function ComparePage() {
     } catch {
       /* storage unavailable: skip the tour */
     }
-  }
-
-  function replayTour() {
-    setHelpOpen(false);
-    setTourStep(0);
   }
 
   // Page colors. Light values come from the shared tokens in globals.css
@@ -911,6 +900,7 @@ export default function ComparePage() {
     : [sampleToResult(t.sampleSites[0]), sampleToResult(t.sampleSites[1])];
 
   const tourSteps = [
+    { id: "tour-form", title: t.tourFormTitle, text: t.tourFormText },
     { id: "tour-score", title: t.tourScoreTitle, text: t.tourScoreText },
     { id: "tour-summary", title: t.tourSummaryTitle, text: t.tourSummaryText },
     { id: "tour-findings", title: t.findingsTitle, text: t.tourFindingsText },
@@ -967,7 +957,7 @@ export default function ComparePage() {
           </p>
         </section>
 
-        <form onSubmit={handleCompare} style={{ ...card, marginBottom: 30 }}>
+        <form id="tour-form" onSubmit={handleCompare} style={{ ...card, marginBottom: 30 }}>
           <div
             style={{
               display: "grid",
@@ -1162,48 +1152,6 @@ export default function ComparePage() {
               </div>
             )}
 
-            {helpOpen && (
-              <div
-                id="byan-help-panel"
-                role="region"
-                aria-label={t.helpTitle}
-                data-print-hide
-                style={{
-                  margin: "16px auto 0",
-                  maxWidth: 520,
-                  padding: "16px 18px",
-                  background: p.card,
-                  border: `1px solid ${p.border}`,
-                  borderRadius: 14,
-                  textAlign: isAr ? "right" : "left",
-                  boxShadow: p.shadow,
-                }}
-              >
-                <h2 style={{ margin: "0 0 8px", color: p.heading, fontSize: "1.05rem", fontWeight: 700 }}>
-                  {t.helpTitle}
-                </h2>
-                <ul style={{ margin: "0 0 12px", paddingInlineStart: 18, color: p.text, fontSize: "0.88rem", lineHeight: 1.7 }}>
-                  {tourSteps.map((s) => (
-                    <li key={s.id}>
-                      <strong>{s.title}:</strong> {s.text}
-                    </li>
-                  ))}
-                  <li>{t.helpFooter}</li>
-                </ul>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  <button type="button" onClick={replayTour} style={pillButtonStyle(p)}>
-                    {t.replayTour}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setHelpOpen(false)}
-                    style={{ ...pillButtonStyle(p), background: "transparent", border: `1px solid ${p.border}` }}
-                  >
-                    {t.close}
-                  </button>
-                </div>
-              </div>
-            )}
           </>
         )}
 
@@ -1222,7 +1170,7 @@ export default function ComparePage() {
       </div>
 
       {/* One-time tour card (same as the results page) */}
-      {tourStep >= 0 && hasRealResults && (
+      {tourStep >= 0 && (
         <div
           role="dialog"
           aria-modal="false"

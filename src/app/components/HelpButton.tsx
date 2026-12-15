@@ -46,7 +46,7 @@ export default function HelpButton() {
     const [tutorialOpen, setTutorialOpen] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
     const wrapRef = useRef<HTMLDivElement>(null);
-    const onResults = pathname === "/results" || pathname?.startsWith("/results/") || pathname === "/compare" || pathname?.startsWith("/compare/");
+    const onResults = pathname === "/results" || pathname?.startsWith("/results/");
 
     /* Auto-open the tutorial once for first-time visitors */
     useEffect(() => {
@@ -89,9 +89,16 @@ export default function HelpButton() {
         }
     };
 
+    // On the compare page the tour is the compare page's own tour (CompareClient listens for this event)
+    const onCompare = pathname === "/compare" || pathname?.startsWith("/compare/");
+
     const openTour = () => {
         setMenuOpen(false);
-        setTutorialOpen(true);
+        if (onCompare) {
+            window.dispatchEvent(new CustomEvent("byan:start-compare-tour"));
+        } else {
+            setTutorialOpen(true);
+        }
     };
 
     const hintColor = isDark ? "#94a3b8" : "#64748b";
