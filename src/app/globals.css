@@ -327,3 +327,34 @@ html.dark .byan-help-fab {
     display: none;
   }
 }
+
+/* Buttons turn the site teal (#00a3a3, the dark-mode accent) while pressed.
+   !important is needed because most buttons set their colours inline. Disabled buttons are left alone. */
+button:not(:disabled):active {
+  background: #00a3a3 !important;
+  border-color: #00a3a3 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Waiting screen: the three dots of "..." rise in turn while the analysis runs. */
+@keyframes byan-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+.byan-loading-dot {
+  display: inline-block;
+  animation: byan-dot 1.2s infinite ease-in-out;
+}
+.byan-loading-dot:nth-child(2) { animation-delay: 0.15s; }
+.byan-loading-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .byan-loading-dot { animation: none; opacity: 0.6; }
+}
+
+@keyframes byan-step-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}

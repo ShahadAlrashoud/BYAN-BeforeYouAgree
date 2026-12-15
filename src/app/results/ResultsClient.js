@@ -1369,16 +1369,6 @@ export function ResultsContent() {
     // The browser's own "Save as PDF" writes the file. The document title becomes the default file name.
     // Arabic, RTL and page breaks are handled by the browser, so no extra PDF library is needed.
     const reportRef = useRef(null);
-    const pdfButtonStyle = {
-        padding: "8px 16px",
-        borderRadius: 10,
-        ...borders(p.border),
-        background: "transparent",
-        color: p.accentText,
-        fontWeight: 700,
-        fontSize: "0.82rem",
-        cursor: "pointer"
-    };
     const handleSavePdf = () => {
         if (!reportRef.current || !result) return;
         const host = getHostname(result.resolvedUrl || result.url).replace(/[^a-z0-9.-]/gi, "_") || "policy";
@@ -1795,11 +1785,6 @@ export function ResultsContent() {
                                         </div>
 
                                         <div data-print-hide>
-                                            <div style={{ display: "flex", justifyContent: "center", marginTop: 10 }}>
-                                                <button type="button" onClick={handleSavePdf} style={pdfButtonStyle}>
-                                                    {t("Save as PDF", "حفظ كملف PDF")}
-                                                </button>
-                                            </div>
                                             {liveStatus && (
                                                 <p aria-hidden="true" style={{ margin: "10px 0 0", color: p.accentText, fontSize: "0.82rem", fontWeight: 600 }}>
                                                     {liveStatus}
@@ -1998,8 +1983,18 @@ export function ResultsContent() {
                         )}
                         {result && (
                             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12 }}>
-                                <button type="button" onClick={handleSavePdf} style={outlineButton}>
-                                    {t("Save as PDF", "حفظ كملف PDF")}
+                                <button
+                                    type="button"
+                                    onClick={handleSavePdf}
+                                    style={{ ...outlineButton, display: "inline-flex", alignItems: "center", gap: 8 }}
+                                >
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                        <polyline points="14 2 14 8 20 8" />
+                                        <line x1="8" y1="13" x2="16" y2="13" />
+                                        <line x1="8" y1="17" x2="16" y2="17" />
+                                    </svg>
+                                    {t("Print out results", "طباعة النتائج")}
                                 </button>
                                 <Link href="/custom-model" style={outlineButton}>
                                     {isArabic ? "كيف يتم التحليل ←" : "How the analysis works →"}

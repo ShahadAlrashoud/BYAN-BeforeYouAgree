@@ -78,6 +78,8 @@ export function aiLimits() {
         analysisPerHour: intEnv("ANALYSIS_RATE_PER_HOUR", 30),
         // A retry-after longer than this is not waited for (a serverless request cannot wait that long)
         maxRetryWaitSeconds: intEnv("AI_MAX_RETRY_WAIT_SECONDS", 20),
+        // Per-IP limit on finding votes (/api/feedback). Was read by the route but never defined, so it never ran.
+        feedbackPerMinute: intEnv("FEEDBACK_RATE_PER_MINUTE", 20),
     };
 }
 

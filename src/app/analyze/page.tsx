@@ -16,6 +16,14 @@ const content = {
         failedAccent: "failed",
         wait: "We're reading the policy and checking every finding against the original text. This usually takes a few seconds.",
         analyzing: "Analyzing...",
+        longWait: "Still working. This one is a long policy, so it may take a little longer.",
+        readingSite: "Reading",
+        stepsLabel: [
+            "Reading the fine print",
+            "Checking what happens to your data",
+            "Finding the clauses that matter",
+            "Checking the final details",
+        ],
         loading: "Loading...",
         chips: ["Verified quotes only", "0–100 risk score", "Plain language"],
         tryAnother: "Analyze another URL",
@@ -34,6 +42,14 @@ const content = {
         failedAccent: "التحليل",
         wait: "نقرأ السياسة ونتحقق من كل نتيجة مقابل النص الأصلي. يستغرق ذلك عادةً بضع ثوانٍ.",
         analyzing: "جارٍ التحليل...",
+        longWait: "ما زلنا نعمل. هذه السياسة طويلة، لذا قد يستغرق الأمر وقتًا أطول قليلاً.",
+        readingSite: "نقرأ",
+        stepsLabel: [
+            "نقرأ الشروط بعناية",
+            "نتحقق مما يحدث لبياناتك",
+            "نبحث عن البنود المهمة",
+            "نراجع التفاصيل الأخيرة",
+        ],
         loading: "جارٍ التحميل...",
         chips: ["اقتباسات موثّقة فقط", "درجة من 0 إلى 100", "لغة بسيطة"],
         tryAnother: "تحليل رابط آخر",
@@ -46,6 +62,70 @@ const content = {
             "التحليل الكامل يحتاج رمز وصول. اختر التحليل الكامل من صفحة الإدخال وأدخل الرمز.",
     },
 };
+
+// Icons for the waiting screen steps (drawn in currentColor, so they follow the theme)
+const STEP_ICON_PROPS = {
+    width: 26,
+    height: 26,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+};
+const STEP_ICONS = [
+    // reading the fine print: document
+    <svg key="doc" {...STEP_ICON_PROPS}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="8" y1="13" x2="16" y2="13" /><line x1="8" y1="17" x2="16" y2="17" /></svg>,
+    // checking data: shield
+    <svg key="shield" {...STEP_ICON_PROPS}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></svg>,
+    // finding clauses: search
+    <svg key="search" {...STEP_ICON_PROPS}><circle cx="11" cy="11" r="7" /><line x1="16.5" y1="16.5" x2="21" y2="21" /></svg>,
+    // final details: check
+    <svg key="check" {...STEP_ICON_PROPS}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>,
+];
+
+// Cycles through the steps every few seconds, with an icon on top, the step text and three moving dots.
+function LoadingSteps({ labels, color, soft }: { labels: string[]; color: string; soft: string }) {
+    const [index, setIndex] = useState(0);
+    useEffect(() => {
+        const timer = setInterval(() => setIndex((n) => (n + 1) % labels.length), 2800);
+        return () => clearInterval(timer);
+    }, [labels.length]);
+
+    return (
+        <div
+            aria-hidden="true"
+            style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, minHeight: 110 }}
+        >
+            <div
+                key={index}
+                style={{
+                    width: 56,
+                    height: 56,
+                    borderRadius: "50%",
+                    background: soft,
+                    color,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    animation: "byan-step-in 0.4s ease-out",
+                }}
+            >
+                {STEP_ICONS[index % STEP_ICONS.length]}
+            </div>
+            <p style={{ margin: 0, fontWeight: 600, fontSize: "0.95rem", textAlign: "center", color }}>
+                {labels[index]}
+                <span dir="ltr" style={{ display: "inline-block", minWidth: "1.4em", textAlign: "left" }}>
+                    <span className="byan-loading-dot">.</span>
+                    <span className="byan-loading-dot">.</span>
+                    <span className="byan-loading-dot">.</span>
+                </span>
+            </p>
+        </div>
+    );
+}
 
 // Marker stored in `error` when the analysis itself failed (no risk result available)
 const ANALYSIS_FAILED = "__ANALYSIS_FAILED__";
@@ -160,6 +240,24 @@ function AnalyzeContent() {
     // Only the custom model is offered; older links with tier=free or tier=full run it too.
     const tier = "custom";
     const [error, setError] = useState("");
+    const [isLongWait, setIsLongWait] = useState(false);
+
+    // After 12 seconds of waiting, say that this is a long policy (only while analyzing, not on error)
+    useEffect(() => {
+        if (error) return;
+        const timer = setTimeout(() => setIsLongWait(true), 12000);
+        return () => clearTimeout(timer);
+    }, [error]);
+
+    // The site's domain name, shown above the card so the user can see which site is being read
+    const siteDomain = (() => {
+        if (!url) return "";
+        try {
+            return new URL(url).hostname.replace(/^www\./, "");
+        } catch {
+            return "";
+        }
+    })();
     const { theme, lang, colors: themeColors } = useTheme();
     const isDark = theme === "dark";
     const isAr = lang === "ar";
@@ -287,6 +385,16 @@ function AnalyzeContent() {
                         </p>
                     )}
 
+                    {!error && siteDomain && (
+                        <p
+                            dir="ltr"
+                            style={{ margin: "0 0 14px", fontSize: "0.95rem", color: colors.body }}
+                        >
+                            {t.readingSite}{" "}
+                            <strong style={{ color: themeColors.accentText }}>{siteDomain}</strong>
+                        </p>
+                    )}
+
                     {/* Card — same style as the homepage input card */}
                     <div
                         style={{
@@ -306,9 +414,21 @@ function AnalyzeContent() {
                                 <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
                                     <Spinner track={themeColors.accentSoft} ring={themeColors.accent} />
                                 </div>
-                                <p style={{ margin: "0 0 18px", fontWeight: 700, color: colors.heading }}>
+                                <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
                                     {t.analyzing}
-                                </p>
+                                </span>
+                                {isLongWait && (
+                                    <p style={{ margin: "0 0 14px", fontSize: "0.88rem", color: colors.body }}>
+                                        {t.longWait}
+                                    </p>
+                                )}
+                                <div style={{ margin: "0 0 18px" }}>
+                                    <LoadingSteps
+                                        labels={t.stepsLabel}
+                                        color={themeColors.accentText}
+                                        soft={themeColors.accentSoft}
+                                    />
+                                </div>
                                 {url && (
                                     <div
                                         dir="ltr"
