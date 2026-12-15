@@ -206,7 +206,19 @@ export default function BYANLogo({
             transition: gridTransition(),
           }}
         >
-          <span style={{ overflow: "hidden", minWidth: 0, direction: "ltr" }}>
+          <span
+            style={{
+              overflow: "hidden",
+              minWidth: 0,
+              direction: "ltr",
+              background: "#ffffff",
+              color: "#1e3a5f",
+              borderRadius: 4,
+              padding: "0 4px",
+              fontWeight: 900,
+              lineHeight: 1.25,
+            }}
+          >
             N
           </span>
         </span>
