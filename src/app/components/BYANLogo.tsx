@@ -106,8 +106,8 @@ export default function BYANLogo({
   const s = SIZES[size];
 
   const textColor = isDark ? "#f1f1f1" : "#1e293b";
-  const badgeBg = isDark ? "#f1f1f1" : "#1e3a5f";
-  const badgeText = isDark ? "#1e293b" : "#ffffff";
+  const starColor = "#007f7f";
+  const badgeText = "#ffffff";
   const phrase = PHRASES[phraseIndex];
 
   const gridTransition = (delay = 0) =>
@@ -165,8 +165,9 @@ export default function BYANLogo({
           minWidth: s.badge,
           padding: s.pad,
           marginLeft: 2,
+          position: "relative",
           borderRadius: 6,
-          background: badgeBg,
+          background: active ? starColor : "transparent",
           color: badgeText,
           overflow: "hidden",
           whiteSpace: "nowrap",
@@ -177,9 +178,30 @@ export default function BYANLogo({
             : "all 320ms cubic-bezier(0.4, 0, 0.2, 1)",
         }}
       >
+        {/* Four-point star behind the N. On hover it turns and shrinks into the phrase rectangle. */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 100"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            opacity: active ? 0 : 1,
+            transform: active ? "rotate(90deg) scale(0.4)" : "rotate(0deg) scale(1)",
+            transition: reducedMotion ? "none" : "opacity 320ms, transform 320ms cubic-bezier(0.4, 0, 0.2, 1)",
+          }}
+        >
+          <path
+            d="M50 0 C56 40 60 44 100 50 C60 56 56 60 50 100 C44 60 40 56 0 50 C40 44 44 40 50 0 Z"
+            fill={starColor}
+          />
+        </svg>
+
         <span
           style={{
             display: "inline-grid",
+            position: "relative",
             gridTemplateColumns: active ? "0fr" : "1fr",
             transition: gridTransition(),
           }}
@@ -192,6 +214,7 @@ export default function BYANLogo({
         <span
           style={{
             display: "inline-grid",
+            position: "relative",
             gridTemplateColumns: active ? "1fr" : "0fr",
             transition: gridTransition(60),
           }}

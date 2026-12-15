@@ -1407,7 +1407,7 @@ export function ResultsContent() {
             <div><div style="font-weight:800;font-size:18px;color:#1e293b;">BYAN</div>
             <div style="font-size:12px;color:#64748b;">${siteHost}</div></div>
         </div>`;
-        const stamp = `<img class="byan-stamp" src="${window.location.origin}/BYAN-stamp.png" alt="" aria-hidden="true">`;
+        const stamp = `<img class="byan-stamp" src="${window.location.origin}/BYAN-stamp.jpg" alt="" aria-hidden="true">`;
         win.document.open();
         win.document.write(`<!doctype html><html lang="${isArabic ? "ar" : "en"}" dir="${dir}"><head><meta charset="utf-8"><base href="${window.location.origin}/"><title>${fileTitle}</title>${styles}<style>
             @page { margin: 14mm; }
