@@ -33,10 +33,10 @@ h1, h2, h3 {
  */
 :root {
   /* Brand */
-  --accent: #0a2036;            /* navy, matches the logo */
-  --accent-hover: #061628;
-  --accent-text: #0a2036;
-  --accent-soft: rgba(10, 32, 54, 0.08);
+  --accent: #1e3a5f;            /* navy, matches the logo */
+  --accent-hover: #162d4a;
+  --accent-text: #1e3a5f;
+  --accent-soft: rgba(30, 58, 95, 0.08);
   --teal: #007f7f;              /* secondary brand: muted teal */
   --teal-soft: #e6f2f0;
   --on-accent: #ffffff;
@@ -145,7 +145,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-text);
+  color: var(--teal);
 }
 html[dir="rtl"] .byan-eyebrow {
   letter-spacing: 0;
@@ -301,7 +301,7 @@ html.dark .byan-help-fab {
 
 /* Keyboard focus: one visible ring for every control on every page */
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--teal);
   outline-offset: 2px;
 }
 

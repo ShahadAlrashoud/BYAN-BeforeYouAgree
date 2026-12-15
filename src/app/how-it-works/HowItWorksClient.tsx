@@ -216,7 +216,7 @@ export default function HowItWorksPage() {
  
     const colors = {
         // Light values come from the shared tokens in globals.css
-        bg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "var(--bg)",
+        bg: "transparent",
         altBg: isDark ? "#0f172a" : "var(--surface-tint)",
         heading: isDark ? "#f1f1f1" : "#1e293b",
         body: isDark ? "#94a3b8" : "#64748b",

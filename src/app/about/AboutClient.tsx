@@ -319,7 +319,7 @@ export default function AboutPage() {
   return (
     <main
       dir={isAr ? "rtl" : "ltr"}
-      style={{ minHeight: "100vh", background: isDark ? "#0a0e1a" : "#ffffff", overflowX: "hidden" }}
+      style={{ minHeight: "100vh", background: "transparent", overflowX: "hidden" }}
     >
       <div style={{ maxWidth: 920, margin: "0 auto", padding: "72px 24px 112px" }}>
         {/* Hero: headline, introduction, attributes, primary and secondary actions */}

@@ -104,7 +104,7 @@ export default function ContactPage() {
 
     const colors = {
         // Light values come from the shared tokens in globals.css
-        bg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "var(--bg)",
+        bg: "transparent",
         panel: isDark ? "rgba(17, 24, 39, 0.7)" : "var(--surface)",
         panelBorder: isDark ? "#1f2937" : "var(--border)",
         heading: isDark ? "#f1f1f1" : "#1e293b",

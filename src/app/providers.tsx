@@ -3,19 +3,20 @@
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { hasArPrefix, isLocalizable, toArabicPath, toEnglishPath } from "@/lib/lang";
+import TermsBackground from "./components/TermsBackground";
 
 type Theme = "light" | "dark";
 type Lang = "en" | "ar";
 
 export const ACCENT_DARK = "#00a3a3";  // dark mode (unchanged)
-export const ACCENT_LIGHT = "#0a2036"; // light mode (navy, matches the logo)
+export const ACCENT_LIGHT = "#1e3a5f"; // light mode (navy, matches the logo)
 
 export function getColors(isDark: boolean) {
   return {
     accent: isDark ? ACCENT_DARK : ACCENT_LIGHT,
-    accentHover: isDark ? "#14b8b8" : "#061628",
-    accentSoft: isDark ? "rgba(0, 163, 163,0.18)" : "rgba(10, 32, 54,0.08)",
-    accentText: isDark ? "#5fd0d0" : "#0a2036",
+    accentHover: isDark ? "#14b8b8" : "#162d4a",
+    accentSoft: isDark ? "rgba(0, 163, 163,0.18)" : "rgba(30, 58, 95,0.08)",
+    accentText: isDark ? "#5fd0d0" : "#1e3a5f",
     onAccent: "#ffffff", // text on top of accent buttons
 
     background: isDark ? "#0a1429" : "#f8fafc",
@@ -143,7 +144,10 @@ export default function Providers({ children, initialLang = "en" }: { children: 
         colors: getColors(theme === "dark"),
       }}
     >
-      {children}
+      <div style={{ position: "relative", overflow: "clip" }}>
+        <TermsBackground />
+        <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
+      </div>
     </ThemeContext.Provider>
   );
 }

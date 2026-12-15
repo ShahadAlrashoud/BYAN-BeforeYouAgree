@@ -63,7 +63,7 @@ function usePalette() {
     const isDark = theme === "dark";
     return {
         isDark,
-        pageBg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "var(--bg)",
+        pageBg: "transparent",
         altBg: isDark ? "#0f172a" : "var(--surface-tint)",
         // Warm paper tone for quoted policy text, so it reads as the source document
         quoteBg: isDark ? "#111827" : "var(--surface-warm)",

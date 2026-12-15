@@ -4,7 +4,6 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useTheme } from "../providers";
-import TermsBackground from "../components/TermsBackground";
 import AnalyzeInput from "./AnalyzeInput";
 import { useFlags } from "../components/FlagsProvider";
 import { ResultsContent } from "../results/ResultsClient";
@@ -170,7 +169,7 @@ function AnalyzeContent() {
 
     // Same neutral tokens as the homepage
     const colors = {
-        pageBg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "#ffffff",
+        pageBg: "transparent",
         heading: isDark ? "#f1f1f1" : "#1e293b",
         body: isDark ? "#94a3b8" : "#64748b"
     };
@@ -248,7 +247,6 @@ function AnalyzeContent() {
             style={{ background: colors.pageBg, color: colors.heading }}
         >
             <div style={{ position: "relative", overflow: "hidden", width: "100%" }}>
-                <TermsBackground />
 
                 <div
                     style={{

@@ -56,7 +56,7 @@ export async function GET(request, { params }) {
                     color: "#1e293b"
                 }}
             >
-                <div style={{ display: "flex", fontSize: 34, fontWeight: 700, color: "#0a2036" }}>
+                <div style={{ display: "flex", fontSize: 34, fontWeight: 700, color: "#1e3a5f" }}>
                     BYAN · Privacy policy check
                 </div>
 

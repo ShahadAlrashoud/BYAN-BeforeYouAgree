@@ -388,9 +388,7 @@ export default function HomePage() {
     // Page-specific tokens (neutral backgrounds/text only; accents come from themeColors)
     // Light values come from the shared tokens in globals.css (see "Design tokens")
     const colors = {
-        pageBg: isDark
-            ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)"
-            : "var(--bg)",
+        pageBg: "transparent",
 
         altBg: isDark ? "#0f172a" : "var(--surface-tint)",
 
