@@ -7,15 +7,15 @@ import { hasArPrefix, isLocalizable, toArabicPath, toEnglishPath } from "@/lib/l
 type Theme = "light" | "dark";
 type Lang = "en" | "ar";
 
-export const ACCENT_DARK = "#6366f1";  // dark mode (unchanged)
-export const ACCENT_LIGHT = "#1e3a5f"; // light mode (navy, matches the logo)
+export const ACCENT_DARK = "#00a3a3";  // dark mode (unchanged)
+export const ACCENT_LIGHT = "#0a2036"; // light mode (navy, matches the logo)
 
 export function getColors(isDark: boolean) {
   return {
     accent: isDark ? ACCENT_DARK : ACCENT_LIGHT,
-    accentHover: isDark ? "#7c7ff5" : "#162d4a",
-    accentSoft: isDark ? "rgba(99,102,241,0.18)" : "rgba(30,58,95,0.08)",
-    accentText: isDark ? "#a5b4fc" : "#1e3a5f",
+    accentHover: isDark ? "#14b8b8" : "#061628",
+    accentSoft: isDark ? "rgba(0, 163, 163,0.18)" : "rgba(10, 32, 54,0.08)",
+    accentText: isDark ? "#5fd0d0" : "#0a2036",
     onAccent: "#ffffff", // text on top of accent buttons
 
     background: isDark ? "#0a1429" : "#f8fafc",
@@ -23,9 +23,9 @@ export function getColors(isDark: boolean) {
     input: isDark ? "rgba(255,255,255,0.06)" : "#ffffff",
     border: isDark ? "rgba(255,255,255,0.10)" : "#e2e8f0",
 
-    heading: isDark ? "#fbf9f4" : "#1e293b",
-    text: isDark ? "#f5efe2" : "#475569",
-    muted: isDark ? "rgba(245,239,226,0.65)" : "#64748b",
+    heading: isDark ? "#ffffff" : "#1e293b",
+    text: isDark ? "#f1f5f9" : "#475569",
+    muted: isDark ? "rgba(241,245,249,0.65)" : "#64748b",
 
     high: "#dc5252",
     medium: "#a87916",

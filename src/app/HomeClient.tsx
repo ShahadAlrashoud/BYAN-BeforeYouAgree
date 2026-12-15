@@ -394,7 +394,7 @@ export default function HomePage() {
 
         altBg: isDark ? "#0f172a" : "var(--surface-tint)",
 
-        warmBg: isDark ? "#14192a" : "var(--surface-warm)",
+        warmBg: isDark ? "#111827" : "var(--surface-warm)",
 
         heading: isDark ? "#f1f1f1" : "#1e293b",
 

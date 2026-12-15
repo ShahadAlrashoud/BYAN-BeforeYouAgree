@@ -122,8 +122,8 @@ const content = {
         feedback:
             "لكل نتيجة أزرار إعجاب وعدم إعجاب. يراجع شخص الملاحظات قبل أي تغيير في النموذج، فلا يتدرب النموذج على تصويتات غير مراجعة.",
         back: "العودة إلى التحليل",
-        tabV1: "v1 (الحالي)",
-        tabV2: "v2 (المحدّث)",
+        tabV1: "v1",
+        tabV2: "v2 (الحالي)",
     },
 } as const;
  
@@ -248,8 +248,8 @@ const v2Content = {
         feedback:
             "لكل نتيجة أزرار إعجاب وعدم إعجاب. يراجع شخص كل تصويت قبل استخدامه. لا يتدرب النموذج على تصويتات غير مراجعة، وأي نموذج يُعاد تدريبه يجب أن يجتاز الاختبار نفسه قبل استخدامه.",
         back: "العودة إلى التحليل",
-        tabV1: "v1 (الحالي)",
-        tabV2: "v2 (المحدّث)",
+        tabV1: "v1",
+        tabV2: "v2 (الحالي)",
     },
 } as const;
  
@@ -257,7 +257,7 @@ export default function CustomModelPage() {
     const { lang, colors } = useTheme();
     const isAr = lang === "ar";
     const c = content[lang === "ar" ? "ar" : "en"];
-    const [version, setVersion] = useState<"v1" | "v2">("v1");
+    const [version, setVersion] = useState<"v1" | "v2">("v2");
     // The body below reads from d, which is the selected version's text
     const d = version === "v2" ? v2Content[lang === "ar" ? "ar" : "en"] : c;
  
@@ -273,6 +273,16 @@ export default function CustomModelPage() {
         lineHeight: 1.7,
     };
  
+    const box: CSSProperties = {
+        padding: 28,
+        borderRadius: 16,
+        background: colors.card,
+        border: `1px solid ${colors.border}`,
+        display: "flex",
+        flexDirection: "column",
+        gap: 28,
+    };
+    const block: CSSProperties = { display: "flex", flexDirection: "column", gap: 10 };
     const card: CSSProperties = {
         padding: 20,
         borderRadius: 16,
@@ -297,7 +307,7 @@ export default function CustomModelPage() {
             </header>
  
             <div role="tablist" style={{ display: "flex", gap: 8 }}>
-                {(["v1", "v2"] as const).map((v) => (
+                {(["v2", "v1"] as const).map((v) => (
                     <button
                         key={v}
                         type="button"
@@ -319,7 +329,8 @@ export default function CustomModelPage() {
                 ))}
             </div>
  
-            <section style={card}>
+            <div style={box}>
+            <section style={block}>
                 <h2 style={h2}>{d.howTitle}</h2>
                 <ol style={listStyle}>
                     {d.how.map((item) => (
@@ -328,7 +339,7 @@ export default function CustomModelPage() {
                 </ol>
             </section>
  
-            <section style={card}>
+            <section style={block}>
                 <h2 style={h2}>{d.catsTitle}</h2>
                 <ul style={plainList}>
                     {d.cats.map(([name, desc]) => (
@@ -339,12 +350,12 @@ export default function CustomModelPage() {
                 </ul>
             </section>
  
-            <section style={card}>
+            <section style={block}>
                 <h2 style={h2}>{d.trainTitle}</h2>
                 <p style={{ margin: 0 }}>{d.train}</p>
             </section>
  
-            <section style={card}>
+            <section style={block}>
                 <h2 style={h2}>{d.resultsTitle}</h2>
                 <p style={{ margin: 0 }}>{d.resultsIntro}</p>
                 <div style={{ overflowX: "auto" }}>
@@ -378,7 +389,7 @@ export default function CustomModelPage() {
                 </ul>
             </section>
  
-            <section style={card}>
+            <section style={block}>
                 <h2 style={h2}>{d.examplesTitle}</h2>
                 <ul style={listStyle}>
                     {d.examples.map((item) => (
@@ -387,7 +398,7 @@ export default function CustomModelPage() {
                 </ul>
             </section>
  
-            <section style={card}>
+            <section style={block}>
                 <h2 style={h2}>{d.limitsTitle}</h2>
                 <ul style={listStyle}>
                     {d.limits.map((item) => (
@@ -396,11 +407,13 @@ export default function CustomModelPage() {
                 </ul>
             </section>
  
-            <section style={card}>
+            <section style={block}>
                 <h2 style={h2}>{d.feedbackTitle}</h2>
                 <p style={{ margin: 0 }}>{d.feedback}</p>
             </section>
  
+            </div>
+
             <Link
                 href="/analyze"
                 style={{

@@ -190,15 +190,16 @@ const css = `
   display: flex;
   align-items: flex-start;
   gap: 18px;
-  padding: 22px 24px;
-  border-radius: 16px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
+  padding: 24px 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  box-shadow: none;
 }
 .disc-card--highlight {
-  border-color: var(--accent-border);
-  background: var(--cta-bg);
+  border-color: var(--line);
+  background: transparent;
 }
 
 .disc-num {

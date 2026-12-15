@@ -17,7 +17,7 @@ export type LegalContent = {
     backLink: string;
 };
 
-export default function LegalLayout({ content }: { content: Record<"en" | "ar", LegalContent> }) {
+export default function LegalLayout({ content, background = false }: { content: Record<"en" | "ar", LegalContent>; background?: boolean }) {
     const { theme, lang, colors: themeColors } = useTheme();
     // Site accent for text and links: navy in light mode, indigo-light in dark mode
     const ACCENT = themeColors.accentText;
@@ -28,7 +28,7 @@ export default function LegalLayout({ content }: { content: Record<"en" | "ar", 
 
     const colors = {
         // Legal text keeps a document feel: the shared warm neutral in light mode
-        bg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "var(--surface-warm)",
+        bg: background ? "transparent" : isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "var(--surface-warm)",
         heading: isDark ? "#f1f1f1" : "#1e293b",
         body: isDark ? "#94a3b8" : "#64748b",
         line: isDark ? "#1e293b" : "var(--border)"

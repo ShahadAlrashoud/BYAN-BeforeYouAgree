@@ -2,14 +2,8 @@
 
 import type { CSSProperties } from "react";
 import Link from "@/app/components/LocalizedLink";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import { useTheme } from "../providers";
 
-const plex = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 // GitHub profiles, in the same order as the team lists in the translations below
 const TEAM_GITHUB = [
@@ -267,8 +261,8 @@ export default function AboutPage() {
     heading: isDark ? "#f1f5f9" : "#0f172a",
     body: isDark ? "#aab6c7" : "#4b5563",
     line: isDark ? "rgba(148, 163, 184, 0.18)" : "#e5e7eb",
-    paper: isDark ? "rgba(255, 255, 255, 0.03)" : "#fcfbf7",
-    paperLine: isDark ? "rgba(148, 163, 184, 0.24)" : "#e4dfd2",
+    paper: isDark ? "rgba(255, 255, 255, 0.03)" : "#ffffff",
+    paperLine: isDark ? "rgba(148, 163, 184, 0.24)" : "#e2e8f0",
     warnBg: isDark ? "rgba(245, 158, 11, 0.08)" : "#fffbeb",
     warnBar: "#d97706",
     warnTitle: isDark ? "#fcd34d" : "#92400e",
@@ -325,7 +319,6 @@ export default function AboutPage() {
   return (
     <main
       dir={isAr ? "rtl" : "ltr"}
-      className={plex.className}
       style={{ minHeight: "100vh", background: isDark ? "#0a0e1a" : "#ffffff", overflowX: "hidden" }}
     >
       <div style={{ maxWidth: 920, margin: "0 auto", padding: "72px 24px 112px" }}>

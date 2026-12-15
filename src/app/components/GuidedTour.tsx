@@ -39,11 +39,6 @@ const STEPS: Step[] = [
         ar: { title: "ماذا تتضمن نتائجك", body: "لكل بند نجده ستحصل على النص الأصلي من السياسة، وما يعنيه بلغة بسيطة، ولماذا قد يكون خطرًا، وما الذي يمكنك فعله بشأنه." },
     },
     {
-        target: "legend",
-        en: { title: "Read the risk levels", body: "Every policy lands in one of three levels: Low, Moderate Risk or High Risk." },
-        ar: { title: "افهم مستويات الخطر", body: "تُصنَّف كل سياسة ضمن ثلاثة مستويات: منخفض أو خطر متوسط أو خطر مرتفع." },
-    },
-    {
         target: "disclaimer",
         en: { title: "Disclaimer", body: "BYAN gives informational analysis only, not legal advice. Read the original policy before you agree." },
         ar: { title: "تنبيه", body: "يقدم بيان تحليلاً معلوماتياً فقط وليس استشارة قانونية. اقرأ السياسة الأصلية قبل الموافقة." },

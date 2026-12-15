@@ -1,4 +1,5 @@
 import LegalLayout from "../components/LegalLayout";
+import TermsBackground from "../components/TermsBackground";
 import { pageMetadata } from "@/lib/seo";
 
 
@@ -216,5 +217,12 @@ export async function generateMetadata() {
 
 
 export default function TermsPage() {
-    return <LegalLayout content={content} />;
+    return (
+        <div style={{ position: "relative", overflow: "hidden" }}>
+            <TermsBackground />
+            <div style={{ position: "relative", zIndex: 1 }}>
+                <LegalLayout content={content} background />
+            </div>
+        </div>
+    );
 }

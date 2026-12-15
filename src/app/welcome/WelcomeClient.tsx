@@ -12,7 +12,7 @@ const DEMO_SCORE = 45; // Moderate band (30–59)
 
 const LEGEND_COLORS = [
   { ring: "#86d9a4", bg: "#eafcf1", text: "#4a8f68" },
-  { ring: "#f2c96b", bg: "#fdf6e3", text: "#a17f2d" },
+  { ring: "#f2c96b", bg: "#fef3c7", text: "#a17f2d" },
   { ring: "#f19a9a", bg: "#fdecec", text: "#c06a6a" },
 ];
 
@@ -269,8 +269,8 @@ const css = `
 .wl-annot-icon { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: var(--wl-iconbox); display: inline-flex; align-items: center; justify-content: center; }
 .wl-annot-body { min-width: 0; }
 .wl-annot-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-.wl-annot h3 { margin: 0; font-size: 0.98rem; }
-.wl-annot p { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--wl-body); }
+.wl-annot h3 { margin: 0; font-size: 0.88rem; }
+.wl-annot p { margin: 0; font-size: 0.78rem; line-height: 1.6; color: var(--wl-body); }
 .wl-annot-num, .wl-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--wl-accent-text); color: var(--wl-on-accent); font-size: 0.75rem; font-weight: 700; flex: 0 0 auto; }
 .wl-anchor { position: relative; }
 .wl-badge { position: absolute; top: -10px; inset-inline-start: -10px; box-shadow: 0 0 0 3px var(--wl-card); }
@@ -512,25 +512,6 @@ export default function WelcomeClient({
           </div>
         </div>
 
-        <div className="wl-legend-row" data-tour="legend">
-          <p className="wl-legend-label">{t.legendTitle}</p>
-          <div className="wl-chips">
-            {t.legend.map((label, i) => (
-              <span
-                key={label}
-                className="wl-level"
-                style={{
-                  background: LEGEND_COLORS[i].bg,
-                  color: LEGEND_COLORS[i].text,
-                  borderColor: LEGEND_COLORS[i].ring,
-                }}
-              >
-                <span aria-hidden="true" className="wl-level-dot" style={{ background: LEGEND_COLORS[i].ring }} />
-                {label}
-              </span>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* Disclaimer */}

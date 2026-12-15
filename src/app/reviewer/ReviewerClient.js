@@ -64,7 +64,7 @@ export default function ReviewerClient() {
 
     const wrap = { maxWidth: 820, margin: "0 auto", padding: "32px 20px", fontFamily: "system-ui, sans-serif" };
     const card = { border: "1px solid #e2e8f0", borderRadius: 12, padding: 16, marginBottom: 16, background: "#fff" };
-    const btn = { padding: "8px 14px", borderRadius: 8, border: "1px solid #1e3a5f", cursor: "pointer", fontWeight: 600 };
+    const btn = { padding: "8px 14px", borderRadius: 8, border: "1px solid #0a2036", cursor: "pointer", fontWeight: 600 };
 
     if (authState === "checking") {
         return <div style={wrap}><p>Loading…</p></div>;
@@ -134,7 +134,7 @@ export default function ReviewerClient() {
                     <div style={{ display: "flex", gap: 8 }}>
                         <button
                             type="button"
-                            style={{ ...btn, background: "#1e3a5f", color: "#fff" }}
+                            style={{ ...btn, background: "#0a2036", color: "#fff" }}
                             disabled={busyId === it.id}
                             onClick={() => decide(it.id, "approved")}
                         >

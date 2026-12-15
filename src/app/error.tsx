@@ -27,7 +27,7 @@ export default function ErrorPage({
                         padding: "10px 20px",
                         borderRadius: 10,
                         border: "none",
-                        background: "#6366f1",
+                        background: "#00a3a3",
                         color: "#fff",
                         fontWeight: 600,
                         cursor: "pointer",

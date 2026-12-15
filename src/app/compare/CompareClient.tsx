@@ -1,6 +1,5 @@
 "use client";
 
-import HeroLogo from "@/app/components/HeroLogo";
 import type { FormEvent, CSSProperties } from "react";
 import { useState } from "react";
 import { useTheme } from "../providers";
@@ -587,7 +586,6 @@ export default function ComparePage() {
     <div style={page}>
       <div style={container}>
         <header style={{ textAlign: "center", marginBottom: 36 }}>
-          <HeroLogo />
           <h1
             style={{
               fontSize: "clamp(28px, 5vw, 40px)",
@@ -789,7 +787,7 @@ export default function ComparePage() {
                 style={{
                   display: "grid",
                   gridTemplateColumns:
-                    "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+                    "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
                   gap: 22,
                   alignItems: "start",
                   marginBottom: 18,

@@ -20,7 +20,7 @@ export async function GET(_request, { params }) {
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="22" role="img" aria-label="BYAN risk score: ${value}">
   <title>BYAN risk score: ${value}</title>
-  <rect width="150" height="22" rx="4" fill="#1e3a5f"/>
+  <rect width="150" height="22" rx="4" fill="#0a2036"/>
   <rect x="70" width="80" height="22" rx="4" fill="${color}"/>
   <rect x="70" width="8" height="22" fill="${color}"/>
   <g fill="#ffffff" font-family="Verdana, Arial, sans-serif" font-size="11" text-anchor="middle">

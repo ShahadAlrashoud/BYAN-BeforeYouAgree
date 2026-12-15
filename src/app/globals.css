@@ -13,7 +13,7 @@ body {
 
 html.dark body {
   background-color: #0a1429;
-  color: #f5efe2;
+  color: #f1f5f9;
 }
 
 h1, h2, h3 {
@@ -33,11 +33,11 @@ h1, h2, h3 {
  */
 :root {
   /* Brand */
-  --accent: #1e3a5f;            /* navy, matches the logo */
-  --accent-hover: #162d4a;
-  --accent-text: #1e3a5f;
-  --accent-soft: rgba(30, 58, 95, 0.08);
-  --teal: #2f7d74;              /* secondary brand: muted teal */
+  --accent: #0a2036;            /* navy, matches the logo */
+  --accent-hover: #061628;
+  --accent-text: #0a2036;
+  --accent-soft: rgba(10, 32, 54, 0.08);
+  --teal: #007f7f;              /* secondary brand: muted teal */
   --teal-soft: #e6f2f0;
   --on-accent: #ffffff;
 
@@ -45,7 +45,7 @@ h1, h2, h3 {
   --bg: #f8fafc;
   --surface: #ffffff;
   --surface-tint: #eef3f8;      /* cool, subtle section tint */
-  --surface-warm: #f7f3ea;      /* warm neutral for editorial sections */
+  --surface-warm: #ffffff;      /* warm neutral for editorial sections */
   --input: #ffffff;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
@@ -65,7 +65,7 @@ h1, h2, h3 {
   --risk-medium: #a87916;
   --risk-medium-ring: #f2c96b;
   --risk-medium-text: #7a5c12;
-  --risk-medium-soft: #fdf6e3;
+  --risk-medium-soft: #fef3c7;
   --risk-low: #218653;
   --risk-low-ring: #86d9a4;
   --risk-low-text: #2b6b49;
@@ -79,10 +79,10 @@ h1, h2, h3 {
 }
 
 html.dark {
-  --accent: #6366f1;
-  --accent-hover: #7c7ff5;
-  --accent-text: #a5b4fc;
-  --accent-soft: rgba(99, 102, 241, 0.18);
+  --accent: #00a3a3;
+  --accent-hover: #14b8b8;
+  --accent-text: #5fd0d0;
+  --accent-soft: rgba(0, 163, 163, 0.18);
   --teal: #5fb8ac;
   --teal-soft: rgba(95, 184, 172, 0.14);
   --on-accent: #ffffff;
@@ -90,14 +90,14 @@ html.dark {
   --bg: #0a1429;
   --surface: rgba(255, 255, 255, 0.05);
   --surface-tint: #0f1d38;
-  --surface-warm: #14192a;
+  --surface-warm: #111827;
   --input: rgba(255, 255, 255, 0.06);
   --border: rgba(255, 255, 255, 0.10);
   --border-strong: rgba(255, 255, 255, 0.18);
 
-  --heading: #fbf9f4;
-  --text: #f5efe2;
-  --muted: rgba(245, 239, 226, 0.65);
+  --heading: #ffffff;
+  --text: #f1f5f9;
+  --muted: rgba(241,245,249,0.65);
 
   --risk-high: #f07878;
   --risk-high-ring: #f19a9a;
@@ -252,6 +252,10 @@ html[dir="rtl"] .byan-eyebrow {
   max-width: 62ch;
   margin: 0;
 }
+
+/* Finding feedback: "Yes" goes green and "No" goes red on hover */
+.byan-fb-yes:hover:not(:disabled) { color: var(--risk-low) !important; border-color: var(--risk-low) !important; background: var(--risk-low-soft) !important; }
+.byan-fb-no:hover:not(:disabled) { color: var(--risk-high) !important; border-color: var(--risk-high) !important; background: var(--risk-high-soft) !important; }
 
 /* Floating Help "?" button: bottom-right on every page (also in RTL) */
 .byan-help-fab {

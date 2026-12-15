@@ -18,8 +18,6 @@ const RISK = {
     high: { ring: "var(--risk-high-ring)", bg: "var(--risk-high-soft)", text: "var(--risk-high-text)" }
 };
 
-// Symbols so risk is never shown by color alone
-const TIER_SYMBOL = { low: "✓", moderate: "!", high: "▲" };
 
 function getRiskTier(riskLevel) {
     if (!riskLevel) return "moderate";
@@ -68,7 +66,7 @@ function usePalette() {
         pageBg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "var(--bg)",
         altBg: isDark ? "#0f172a" : "var(--surface-tint)",
         // Warm paper tone for quoted policy text, so it reads as the source document
-        quoteBg: isDark ? "#14192a" : "var(--surface-warm)",
+        quoteBg: isDark ? "#111827" : "var(--surface-warm)",
         heading: isDark ? "#f1f1f1" : "#1e293b",
         body: isDark ? "#94a3b8" : "#64748b",
         text: isDark ? "#cbd5e1" : "#334155",
@@ -246,12 +244,12 @@ function FindingFeedback({ analysisId, clauseIndex, isArabic }) {
                     <span style={{ fontSize: "0.8rem", color: p.muted }}>
                         {t("Was this finding helpful?", "هل كانت هذه النتيجة مفيدة؟")}
                     </span>
-                    <button type="button" onClick={handleUp} disabled={sending} aria-pressed={vote === "up"} style={pill(vote === "up")}>
-                        <span aria-hidden="true">👍</span>
+                    <button type="button" onClick={handleUp} disabled={sending} aria-pressed={vote === "up"} style={pill(vote === "up")} className="byan-fb-yes">
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                         {t("Yes", "نعم")}
                     </button>
-                    <button type="button" onClick={handleDown} disabled={sending} aria-pressed={vote === "down"} style={pill(vote === "down")}>
-                        <span aria-hidden="true">👎</span>
+                    <button type="button" onClick={handleDown} disabled={sending} aria-pressed={vote === "down"} style={pill(vote === "down")} className="byan-fb-no">
+                        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
                         {t("No", "لا")}
                     </button>
                 </div>
@@ -381,7 +379,6 @@ function FindingCard({ finding, isArabic, index, analysisId }) {
                     )}
                 </div>
                 <span style={{ padding: "3px 12px", borderRadius: 999, background: c.bg, color: c.text, fontWeight: 600, fontSize: "0.78rem" }}>
-                    <span aria-hidden="true">{TIER_SYMBOL[tier]} </span>
                     {t("Risk", "الخطورة")}: {SEVERITY_LABEL[severity][isArabic ? "ar" : "en"]}
                 </span>
             </div>
@@ -548,7 +545,7 @@ function ScoreCircle({ score, tier, size = 180, isArabic = false, hideNumber = f
                 }}
             >
                 {hideNumber ? (
-                    <span style={{ fontSize: `${2 * scale}rem`, fontWeight: 800, color: colors.text }}>{TIER_SYMBOL[tier]}</span>
+                    <span style={{ fontSize: `${2 * scale}rem`, fontWeight: 800, color: colors.text }}></span>
                 ) : (
                     <>
                         <span style={{ fontSize: `${2.2 * scale}rem`, fontWeight: 800, color: p.heading }}>{score}</span>
@@ -637,7 +634,6 @@ function RiskScaleBar({ score, tier, levelText, isArabic = false }) {
                             boxShadow: "0 2px 8px rgba(0,0,0,0.2)"
                         }}
                     >
-                        <span aria-hidden="true">{TIER_SYMBOL[tier]} </span>
                         {levelText}
                         <span
                             style={{
@@ -711,7 +707,6 @@ function SiteColumn({ data, tier, label, host, isArabic }) {
                     fontSize: "0.85rem"
                 }}
             >
-                <span aria-hidden="true">{TIER_SYMBOL[tier]} </span>
                 {displayRiskLabel(data.riskLevel, isArabic ? "ar" : "en")}
             </span>
         </div>
@@ -1412,6 +1407,7 @@ export function ResultsContent() {
             <div><div style="font-weight:800;font-size:18px;color:#1e293b;">BYAN</div>
             <div style="font-size:12px;color:#64748b;">${siteHost}</div></div>
         </div>`;
+        const stamp = `<img class="byan-stamp" src="${window.location.origin}/BYAN-stamp.png" alt="" aria-hidden="true">`;
         win.document.open();
         win.document.write(`<!doctype html><html lang="${isArabic ? "ar" : "en"}" dir="${dir}"><head><meta charset="utf-8"><base href="${window.location.origin}/"><title>${fileTitle}</title>${styles}<style>
             @page { margin: 14mm; }
@@ -1420,7 +1416,9 @@ export function ResultsContent() {
             .byan-fade { animation: none !important; opacity: 1 !important; }
             * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             ${forceLight}
-        </style></head><body>${header}${copy.outerHTML}</body></html>`);
+            .byan-stamp { position: fixed; right: 12mm; bottom: 14mm; width: 52mm; height: auto;
+                opacity: 0.55; transform: rotate(-12deg); mix-blend-mode: multiply; }
+        </style></head><body>${header}${copy.outerHTML}${stamp}</body></html>`);
         win.document.close();
         win.focus();
         setTimeout(() => win.print(), 500);
@@ -1791,7 +1789,6 @@ export function ResultsContent() {
                                                         fontSize: "0.95rem"
                                                     }}
                                                 >
-                                                    <span aria-hidden="true">{TIER_SYMBOL[tier]} </span>
                                                     {displayRiskLabel(result.riskLevel, displayLang)}
                                                 </span>
                                             )}
@@ -1825,22 +1822,6 @@ export function ResultsContent() {
                                         }}
                                     >
                                         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-                                            <span
-                                                aria-hidden="true"
-                                                style={{
-                                                    display: "inline-grid",
-                                                    placeItems: "center",
-                                                    width: 24,
-                                                    height: 24,
-                                                    borderRadius: "50%",
-                                                    background: colors.ring,
-                                                    color: "#1f2937",
-                                                    fontSize: "0.8rem",
-                                                    fontWeight: 800
-                                                }}
-                                            >
-                                                {TIER_SYMBOL[tier]}
-                                            </span>
                                             <h2
                                                 style={{
                                                     margin: 0,

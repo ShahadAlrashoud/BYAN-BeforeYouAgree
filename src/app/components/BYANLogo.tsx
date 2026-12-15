@@ -106,7 +106,7 @@ export default function BYANLogo({
   const s = SIZES[size];
 
   const textColor = isDark ? "#f1f1f1" : "#1e293b";
-  const badgeBg = isDark ? "#f1f1f1" : "#1e3a5f";
+  const badgeBg = isDark ? "#f1f1f1" : "#0a2036";
   const badgeText = isDark ? "#1e293b" : "#ffffff";
   const phrase = PHRASES[phraseIndex];
 

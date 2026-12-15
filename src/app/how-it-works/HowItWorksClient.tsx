@@ -1,6 +1,5 @@
 "use client";
  
-import HeroLogo from "@/app/components/HeroLogo";
 import Link from "@/app/components/LocalizedLink";
 import { useTheme } from "../providers";
  
@@ -39,7 +38,7 @@ const content = {
         more: [
             { title: "Compare two sites", text: "From any result, enter a second URL to see both scores, clause counts, and categories side by side.", icon: "compare", href: "/compare", linkText: "Open Compare →" },
             { title: "Switch languages", text: "View any result in Arabic or English with one click, regardless of the policy's original language.", icon: "lang" },
-            { title: "Save your results", text: "Signed-in users can save analyses and come back to them later.", icon: "save" }
+            { title: "Save as PDF", text: "Download any analysis as a PDF to keep a copy or share it.", icon: "pdf" }
         ],
         relatedTitle: "Related",
         related: [
@@ -85,7 +84,7 @@ const content = {
         more: [
             { title: "قارن بين موقعين", text: "من أي نتيجة، أدخل رابطًا ثانيًا لعرض الدرجات وعدد البنود والفئات جنبًا إلى جنب.", icon: "compare", href: "/compare", linkText: "افتح المقارنة ←" },
             { title: "بدّل اللغة", text: "اعرض أي نتيجة بالعربية أو الإنجليزية بنقرة واحدة، بغض النظر عن لغة السياسة الأصلية.", icon: "lang" },
-            { title: "احفظ نتائجك", text: "يمكن للمستخدمين المسجلين حفظ التحليلات والرجوع إليها لاحقًا.", icon: "save" }
+            { title: "احفظ كملف PDF", text: "حمّل أي تحليل بصيغة PDF لتحتفظ بنسخة منه أو تشاركها.", icon: "pdf" }
         ],
         relatedTitle: "صفحات ذات صلة",
         related: [
@@ -101,7 +100,7 @@ const content = {
  
 const RISK_COLORS = [
     { ring: "#86d9a4", bg: "#eafcf1", text: "#4a8f68" },
-    { ring: "#f2c96b", bg: "#fdf6e3", text: "#a17f2d" },
+    { ring: "#f2c96b", bg: "#fef3c7", text: "#a17f2d" },
     { ring: "#f19a9a", bg: "#fdecec", text: "#c06a6a" }
 ];
 const WEIGHT_COLORS = ["#c06a6a", "#a17f2d", "#4a8f68"];
@@ -139,7 +138,9 @@ function MoreIcon({ name }: { name: string }) {
         );
     return (
         <svg {...common}>
-            <path d="M6 3h12v18l-6-4-6 4z" />
+            <path d="M14 3H6v18h12V7z" />
+            <path d="M14 3v4h4" />
+            <path d="M9 14h6M9 17h4" />
         </svg>
     );
 }
@@ -256,14 +257,12 @@ export default function HowItWorksPage() {
         >
             {/* Hero */}
             <section style={{ maxWidth: 760, margin: "0 auto", padding: "72px 24px 48px", textAlign: align }}>
-                <HeroLogo />
                 <span
                     style={{
                         display: "inline-block",
                         marginBottom: 16,
-                        padding: "6px 14px",
-                        borderRadius: 999,
-                        background: themeColors.accentSoft,
+                        padding: 0,
+                        background: "none",
                         color: themeColors.accentText,
                         fontSize: "0.8rem",
                         fontWeight: 700,
