@@ -74,7 +74,7 @@ function FeatureIcon({ i, color }: { i: number; color: string }) {
 }
 
 const css = `
-.wl-root { background: var(--wl-bg); color: var(--wl-heading); line-height: 1.6; }
+.wl-root { background: transparent; color: var(--wl-heading); line-height: 1.6; }
 .wl-root[dir="rtl"] { line-height: 1.8; }
 .wl-root a:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--wl-accent-soft); border-radius: 8px; }
 

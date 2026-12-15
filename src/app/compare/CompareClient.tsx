@@ -282,7 +282,7 @@ export default function ComparePage() {
   // Page-specific neutral tokens (accents come from themeColors)
   const colors = {
     // Light values come from the shared tokens in globals.css
-    background: isDark ? "#0b1120" : "var(--bg)",
+    background: "transparent",
     card: isDark ? "#111827" : "var(--surface)",
     heading: isDark ? "#f1f5f9" : "#1e293b",
     text: isDark ? "#cbd5e1" : "#475569",
@@ -293,7 +293,7 @@ export default function ComparePage() {
 
   const page: CSSProperties = {
     minHeight: "100vh",
-    background: colors.background,
+    background: "transparent",
     color: colors.text,
     padding: "56px 20px 80px",
     direction: isAr ? "rtl" : "ltr",

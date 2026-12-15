@@ -158,7 +158,7 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
         <div
             dir={isAr ? "rtl" : "ltr"}
             style={{
-                background: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "var(--bg)",
+                background: "transparent",
                 color: heading,
                 minHeight: "100%",
             }}
