@@ -364,7 +364,7 @@ export default function Header({ newHome = false }: { newHome?: boolean }) {
                 background: c.bg,
                 backdropFilter: "blur(8px)",
                 WebkitBackdropFilter: "blur(8px)",
-                borderBottom: `1px solid ${c.border}`,
+                borderBottom: "1px solid var(--border)",
             }}
         >
             {/* Main bar */}

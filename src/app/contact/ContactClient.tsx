@@ -103,9 +103,10 @@ export default function ContactPage() {
     const [focused, setFocused] = useState<string | null>(null);
 
     const colors = {
-        bg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "#ffffff",
-        panel: isDark ? "rgba(17, 24, 39, 0.7)" : "#ffffff",
-        panelBorder: isDark ? "#1f2937" : "#e2e8f0",
+        // Light values come from the shared tokens in globals.css
+        bg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "var(--bg)",
+        panel: isDark ? "rgba(17, 24, 39, 0.7)" : "var(--surface)",
+        panelBorder: isDark ? "#1f2937" : "var(--border)",
         heading: isDark ? "#f1f1f1" : "#1e293b",
         body: isDark ? "#94a3b8" : "#64748b",
         muted: isDark ? "#64748b" : "#94a3b8",
@@ -244,7 +245,7 @@ export default function ContactPage() {
                     >
                         {t.eyebrow}
                     </p>
-                    <h1 style={{ margin: "0 0 12px", fontSize: "clamp(2rem, 5vw, 2.6rem)", fontWeight: 800, lineHeight: 1.15 }}>
+                    <h1 style={{ margin: "0 0 12px", fontSize: "clamp(2rem, 5vw, 2.6rem)", fontWeight: 700, lineHeight: 1.15 }}>
                         {t.title}
                     </h1>
                     <p style={{ margin: 0, color: colors.body, fontSize: "1.05rem", lineHeight: 1.7, maxWidth: 560 }}>

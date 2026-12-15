@@ -105,15 +105,16 @@ const visuallyHidden = {
 
 const css = `
 .gl-root {
-  --gl-accent: #163369;
-  --gl-accent-ink: #ffffff;
+  /* Shared brand accent (navy in light mode, indigo in dark), from globals.css */
+  --gl-accent: var(--accent);
+  --gl-accent-ink: var(--on-accent);
   --gl-surface: color-mix(in srgb, currentColor 4%, transparent);
   --gl-line: color-mix(in srgb, currentColor 14%, transparent);
 
   max-width: 1040px;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 4rem;
-  --gl-card: #ffffff;
+  --gl-card: var(--surface);
 }
 html.dark .gl-root { --gl-card: #1b2540; }
 

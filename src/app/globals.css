@@ -26,8 +26,232 @@ h1, h2, h3 {
   padding: 0 16px;
 }
 
-:root { --accent: #1e3a5f; }
-html.dark { --accent: #6366f1; }
+/* ---------- Design tokens ----------
+ * Single source for BYAN's visual system. Values mirror getColors() in
+ * src/app/providers.tsx so inline-styled components and CSS-based ones match.
+ * Light is the default; html.dark overrides the same names.
+ */
+:root {
+  /* Brand */
+  --accent: #1e3a5f;            /* navy, matches the logo */
+  --accent-hover: #162d4a;
+  --accent-text: #1e3a5f;
+  --accent-soft: rgba(30, 58, 95, 0.08);
+  --teal: #2f7d74;              /* secondary brand: muted teal */
+  --teal-soft: #e6f2f0;
+  --on-accent: #ffffff;
+
+  /* Surfaces */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-tint: #eef3f8;      /* cool, subtle section tint */
+  --surface-warm: #f7f3ea;      /* warm neutral for editorial sections */
+  --input: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Text */
+  --heading: #1e293b;
+  --text: #475569;
+  --muted: #64748b;
+
+  /* Risk levels: the same colors on every page.
+   * -ring: borders and markers. -text: labels on a soft background (darker for contrast).
+   * -soft: tinted background. */
+  --risk-high: #dc5252;
+  --risk-high-ring: #f19a9a;
+  --risk-high-text: #a03636;
+  --risk-high-soft: #fdecec;
+  --risk-medium: #a87916;
+  --risk-medium-ring: #f2c96b;
+  --risk-medium-text: #7a5c12;
+  --risk-medium-soft: #fdf6e3;
+  --risk-low: #218653;
+  --risk-low-ring: #86d9a4;
+  --risk-low-text: #2b6b49;
+  --risk-low-soft: #eafcf1;
+
+  /* Shape and depth */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+}
+
+html.dark {
+  --accent: #6366f1;
+  --accent-hover: #7c7ff5;
+  --accent-text: #a5b4fc;
+  --accent-soft: rgba(99, 102, 241, 0.18);
+  --teal: #5fb8ac;
+  --teal-soft: rgba(95, 184, 172, 0.14);
+  --on-accent: #ffffff;
+
+  --bg: #0a1429;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-tint: #0f1d38;
+  --surface-warm: #14192a;
+  --input: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --heading: #fbf9f4;
+  --text: #f5efe2;
+  --muted: rgba(245, 239, 226, 0.65);
+
+  --risk-high: #f07878;
+  --risk-high-ring: #f19a9a;
+  --risk-high-text: #f19a9a;
+  --risk-high-soft: rgba(241, 154, 154, 0.12);
+  --risk-medium: #e0aa45;
+  --risk-medium-ring: #f2c96b;
+  --risk-medium-text: #f2c96b;
+  --risk-medium-soft: rgba(242, 201, 107, 0.12);
+  --risk-low: #4fd08f;
+  --risk-low-ring: #86d9a4;
+  --risk-low-text: #86d9a4;
+  --risk-low-soft: rgba(134, 217, 164, 0.12);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Body picks up the tokens (values unchanged from before) */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- Shared components (opt-in by class name) ---------- */
+
+/* Sections: vertical rhythm plus optional backgrounds */
+.byan-section {
+  padding: 64px 16px;
+}
+.byan-section--tint {
+  background: var(--surface-tint);
+}
+.byan-section--warm {
+  background: var(--surface-warm);
+}
+.byan-section--brand {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Section numbering and labels, e.g. "01 — The problem" */
+.byan-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+html[dir="rtl"] .byan-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.85rem;
+}
+.byan-section-num {
+  font-family: var(--font-display), var(--font-body), serif;
+  font-size: 0.95rem;
+  color: var(--teal);
+  font-variant-numeric: lining-nums;
+}
+
+.byan-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* Cards and panels */
+.byan-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Buttons and links */
+.byan-btn-primary,
+.byan-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.byan-btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+}
+.byan-btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.byan-btn-secondary {
+  background: transparent;
+  color: var(--accent-text);
+  border: 1px solid var(--border-strong);
+}
+.byan-btn-secondary:hover {
+  border-color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+/* Form fields */
+.byan-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--input);
+  color: var(--heading);
+  font: inherit;
+}
+.byan-input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Risk badges: one set of colors for every page */
+.byan-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.byan-risk--low { color: var(--risk-low-text); background: var(--risk-low-soft); }
+.byan-risk--medium { color: var(--risk-medium-text); background: var(--risk-medium-soft); }
+.byan-risk--high { color: var(--risk-high-text); background: var(--risk-high-soft); }
+
+/* Page introductions: display title with an optional lead line */
+.byan-page-title {
+  font-family: var(--font-display), var(--font-body), serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.15;
+  color: var(--heading);
+  margin: 0 0 12px;
+}
+.byan-page-lead {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text);
+  max-width: 62ch;
+  margin: 0;
+}
 
 /* Floating Help "?" button: bottom-right on every page (also in RTL) */
 .byan-help-fab {
@@ -69,6 +293,12 @@ html.dark .byan-help-fab {
 .byan-lang-link:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* Keyboard focus: one visible ring for every control on every page */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Smaller and tucked into the corner on phones so it stays clear of content */

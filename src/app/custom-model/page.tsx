@@ -292,7 +292,7 @@ export default function CustomModelPage() {
     return (
         <main dir={isAr ? "rtl" : "ltr"} style={wrap}>
             <header style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                <h1 style={{ margin: 0, fontSize: "1.8rem", fontWeight: 800 }}>{c.title}</h1>
+                <h1 style={{ margin: 0, fontSize: "1.8rem", fontWeight: 700 }}>{c.title}</h1>
                 <p style={{ margin: 0, color: colors.muted }}>{d.intro}</p>
             </header>
  

@@ -282,13 +282,14 @@ export default function ComparePage() {
 
   // Page-specific neutral tokens (accents come from themeColors)
   const colors = {
-    background: isDark ? "#0b1120" : "#f8fafc",
-    card: isDark ? "#111827" : "#ffffff",
+    // Light values come from the shared tokens in globals.css
+    background: isDark ? "#0b1120" : "var(--bg)",
+    card: isDark ? "#111827" : "var(--surface)",
     heading: isDark ? "#f1f5f9" : "#1e293b",
     text: isDark ? "#cbd5e1" : "#475569",
     muted: isDark ? "#94a3b8" : "#5b6b80",
-    border: isDark ? "#334155" : "#e2e8f0",
-    input: isDark ? "#0f172a" : "#ffffff",
+    border: isDark ? "#334155" : "var(--border)",
+    input: isDark ? "#0f172a" : "var(--input)",
   };
 
   const page: CSSProperties = {
@@ -324,7 +325,7 @@ export default function ComparePage() {
     background: colors.input,
     color: colors.heading,
     fontSize: 14,
-    outline: "none",
+    // No outline override: the global :focus-visible ring keeps keyboard focus visible
     boxSizing: "border-box",
   };
 
@@ -590,8 +591,8 @@ export default function ComparePage() {
           <h1
             style={{
               fontSize: "clamp(28px, 5vw, 40px)",
-              fontWeight: 850,
-              letterSpacing: isAr ? 0 : "-0.7px",
+              fontWeight: 700,
+              letterSpacing: 0,
               lineHeight: 1.25,
               margin: "0 0 14px",
               color: colors.heading,

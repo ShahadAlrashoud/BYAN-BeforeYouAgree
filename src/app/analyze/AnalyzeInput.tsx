@@ -116,9 +116,9 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
     const panel: CSSProperties = {
         background: colors.card,
         border: `1px solid ${colors.border}`,
-        borderRadius: 20,
+        borderRadius: "var(--radius)",
         padding: 24,
-        boxShadow: isDark ? "0 10px 30px rgba(0,0,0,0.35)" : "0 10px 30px rgba(15,23,42,0.06)",
+        boxShadow: "var(--shadow)",
     };
 
     const field: CSSProperties = {
@@ -132,7 +132,7 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
         background: colors.input,
         color: colors.heading,
         textAlign: isAr ? "right" : "left",
-        outline: "none",
+        // No outline override: the global :focus-visible ring keeps keyboard focus visible
     };
 
     const primary: CSSProperties = {
@@ -159,7 +159,7 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
         <div
             dir={isAr ? "rtl" : "ltr"}
             style={{
-                background: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "#ffffff",
+                background: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "var(--bg)",
                 color: heading,
                 minHeight: "100%",
             }}
@@ -172,7 +172,7 @@ body: JSON.stringify({ text: text.trim(), lang, tier, source: "text" }),
                         style={{
                             margin: "0 0 12px",
                             fontSize: "clamp(1.9rem, 4.2vw, 2.6rem)",
-                            fontWeight: 800,
+                            fontWeight: 700,
                             lineHeight: 1.15,
                         }}
                     >

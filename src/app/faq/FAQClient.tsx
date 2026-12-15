@@ -104,9 +104,8 @@ const css = `
 .faq-title {
   margin: 0 0 14px;
   font-size: clamp(2.1rem, 5vw, 2.8rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.02em;
 }
 
 .faq-subtitle {
@@ -273,14 +272,15 @@ export default function FAQPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const vars = {
+    // Light values come from the shared tokens in globals.css
     "--page-bg": isDark
       ? "linear-gradient(180deg, #0a0e1a 0%, #0f1629 60%, #111827 100%)"
-      : "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
+      : "var(--bg)",
     "--heading": isDark ? "#f1f5f9" : "#0f172a",
     "--body": isDark ? "#a1acc0" : "#5b6679",
-    "--line": isDark ? "#1f2a3d" : "#e2e8f0",
-    "--card": isDark ? "rgba(17, 24, 39, 0.6)" : "#ffffff",
-    "--card-open": isDark ? "rgba(17, 24, 39, 0.9)" : "#ffffff",
+    "--line": isDark ? "#1f2a3d" : "var(--border)",
+    "--card": isDark ? "rgba(17, 24, 39, 0.6)" : "var(--surface)",
+    "--card-open": isDark ? "rgba(17, 24, 39, 0.9)" : "var(--surface-tint)",
     "--shadow-sm": isDark
       ? "0 1px 2px rgba(0, 0, 0, 0.4)"
       : "0 1px 2px rgba(15, 23, 42, 0.04)",

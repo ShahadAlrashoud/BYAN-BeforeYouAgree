@@ -132,7 +132,9 @@ export default function Footer() {
                 borderTop: `1px solid ${line}`,
                 padding: "48px 24px 72px", // extra bottom space so the floating Help button never covers footer text
                 marginTop: 48,
-                background: isDark ? "#0a0e1a" : "#ffffff",
+                // Light: the shared cool tint, so the footer closes the page like a section.
+                // Dark: unchanged.
+                background: isDark ? "#0a0e1a" : "var(--surface-tint)",
                 color: muted,
             }}
         >

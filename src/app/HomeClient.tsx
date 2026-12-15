@@ -59,6 +59,7 @@ function IconSparkle({ color }: { color: string }) {
 type SampleClause = { level: string; title: string; text: string };
 
 type Content = {
+    heroEyebrow: string;
     heroTitlePrefix: string;
     heroTitleAccent: string;
     heroSubtitle: string;
@@ -99,6 +100,7 @@ type Content = {
 
 const content: Record<"en" | "ar", Content> = {
     en: {
+        heroEyebrow: "BYAN · Before You Agree",
         heroTitlePrefix: "Before you ",
         heroTitleAccent: "agree",
         heroSubtitle: "Paste a website link. Get a 0–100 risk score and the clauses that matter, in plain language. Analysis is based on Saudi Arabia's Personal Data Protection Law (PDPL).",
@@ -152,6 +154,7 @@ const content: Record<"en" | "ar", Content> = {
     },
 
     ar: {
+        heroEyebrow: "بيان · قبل أن توافق",
         heroTitlePrefix: "قبل أن ",
         heroTitleAccent: "توافق",
         heroSubtitle: "الصق رابط موقع، واحصل على درجة مخاطر من 0 إلى 100 وأهم البنود بلغة بسيطة، ويستند التحليل إلى نظام حماية البيانات الشخصية السعودي (PDPL).",
@@ -206,10 +209,11 @@ const content: Record<"en" | "ar", Content> = {
     },
 };
 
+// Same risk levels as the results page, from the shared tokens (light and dark)
 const LEGEND_COLORS = [
-    { ring: "#86d9a4", bg: "#eafcf1", text: "#4a8f68" },
-    { ring: "#f2c96b", bg: "#fdf6e3", text: "#a17f2d" },
-    { ring: "#f19a9a", bg: "#fdecec", text: "#c06a6a" },
+    { ring: "var(--risk-low-ring)", bg: "var(--risk-low-soft)", text: "var(--risk-low-text)" },
+    { ring: "var(--risk-medium-ring)", bg: "var(--risk-medium-soft)", text: "var(--risk-medium-text)" },
+    { ring: "var(--risk-high-ring)", bg: "var(--risk-high-soft)", text: "var(--risk-high-text)" },
 ];
 
 const SAMPLE_SCORE = 72;
@@ -382,12 +386,15 @@ export default function HomePage() {
     }));
 
     // Page-specific tokens (neutral backgrounds/text only; accents come from themeColors)
+    // Light values come from the shared tokens in globals.css (see "Design tokens")
     const colors = {
         pageBg: isDark
             ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)"
-            : "#ffffff",
+            : "var(--bg)",
 
-        altBg: isDark ? "#0f172a" : "#f8fafc",
+        altBg: isDark ? "#0f172a" : "var(--surface-tint)",
+
+        warmBg: isDark ? "#14192a" : "var(--surface-warm)",
 
         heading: isDark ? "#f1f1f1" : "#1e293b",
 
@@ -395,7 +402,7 @@ export default function HomePage() {
 
         line: isDark ? "#1e293b" : "#e2e8f0",
 
-        iconBox: isDark ? "#1e293b" : "#eef2f8",
+        iconBox: isDark ? "#1e293b" : "var(--surface-tint)",
 
         soft: themeColors.accentSoft,
     };
@@ -403,10 +410,14 @@ export default function HomePage() {
     const sectionTitle = {
         margin: "0 0 32px",
         textAlign: "center" as const,
-        fontSize: "1.4rem",
-        fontWeight: 800,
+        fontSize: "clamp(1.5rem, 3vw, 1.9rem)",
+        fontWeight: 700,
+        lineHeight: 1.25,
         color: colors.heading,
     };
+
+    // Editorial section marker: "01", "02"... (Arabic numerals in Arabic)
+    const sectionNumber = (n: number) => (isAr ? n.toLocaleString("ar-SA") : String(n).padStart(2, "0"));
 
     return (
         <div
@@ -442,10 +453,13 @@ export default function HomePage() {
                 >
                     {/* Left: headline + input */}
                     <div style={{ textAlign: "center" }}>
+                        <p className="byan-eyebrow" style={{ margin: "0 0 14px" }}>
+                            {t.heroEyebrow}
+                        </p>
                         <h1
                             style={{
                                 fontSize: "clamp(2.2rem, 5vw, 3.4rem)",
-                                fontWeight: 800,
+                                fontWeight: 700,
                                 margin: "0 0 16px",
                                 lineHeight: 1.15,
                             }}
@@ -751,6 +765,9 @@ export default function HomePage() {
                 }}
             >
                 <div style={{ maxWidth: 900, margin: "0 auto" }}>
+                    <p className="byan-section-num" style={{ textAlign: "center", margin: "0 0 8px" }}>
+                        {sectionNumber(1)}
+                    </p>
                     <h2 style={sectionTitle}>{t.howTitle}</h2>
 
                     <div
@@ -810,8 +827,11 @@ export default function HomePage() {
 
             {/* What you get */}
 
-            <section style={{ width: "100%", padding: "60px 24px" }}>
+            <section style={{ width: "100%", padding: "60px 24px", background: colors.warmBg }}>
                 <div style={{ maxWidth: 900, margin: "0 auto" }}>
+                    <p className="byan-section-num" style={{ textAlign: "center", margin: "0 0 8px" }}>
+                        {sectionNumber(2)}
+                    </p>
                     <h2 style={sectionTitle}>{t.featuresTitle}</h2>
 
                     <div
@@ -881,6 +901,9 @@ export default function HomePage() {
                         textAlign: "center",
                     }}
                 >
+                    <p className="byan-section-num" style={{ textAlign: "center", margin: "0 0 8px" }}>
+                        {sectionNumber(3)}
+                    </p>
                     <h2 style={{ ...sectionTitle, margin: "0 0 12px" }}>
                         {t.legendTitle}
                     </h2>
@@ -943,7 +966,7 @@ export default function HomePage() {
                 style={{
                     width: "100%",
                     padding: "28px 24px",
-                    background: isDark ? "#111827" : "#f8fafc",
+                    background: isDark ? "#111827" : "var(--bg)",
                     borderTop: `1px solid ${colors.line}`,
                     borderBottom: `1px solid ${colors.line}`,
                 }}
@@ -1007,9 +1030,10 @@ export default function HomePage() {
             {/* Closing line (no second CTA button; the analyze form above is the single primary action) */}
 
             <section
+                className="byan-section--brand"
                 style={{
                     width: "100%",
-                    padding: "56px 24px",
+                    padding: "64px 24px",
                     textAlign: "center",
                     flex: 1,
                 }}
@@ -1018,9 +1042,10 @@ export default function HomePage() {
                     style={{
                         margin: "0 auto",
                         maxWidth: 560,
-                        fontSize: "1.5rem",
-                        fontWeight: 800,
-                        lineHeight: 1.4,
+                        fontSize: "clamp(1.5rem, 3vw, 2rem)",
+                        fontWeight: 700,
+                        lineHeight: 1.35,
+                        color: "var(--on-accent)",
                     }}
                 >
                     {t.ctaTitle}

@@ -10,16 +10,12 @@ import { FINDING_CATEGORIES } from "@/lib/findingCategories";
 /* ---------- Risk colors (light + dark) ---------- */
 // Light-mode text colors darkened to reach 4.5:1 contrast on their backgrounds
 
-const RISK_LIGHT = {
-    low: { ring: "#86d9a4", bg: "#eafcf1", text: "#2b6b49" },
-    moderate: { ring: "#f2c96b", bg: "#fdf6e3", text: "#7a5c12" },
-    high: { ring: "#f19a9a", bg: "#fdecec", text: "#a03636" }
-};
-
-const RISK_DARK = {
-    low: { ring: "#86d9a4", bg: "rgba(134,217,164,0.12)", text: "#86d9a4" },
-    moderate: { ring: "#f2c96b", bg: "rgba(242,201,107,0.12)", text: "#f2c96b" },
-    high: { ring: "#f19a9a", bg: "rgba(241,154,154,0.12)", text: "#f19a9a" }
+// Risk colors come from the shared tokens in globals.css, so every page uses the same levels.
+// The light and dark values are set in the tokens (html.dark overrides them).
+const RISK = {
+    low: { ring: "var(--risk-low-ring)", bg: "var(--risk-low-soft)", text: "var(--risk-low-text)" },
+    moderate: { ring: "var(--risk-medium-ring)", bg: "var(--risk-medium-soft)", text: "var(--risk-medium-text)" },
+    high: { ring: "var(--risk-high-ring)", bg: "var(--risk-high-soft)", text: "var(--risk-high-text)" }
 };
 
 // Symbols so risk is never shown by color alone
@@ -69,8 +65,10 @@ function usePalette() {
     const isDark = theme === "dark";
     return {
         isDark,
-        pageBg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "#ffffff",
-        altBg: isDark ? "#0f172a" : "#f8fafc",
+        pageBg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "var(--bg)",
+        altBg: isDark ? "#0f172a" : "var(--surface-tint)",
+        // Warm paper tone for quoted policy text, so it reads as the source document
+        quoteBg: isDark ? "#14192a" : "var(--surface-warm)",
         heading: isDark ? "#f1f1f1" : "#1e293b",
         body: isDark ? "#94a3b8" : "#64748b",
         text: isDark ? "#cbd5e1" : "#334155",
@@ -87,7 +85,7 @@ function usePalette() {
         accentText: tc.accentText,
         onAccent: tc.onAccent,
         error: tc.high,
-        risk: isDark ? RISK_DARK : RISK_LIGHT
+        risk: RISK
     };
 }
 
@@ -391,19 +389,21 @@ function FindingCard({ finding, isArabic, index, analysisId }) {
             {/* Original text next to the analysis */}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
                 <div>
-                    <span style={labelStyle}>{t("Original text from the policy", "النص الأصلي من السياسة")}</span>
+                    <span style={{ ...labelStyle, color: p.accentText }}>{t("Original text from the policy", "النص الأصلي من السياسة")}</span>
+                    {/* Source text: warm paper panel, serif face, teal rule. Visibly different from the AI explanations beside it. */}
                     <blockquote
                         dir="auto"
                         style={{
                             margin: 0,
                             padding: "12px 14px",
-                            background: p.altBg,
+                            background: p.quoteBg,
                             ...borders(p.line),
+                            borderInlineStart: "3px solid var(--teal)",
                             borderRadius: 10,
                             color: p.heading,
-                            fontSize: "0.88rem",
-                            lineHeight: 1.65,
-                            fontStyle: "italic"
+                            fontFamily: "var(--font-display), var(--font-body), serif",
+                            fontSize: "0.92rem",
+                            lineHeight: 1.7,
                         }}
                     >
                         “{finding.evidence || finding.evidenceQuote}”
@@ -1331,7 +1331,7 @@ export function ResultsContent() {
         return { outline: `3px solid ${p.accent}`, outlineOffset: 6, borderRadius: 14 };
     }
 
-    const sectionTitle = { margin: "0 0 6px", color: p.heading, fontSize: "1.05rem", fontWeight: 800 };
+    const sectionTitle = { margin: "0 0 6px", color: p.heading, fontSize: "1.05rem", fontWeight: 700 };
 
     const outlineButton = {
         display: "inline-block",
@@ -1458,7 +1458,7 @@ export function ResultsContent() {
                         <h1
                             style={{
                                 fontSize: "clamp(2rem, 4.5vw, 2.8rem)",
-                                fontWeight: 800,
+                                fontWeight: 700,
                                 margin: "0 0 12px",
                                 lineHeight: 1.15
                             }}

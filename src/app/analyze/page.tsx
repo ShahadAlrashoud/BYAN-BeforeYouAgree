@@ -17,6 +17,7 @@ const content = {
         failedAccent: "failed",
         wait: "We're reading the policy and checking every finding against the original text. This usually takes a few seconds.",
         analyzing: "Analyzing...",
+        loading: "Loading...",
         chips: ["Verified quotes only", "0–100 risk score", "Plain language"],
         tryAnother: "Analyze another URL",
         back: "← Back to Homepage",
@@ -34,6 +35,7 @@ const content = {
         failedAccent: "التحليل",
         wait: "نقرأ السياسة ونتحقق من كل نتيجة مقابل النص الأصلي. يستغرق ذلك عادةً بضع ثوانٍ.",
         analyzing: "جارٍ التحليل...",
+        loading: "جارٍ التحميل...",
         chips: ["اقتباسات موثّقة فقط", "درجة من 0 إلى 100", "لغة بسيطة"],
         tryAnother: "تحليل رابط آخر",
         back: "→ العودة إلى الصفحة الرئيسية",
@@ -336,6 +338,7 @@ function AnalyzeContent() {
                                         style={{
                                             borderRadius: 12,
                                             border: `1px solid ${themeColors.high}`,
+                                            background: "var(--risk-high-soft)",
                                             padding: "14px 16px",
                                             color: themeColors.high,
                                             fontSize: "0.92rem",
@@ -402,9 +405,24 @@ function AnalyzeContent() {
     );
 }
 
+// Shown while the URL parameters load; translated like the rest of the page
+function LoadingFallback() {
+    const { lang, colors } = useTheme();
+    const isAr = lang === "ar";
+    return (
+        <p
+            role="status"
+            dir={isAr ? "rtl" : "ltr"}
+            style={{ textAlign: "center", padding: "48px", color: colors.muted, fontSize: "0.95rem" }}
+        >
+            {isAr ? content.ar.loading : content.en.loading}
+        </p>
+    );
+}
+
 export default function AnalyzePage() {
     return (
-        <Suspense fallback={<p style={{ textAlign: "center", padding: "48px" }}>Loading...</p>}>
+        <Suspense fallback={<LoadingFallback />}>
             <AnalyzeContent />
         </Suspense>
     );

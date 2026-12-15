@@ -5,7 +5,7 @@ export default function NotFound() {
         <main style={{ minHeight: "70vh", display: "grid", placeItems: "center", padding: "72px 24px", textAlign: "center" }}>
             <div>
                 <p style={{ margin: 0, fontWeight: 700, color: "#6366f1" }}>404</p>
-                <h1 style={{ margin: "8px 0 12px", fontSize: "clamp(1.8rem, 4vw, 2.4rem)", fontWeight: 800 }}>
+                <h1 style={{ margin: "8px 0 12px", fontSize: "clamp(1.8rem, 4vw, 2.4rem)", fontWeight: 700 }}>
                     Page not found
                 </h1>
                 <p style={{ margin: "0 0 4px" }}>The page you're looking for doesn't exist or has moved.</p>

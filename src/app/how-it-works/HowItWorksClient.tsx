@@ -214,13 +214,14 @@ export default function HowItWorksPage() {
     const align = isAr ? "right" : "left";
  
     const colors = {
-        bg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "#ffffff",
-        altBg: isDark ? "#0f172a" : "#f8fafc",
+        // Light values come from the shared tokens in globals.css
+        bg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "var(--bg)",
+        altBg: isDark ? "#0f172a" : "var(--surface-tint)",
         heading: isDark ? "#f1f1f1" : "#1e293b",
         body: isDark ? "#94a3b8" : "#64748b",
-        line: isDark ? "#1e293b" : "#e2e8f0",
-        card: isDark ? "#111827" : "#ffffff",
-        track: isDark ? "#1e293b" : "#e2e8f0"
+        line: isDark ? "#1e293b" : "var(--border)",
+        card: isDark ? "#111827" : "var(--surface)",
+        track: isDark ? "#1e293b" : "var(--border)"
     };
  
     const sectionLabel = {
@@ -272,7 +273,7 @@ export default function HowItWorksPage() {
                 >
                     {t.eyebrow}
                 </span>
-                <h1 style={{ margin: "0 0 16px", fontSize: "clamp(2rem, 5vw, 2.6rem)", fontWeight: 800, lineHeight: 1.2 }}>
+                <h1 style={{ margin: "0 0 16px", fontSize: "clamp(2rem, 5vw, 2.6rem)", fontWeight: 700, lineHeight: 1.2 }}>
                     {t.title}
                 </h1>
                 <p style={{ margin: 0, color: colors.body, fontSize: "1.05rem", lineHeight: 1.7, maxWidth: 620 }}>{t.subtitle}</p>

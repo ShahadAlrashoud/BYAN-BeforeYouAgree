@@ -27,10 +27,11 @@ export default function LegalLayout({ content }: { content: Record<"en" | "ar", 
     const align = isAr ? "right" : "left";
 
     const colors = {
-        bg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "#ffffff",
+        // Legal text keeps a document feel: the shared warm neutral in light mode
+        bg: isDark ? "linear-gradient(180deg, #0a0e1a 0%, #111827 100%)" : "var(--surface-warm)",
         heading: isDark ? "#f1f1f1" : "#1e293b",
         body: isDark ? "#94a3b8" : "#64748b",
-        line: isDark ? "#1e293b" : "#e2e8f0"
+        line: isDark ? "#1e293b" : "var(--border)"
     };
 
     // Turns [text](url) into a link; any other text is shown as it is
@@ -94,7 +95,7 @@ export default function LegalLayout({ content }: { content: Record<"en" | "ar", 
                         margin: "0 0 8px",
                         color: colors.heading,
                         fontSize: "clamp(2rem, 5vw, 2.6rem)",
-                        fontWeight: 800,
+                        fontWeight: 700,
                         textAlign: align
                     }}
                 >

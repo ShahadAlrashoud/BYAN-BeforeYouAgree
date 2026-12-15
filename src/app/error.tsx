@@ -16,7 +16,7 @@ export default function ErrorPage({
     return (
         <main style={{ minHeight: "70vh", display: "grid", placeItems: "center", padding: "72px 24px", textAlign: "center" }}>
             <div>
-                <h1 style={{ margin: "0 0 12px", fontSize: "clamp(1.8rem, 4vw, 2.4rem)", fontWeight: 800 }}>
+                <h1 style={{ margin: "0 0 12px", fontSize: "clamp(1.8rem, 4vw, 2.4rem)", fontWeight: 700 }}>
                     Something went wrong
                 </h1>
                 <p dir="rtl" lang="ar" style={{ margin: "0 0 24px" }}>حدث خطأ ما.</p>

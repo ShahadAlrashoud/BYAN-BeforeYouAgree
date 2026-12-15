@@ -314,11 +314,11 @@ export default function DisclaimerPage() {
     const vars = {
         "--page-bg": isDark
             ? "linear-gradient(180deg, #0a0e1a 0%, #0f1629 60%, #111827 100%)"
-            : "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
+            : "var(--surface-warm)",
         "--heading": isDark ? "#f1f5f9" : "#0f172a",
         "--body": isDark ? "#a1acc0" : "#5b6679",
-        "--line": isDark ? "#1f2a3d" : "#e2e8f0",
-        "--card": isDark ? "rgba(17, 24, 39, 0.6)" : "#ffffff",
+        "--line": isDark ? "#1f2a3d" : "var(--border)",
+        "--card": isDark ? "rgba(17, 24, 39, 0.6)" : "var(--surface)",
         "--shadow-sm": isDark
             ? "0 1px 2px rgba(0, 0, 0, 0.4)"
             : "0 1px 2px rgba(15, 23, 42, 0.04)",
