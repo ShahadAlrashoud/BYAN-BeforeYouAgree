@@ -46,7 +46,7 @@ export default function HelpButton() {
     const [tutorialOpen, setTutorialOpen] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
     const wrapRef = useRef<HTMLDivElement>(null);
-    const onResults = pathname === "/results" || pathname?.startsWith("/results/");
+    const onResults = pathname === "/results" || pathname?.startsWith("/results/") || pathname === "/compare" || pathname?.startsWith("/compare/");
 
     /* Auto-open the tutorial once for first-time visitors */
     useEffect(() => {

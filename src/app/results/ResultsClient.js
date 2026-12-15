@@ -19,7 +19,7 @@ const RISK = {
 };
 
 
-function getRiskTier(riskLevel) {
+export function getRiskTier(riskLevel) {
     if (!riskLevel) return "moderate";
     const level = riskLevel.toLowerCase();
     if (level.includes("low") || level.includes("safe")) return "low";
@@ -58,7 +58,7 @@ function borders(color, width = 1) {
 }
 
 // Same tokens as the homepage; accents come from the theme provider
-function usePalette() {
+export function usePalette() {
     const { theme, colors: tc } = useTheme();
     const isDark = theme === "dark";
     return {
@@ -100,7 +100,7 @@ function usePrefersReducedMotion() {
 }
 
 // Returns a formatted date string, or "" if the record has no usable date
-function formatCheckedDate(raw, isArabic) {
+export function formatCheckedDate(raw, isArabic) {
     if (!raw) return "";
     const d = new Date(raw);
     if (Number.isNaN(d.getTime())) return "";
@@ -331,7 +331,7 @@ function FindingFeedback({ analysisId, clauseIndex, isArabic }) {
 
 /* ---------- Finding card ---------- */
 
-function FindingCard({ finding, isArabic, index, analysisId }) {
+export function FindingCard({ finding, isArabic, index, analysisId }) {
     const p = usePalette();
     const { findingFeedback } = useFlags();
     const severity =
@@ -485,7 +485,7 @@ function buildCategoryComparison(clausesA = [], clausesB = []) {
 
 // hideNumber (NEW_HOME): the ring still fills to the score, but no number is printed and the spoken label
 // names the category instead. The category itself is shown by the label pill under the circle.
-function ScoreCircle({ score, tier, size = 180, isArabic = false, hideNumber = false }) {
+export function ScoreCircle({ score, tier, size = 180, isArabic = false, hideNumber = false }) {
     const p = usePalette();
     const reduced = usePrefersReducedMotion();
     const colors = p.risk[tier];
@@ -560,7 +560,7 @@ function ScoreCircle({ score, tier, size = 180, isArabic = false, hideNumber = f
 // NEW_HOME: the score as a horizontal scale. The marker moves to the score; like hideNumber, no number is printed.
 const SCALE_GRADIENT = "#22c55e 0%, #84cc16 25%, #eab308 50%, #f97316 75%, #ef4444 100%"; // low (green) to high (red)
 
-function RiskScaleBar({ score, tier, levelText, isArabic = false }) {
+export function RiskScaleBar({ score, tier, levelText, isArabic = false }) {
     const p = usePalette();
     const reduced = usePrefersReducedMotion();
     const colors = p.risk[tier];
@@ -713,7 +713,7 @@ function SiteColumn({ data, tier, label, host, isArabic }) {
     );
 }
 
-function ComparisonPanel({ current, other, isArabic, onClear }) {
+export function ComparisonPanel({ current, other, isArabic, onClear, labelA, labelB }) {
     const p = usePalette();
     const tierA = getRiskTier(current.riskLevel);
     const tierB = getRiskTier(other.riskLevel);
@@ -806,6 +806,7 @@ function ComparisonPanel({ current, other, isArabic, onClear }) {
                 <h2 style={{ margin: 0, color: p.heading, fontSize: "1.05rem", fontWeight: 800 }}>
                     {isArabic ? "المقارنة" : "Comparison"}
                 </h2>
+                {onClear && (
                 <button
                     type="button"
                     onClick={onClear}
@@ -822,12 +823,13 @@ function ComparisonPanel({ current, other, isArabic, onClear }) {
                 >
                     {isArabic ? "إزالة المقارنة" : "Remove comparison"}
                 </button>
+                )}
             </div>
 
             {/* Side-by-side scores */}
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 16 }}>
-                <SiteColumn data={current} tier={tierA} label={isArabic ? "هذا الموقع" : "This site"} host={hostA} isArabic={isArabic} />
-                <SiteColumn data={other} tier={tierB} label={isArabic ? "الموقع المقارن" : "Compared site"} host={hostB} isArabic={isArabic} />
+                <SiteColumn data={current} tier={tierA} label={labelA || (isArabic ? "هذا الموقع" : "This site")} host={hostA} isArabic={isArabic} />
+                <SiteColumn data={other} tier={tierB} label={labelB || (isArabic ? "الموقع المقارن" : "Compared site")} host={hostB} isArabic={isArabic} />
             </div>
 
             {/* Verdict */}
