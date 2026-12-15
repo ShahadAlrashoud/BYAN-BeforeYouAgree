@@ -193,7 +193,7 @@ export default function BYANLogo({
           }}
         >
           <path
-            d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0 Z"
+            d="M50 0 C56 40 60 44 100 50 C60 56 56 60 50 100 C44 60 40 56 0 50 C40 44 44 40 50 0 Z"
             fill={starColor}
           />
         </svg>
@@ -206,23 +206,7 @@ export default function BYANLogo({
             transition: gridTransition(),
           }}
         >
-          <span
-            style={{
-              overflow: "hidden",
-              minWidth: 0,
-              direction: "ltr",
-              background: "#ffffff",
-              color: "#1e3a5f",
-              borderRadius: 4,
-              padding: "0 1px",
-              fontWeight: 900,
-              fontSize: "0.8em",
-              lineHeight: 1,
-              justifySelf: "center",
-              alignSelf: "center",
-            }}
-          >
-            N
+<span style={{ overflow: "hidden", minWidth: 0, direction: "ltr", color: isDark ? "#ffffff" : "#1e3a5f" }}>              N
           </span>
         </span>
 
